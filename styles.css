@@ -6958,12 +6958,12 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   filter: none;
 }
 
-/* Companies and Investors (24.11): a pencil and chalk sketch that takes
-   up the hero's drawing - Companies' slabs seen from under their edges,
-   Investors' tower faces close to - on paper of the page's ground, the
-   chalk kept to the right of the title. Before it Companies had the
-   hero's photograph mirrored (10.11), now gone; Investors' fluted glass
-   is ?hww=flutes. */
+/* Companies and Investors (1.12): the hero's architecture in the same
+   mist, laid on the page's ground - Companies' portico seen from further
+   along the colonnade, Investors' floor plates and truss closer to - held
+   to the right of the title. Before it Companies had the hero's
+   photograph mirrored (10.11) and a pencil sketch (24.11), both gone;
+   Investors' fluted glass is ?hww=flutes. */
 .page--investors .aud-work__photo--flutes {
   display: none;
 }
@@ -6972,7 +6972,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   display: block;
 }
 
-:root:is([data-hww="flutes"], [data-hww="columns"]) .page--investors .aud-work__photo--sketch {
+:root:is([data-hww="flutes"], [data-hww="columns"]) .page--investors .aud-work__photo--art {
   display: none;
 }
 
@@ -6986,12 +6986,6 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 
 :root[data-hww="diagrid"] .page--founders .aud-work__photo--diagrid {
   display: block;
-}
-
-/* Companies' slabs catch the chalk low in the drawing: that part stands
-   behind the title */
-.page--companies .aud-work__photo img {
-  object-position: 50% 78%;
 }
 
 /* no veil: the fade is the mask's */
@@ -15186,7 +15180,7 @@ main {
 }
 
 /* A phone held upright sees the middle half of the architecture photo, so
-   it loads just that part (investors-flutes-crop / companies-fins-crop, the
+   it loads just that part (hero-*-crop and investors-flutes-crop, the
    <source> in the markup, cut about the middle): the page's largest image
    at a third fewer bytes. The box is the sky itself here and the crop
    covers it from the middle, which draws it exactly where the full
@@ -15202,85 +15196,6 @@ main {
   }
 }
 
-/* === Companies hero: the team's arc of fins (5.11) ===
-   The sky is a photo of a fin facade sweeping up in an arc against a dusk
-   sky (companies-arc.webp, 1600 x 900, as sent). From a laptop it is drawn
-   a tenth over the cover size from its lower left corner, so the copy
-   stands on the fins and the arc's edge runs down clear of the headline to
-   the ridge on the right, the dusk above it. Below a laptop it covers the
-   box at its own 16:9, held a little right of the middle so the edge and
-   some sky are in view. The generated fins of 29.10 are the preview
-   ?companies=fins. */
-.page--companies .hz-photo--fins {
-  display: none;
-}
-
-:root[data-companies="fins"] .page--companies .hz-photo--fins {
-  display: block;
-}
-
-:root[data-companies="fins"] .page--companies .hz-photo--arc {
-  display: none;
-}
-
-.page--companies .hz-photo--arc img {
-  object-position: 0% 100%;
-}
-
-@media (min-width: 1024px) {
-  .page--companies .hz-photo--arc img {
-    scale: 1.1;
-    transform-origin: 0% 100%;
-  }
-
-  /* the lit fins rise behind the tagline's right end: a soft shade there
-     keeps the small type at 4.5:1 and more, the light below it stays (on
-     a small laptop the tagline reaches further across the photo) */
-
-  .page--companies .hz-photo--arc::after {
-    background:
-      radial-gradient(ellipse var(--arc-shade-w, 34%) 24% at var(--arc-shade-x, 50%) var(--arc-shade-y, 42%), rgba(var(--hz-shade), 0.5), rgba(var(--hz-shade), 0.22) 55%, transparent),
-      radial-gradient(ellipse 56% 58% at 24% 40%, rgba(var(--hz-shade), 0.42), rgba(var(--hz-shade), 0.26) 55%, transparent 84%),
-      linear-gradient(180deg, rgba(var(--hz-shade), 0.4) 0%, rgba(var(--hz-shade), 0.22) 26%, rgba(var(--hz-shade), 0.08) 50%, transparent 76%, rgba(var(--hz-shade), 0.1) 100%),
-      linear-gradient(90deg, rgba(var(--hz-shade), 0.3), rgba(var(--hz-shade), 0.08) 44%, transparent 74%);
-  }
-}
-
-@media (max-width: 1023px) {
-  .page--companies .hz-photo--arc img {
-    top: 50%;
-    left: var(--arc-x, 58%);
-    width: max(100cqw, 177.78cqh);
-    height: max(100cqh, 56.25cqw);
-    transform: translate(calc(var(--arc-x, 58%) * -1), -50%);
-  }
-
-  /* a touch more shade where the tagline crosses the lit fins */
-  .page--companies .hz-photo--arc::after {
-    background:
-      radial-gradient(ellipse 80% var(--arc-m-h, 20%) at 55% var(--arc-m-y, 50%), rgba(var(--hz-shade), var(--arc-m-a, 0.32)), transparent),
-      radial-gradient(ellipse 95% 52% at 40% 38%, rgba(var(--hz-shade), 0.46), rgba(var(--hz-shade), 0.28) 55%, transparent 88%),
-      linear-gradient(180deg, rgba(var(--hz-shade), 0.44) 0%, rgba(var(--hz-shade), 0.3) 26%, rgba(var(--hz-shade), 0.18) 50%, rgba(var(--hz-shade), 0.08) 70%, transparent 82%, rgba(var(--hz-shade), 0.1) 100%),
-      linear-gradient(90deg, rgba(var(--hz-shade), 0.3), rgba(var(--hz-shade), 0.08) 44%, transparent 74%);
-  }
-}
-/* a phone on its side: the tagline runs lower and wider over the fins */
-@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
-  .page--companies .hz-photo--arc {
-    --arc-m-y: 58%;
-    --arc-m-h: 26%;
-    --arc-m-a: 0.46;
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .page--companies .hz-photo--arc {
-    --arc-shade-x: 60%;
-    --arc-shade-y: 45%;
-    --arc-shade-w: 40%;
-  }
-}
-/* === end Companies hero arc === */
 
 /* A phone on its side has one short screen for the copy: the headline is
    capped (the h1 floor, 34px, on a 375px-tall screen) and the stack
@@ -17400,69 +17315,53 @@ main {
 }
 /* === end Contact coming-soon hero === */
 
-/* === Sketch heroes (24.11) ===
-   The team liked the hand-drawn character of Founders' stairs and asked
-   for pictures in the same spirit on Companies and Investors, lighter
-   than the dark concrete and navy they had tried, and preferably not
-   generated. So these are drawn: a small scene of slabs and prisms put
-   in perspective and drawn in pencil and white chalk on paper in the
-   page's colour - edges that overshoot their corners, hatching under the
-   slabs, chalk on the lit planes and in the glass (sketch.py in the
-   private repository's docs/tools). Companies: floor slabs overhanging a
-   building's corner; Investors: faceted towers from their foot. Each is
-   the hero's own picture now; the pictures they replace stay as previews
-   (?companies=arc, ?investors=flutes), loaded only when chosen. */
-.page--companies .hz-photo--arc,
+/* === Heroes in mist (24.11, 1.12) ===
+   The team liked Founders' stairs - architecture as light and shade alone,
+   faint over the page's colour - and asked for the same on Companies and
+   Investors after their own references (a concrete portico in charcoal
+   mist, angular navy architecture with a truss against the light). These
+   are rendered from small scenes of boxes (tonal.py in the private
+   repository's docs/tools): light and bounce on each plane, board marks,
+   mist that thickens with distance and glows towards the light, soft
+   wavering edges and charcoal grain, laid as a relief on a gradient of the
+   page's colour with soft-light, as the stairs are. Companies: a portico
+   of beams on square pillars; Investors: an angular mass with floor plates
+   and a truss. They replace the pencil sketches of 24.11. Investors' fluted
+   glass stays as a preview (?investors=flutes), loaded only when chosen. */
 .page--investors .hz-photo--flutes {
   display: none;
 }
 
-:root[data-companies]:not([data-companies="fins"]) .page--companies .hz-photo--arc,
 :root:is([data-investors="flutes"], [data-investors="towers"]) .page--investors .hz-photo--flutes {
   display: block;
 }
 
-:root[data-companies] .page--companies .hz-photo--sketch,
-:root[data-investors] .page--investors .hz-photo--sketch {
+:root[data-investors] .page--investors .hz-photo--art {
   display: none;
 }
-/* from a laptop the drawing is held to the right, the building clear of
-   the copy, and a soft shade sits where the headline and the tagline end
-   (chalk under white type would cost it its contrast) */
+/* from a laptop the picture is held to the right, the architecture clear
+   of the copy; the hero's own shade is all it needs */
 @media (min-width: 1024px) {
-  .page--horizon .hz-photo--sketch img {
+  .page--horizon .hz-photo--art img {
     object-position: 100% 50%;
   }
+}
 
-  .page--horizon .hz-photo--sketch::after {
+/* on a small laptop the tagline reaches the portico's lit slab: a light
+   shade where it ends keeps the small type at 4.5:1 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .page--horizon .hz-photo--art::after {
     background:
-      radial-gradient(ellipse var(--sk-shade-w, 30%) var(--sk-shade-h, 30%) at var(--sk-shade-x, 46%) var(--sk-shade-y, 32%), rgba(var(--hz-shade), var(--sk-shade-a, 0.55)), rgba(var(--hz-shade), 0.25) 55%, transparent),
+      radial-gradient(ellipse 38% 34% at 60% 36%, rgba(var(--hz-shade), 0.5), rgba(var(--hz-shade), 0.2) 55%, transparent),
       radial-gradient(ellipse 56% 58% at 24% 40%, rgba(var(--hz-shade), 0.42), rgba(var(--hz-shade), 0.26) 55%, transparent 84%),
       linear-gradient(180deg, rgba(var(--hz-shade), 0.4) 0%, rgba(var(--hz-shade), 0.22) 26%, rgba(var(--hz-shade), 0.08) 50%, transparent 76%, rgba(var(--hz-shade), 0.1) 100%),
       linear-gradient(90deg, rgba(var(--hz-shade), 0.3), rgba(var(--hz-shade), 0.08) 44%, transparent 74%);
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1365px) {
-  .page--horizon .hz-photo--sketch {
-    --sk-shade-x: 54%;
-    --sk-shade-w: 36%;
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .page--horizon .hz-photo--sketch {
-    --sk-shade-x: 62%;
-    --sk-shade-y: 36%;
-    --sk-shade-w: 38%;
-    --sk-shade-h: 36%;
-    --sk-shade-a: 0.72;
-  }
-}
-
 /* an upright tablet takes the phone's upright drawing, filling the box */
 @media (min-width: 481px) and (max-width: 1023px) and (max-aspect-ratio: 3/4) {
-  .page--horizon .hz-photo--sketch img {
+  .page--horizon .hz-photo--art img {
     top: 0;
     left: 0;
     width: 100%;
@@ -17470,33 +17369,30 @@ main {
     transform: none;
   }
 }
-/* How We Work's sketches below a laptop: the title runs the width of the
-   drawing, so a veil of the ground keeps the chalk under it at 3:1 */
+/* How We Work below a laptop: the title runs the width of the picture, so
+   a light veil of the ground keeps it at 3:1 and more */
 @media (max-width: 1023px) {
   .page--companies .aud-work__photo::after,
-  .page--investors .aud-work__photo--sketch::after {
+  .page--investors .aud-work__photo--art::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(var(--aud-ground-rgb), var(--sk-veil, 0.62));
+    background: rgba(var(--aud-ground-rgb), 0.35);
   }
 }
-/* === end Sketch heroes === */
+/* === end Heroes in mist === */
 
 /* === Hero variants (16.11, 24.11; previews) ===
    The team found the lines in Founders' and Investors' skies too alike and
    looked at other pictures, keeping today's heroes as they are:
      ?investors=towers  glass towers seen from below, in slate blue
-     ?companies=grid|lattice|slabs  Companies' hero on a grid facade, a
-                     glass roof's lattice or stepped floor slabs, in the
-                     page's grey (beside ?companies=fins, the generated fins)
    (The arc of fins on all three pages was set aside on 24.11, the
-   staircase became Founders' own hero.) Photographs from the project's
+   staircase became Founders' own hero; Companies' grid, lattice and
+   slabs went on 1.12 with its other options.) Photographs from the project's
    library graded into each page's palette (docs/tools/hero-grade.py in
    the private repository); each lies over the hero's own picture with a
    shade where the copy stands. */
-:root[data-investors="towers"] .page--investors .hz-photo--flutes::before,
-:root[data-companies]:not([data-companies="fins"]):not([data-companies="arc"]) .page--companies .hz-photo--arc::before {
+:root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -17511,8 +17407,7 @@ main {
 
 /* below a laptop the copy runs the width of the screen: the shade too */
 @media (max-width: 1023px) {
-  :root[data-investors="towers"] .page--investors .hz-photo--flutes::before,
-  :root[data-companies]:not([data-companies="fins"]):not([data-companies="arc"]) .page--companies .hz-photo--arc::before {
+  :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
     background:
       linear-gradient(180deg, rgba(var(--hz-shade), 0.5) 0%, rgba(var(--hz-shade), 0.42) 45%, rgba(var(--hz-shade), 0.1) 75%, transparent 90%),
       var(--hero-art) var(--hero-art-pos, 50% 50%) / cover no-repeat;
@@ -17524,37 +17419,10 @@ main {
   --hero-art-pos: 50% 30%;
 }
 
-:root[data-companies="grid"] .page--companies .hz-photo--arc::before {
-  --hero-art: url("hero-companies-grid.webp");
-  --hero-art-pos: 50% 40%;
-}
-
-:root[data-companies="lattice"] .page--companies .hz-photo--arc::before {
-  --hero-art: url("hero-companies-lattice.webp");
-  --hero-art-pos: 50% 40%;
-}
-
-:root[data-companies="slabs"] .page--companies .hz-photo--arc::before {
-  --hero-art: url("hero-companies-slabs.webp");
-  --hero-art-pos: 30% 50%;
-}
-
 @media (max-width: 1023px) {
 
   :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
     --hero-art: url("hero-investors-towers-1024.webp");
-  }
-
-  :root[data-companies="grid"] .page--companies .hz-photo--arc::before {
-    --hero-art: url("hero-companies-grid-1024.webp");
-  }
-
-  :root[data-companies="lattice"] .page--companies .hz-photo--arc::before {
-    --hero-art: url("hero-companies-lattice-1024.webp");
-  }
-
-  :root[data-companies="slabs"] .page--companies .hz-photo--arc::before {
-    --hero-art: url("hero-companies-slabs-1024.webp");
   }
 }
 /* === end hero variants === */
