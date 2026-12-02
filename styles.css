@@ -8662,28 +8662,59 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     "cta";
 }
 
+/* The card as the wireframe of 2.12 lays it: the name centred at the top,
+   in room for two lines so the single-line names stand level with the
+   others; the drawing centred under it; then, from the left edge, the
+   questions, a hairline, what the area covers and, at the foot, the call
+   to action, so the six still end on one line in each row. */
 :root:not([data-expertise="top"]) .home-expertise__item {
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
   grid-template-areas:
-    "name art"
-    "desc desc"
-    "points points"
-    "cta cta";
+    "name"
+    "art"
+    "desc"
+    "points"
+    "cta";
 }
 
-/* the questions run under the name and the drawing, the card's width */
+:root:not([data-expertise="top"]) .home-expertise__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  min-height: 2.3em;
+  max-width: 14em;
+  text-align: center;
+}
+
+:root:not([data-expertise="top"]) .home-expertise__art {
+  justify-content: center;
+  justify-self: center;
+  width: var(--hx-art-w);
+  height: var(--hx-art-h);
+  margin: clamp(14px, 1.4vw, 20px) 0 clamp(16px, 1.6vw, 22px);
+}
+
 .home-expertise__desc {
-  max-width: 30em;
+  max-width: none;
+  margin-top: 0;
 }
 
 @media (max-width: 639px) {
   :root:not([data-expertise="top"]) .page--home .home-expertise__item {
-    grid-template-rows: auto auto auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
     grid-template-areas:
-      "name art"
-      "desc desc"
-      "points points"
-      "cta cta";
+      "name"
+      "art"
+      "desc"
+      "points"
+      "cta";
+  }
+
+  :root:not([data-expertise="top"]) .page--home .home-expertise__name {
+    min-height: 0;
   }
 
   .home-expertise__points {
