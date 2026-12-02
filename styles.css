@@ -8618,6 +8618,79 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 [data-draw-group] .ex-icon.is-drawing path {
   transition-delay: var(--draw-delay, 0ms);
 }
+/* What each area covers (the copy of 25.11): under the questions, the
+   card's full width, in the small type and short orange dashes of Three
+   routes' lists, a hairline above it; the call to action keeps the foot
+   of the card, so the six still end on one line in each row. */
+.home-expertise__points {
+  grid-area: points;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(240, 235, 233, 0.1);
+  list-style: none;
+}
+
+.home-expertise__points li {
+  position: relative;
+  padding-left: 18px;
+  color: rgba(240, 235, 233, 0.74);
+  font: 400 14px / 1.5 "Outfit", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.home-expertise__points li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--orange);
+  opacity: 0.75;
+}
+
+.home-expertise__item {
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    "art"
+    "name"
+    "desc"
+    "points"
+    "cta";
+}
+
+:root:not([data-expertise="top"]) .home-expertise__item {
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "name art"
+    "desc desc"
+    "points points"
+    "cta cta";
+}
+
+/* the questions run under the name and the drawing, the card's width */
+.home-expertise__desc {
+  max-width: 30em;
+}
+
+@media (max-width: 639px) {
+  :root:not([data-expertise="top"]) .page--home .home-expertise__item {
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "name art"
+      "desc desc"
+      "points points"
+      "cta cta";
+  }
+
+  .home-expertise__points {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+}
 /* === end OUR EXPERTISE on Home === */
 
 /* === CLIENT MARKS on Home ===
