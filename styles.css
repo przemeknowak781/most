@@ -1,4 +1,7 @@
-﻿/* === Font stand-ins (3.12) ===
+﻿/* The pages load styles.min.css, built from this file without its comments
+   by docs/tools/build-css.js: after an edit here, run the tool (reg.js
+   flags a built file that is out of date). */
+/* === Font stand-ins (3.12) ===
    The web fonts come from Google a moment after the page; until then the
    text is set in Arial (Roboto on Android, where there is no Arial), scaled
    to the web font's widths and given its vertical metrics, so lines wrap
