@@ -994,8 +994,8 @@ function setupRouteCardHeight() {
     const open = grid.querySelector("[data-audience-card].is-expanded");
     const width = open ? open.getBoundingClientRect().width : 0;
     if (!width) return;
-    let tallest = 0;
-    cards.forEach((card) => {
+    /* the three copies go in together and are read in one layout */
+    const copies = cards.map((card) => {
       const copy = card.cloneNode(true);
       copy.classList.add("is-expanded");
       copy.removeAttribute("data-audience-card");
@@ -1012,10 +1012,11 @@ function setupRouteCardHeight() {
         visibility: "hidden",
         transition: "none",
       });
-      grid.appendChild(copy);
-      tallest = Math.max(tallest, copy.getBoundingClientRect().height);
-      copy.remove();
+      return copy;
     });
+    copies.forEach((copy) => grid.appendChild(copy));
+    const tallest = Math.max(0, ...copies.map((copy) => copy.getBoundingClientRect().height));
+    copies.forEach((copy) => copy.remove());
     if (tallest) grid.style.setProperty("--route-card-h", `${Math.ceil(tallest)}px`);
   };
   let timer = 0;
@@ -1024,21 +1025,24 @@ function setupRouteCardHeight() {
     timer = setTimeout(measure, 160);
   };
   /* until the section is reached no card is open: measure once one opens,
-     after the columns have finished moving (720ms) */
+     after the columns have finished moving (720ms). Only the cards and the
+     grid are watched, and nothing is read until the columns have settled -
+     reading the open card's width on every class change made each scroll
+     step through the section wait for a fresh layout (3.12). */
   let measured = 0;
   const onOpen = () => {
-    const open = grid.querySelector("[data-audience-card].is-expanded");
-    if (!open) return;
-    const width = Math.round(open.getBoundingClientRect().width);
-    if (width === measured) return;
+    if (!grid.querySelector("[data-audience-card].is-expanded")) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
+      const open = grid.querySelector("[data-audience-card].is-expanded");
+      const width = open ? Math.round(open.getBoundingClientRect().width) : 0;
+      if (!width || width === measured) return;
       measure();
-      const settled = grid.querySelector("[data-audience-card].is-expanded");
-      measured = settled ? Math.round(settled.getBoundingClientRect().width) : 0;
+      measured = width;
     }, 780);
   };
-  new MutationObserver(onOpen).observe(grid, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  const watch = new MutationObserver(onOpen);
+  [grid, ...cards].forEach((el) => watch.observe(el, { attributes: true, attributeFilter: ["class"] }));
   measure();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener("resize", () => {
@@ -2563,7 +2567,7 @@ window.addEventListener("load", () => {
   // units, so its length has to be measured on screen - otherwise a path
   // drawn larger than its viewBox (the audience trail at 1920) stops short
   // of its end. Re-measured on resize for the same reason.
-  const measure = (path) => {
+  const lengthOf = (path) => {
     let len = 4000;
     try {
       len = path.getTotalLength();
@@ -2573,10 +2577,15 @@ window.addEventListener("load", () => {
       }
       len = Math.ceil(len);
     } catch {}
-    path.style.setProperty("--len", len);
+    return len;
   };
-  const measureAll = () =>
-    allIcons.forEach((svg) => svg.querySelectorAll("path").forEach(measure));
+  /* every path is read first and every length written after: read, write,
+     read made each read wait for a style pass over the page (3.12) */
+  const measureAll = () => {
+    const paths = allIcons.flatMap((svg) => Array.from(svg.querySelectorAll("path")));
+    const lengths = paths.map(lengthOf);
+    paths.forEach((path, i) => path.style.setProperty("--len", lengths[i]));
+  };
   measureAll();
   let measureTimer = 0;
   window.addEventListener("resize", () => {

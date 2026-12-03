@@ -1,4 +1,73 @@
-﻿:root {
+﻿/* === Font stand-ins (3.12) ===
+   The web fonts come from Google a moment after the page; until then the
+   text is set in Arial (Roboto on Android, where there is no Arial), scaled
+   to the web font's widths and given its vertical metrics, so lines wrap
+   and sit where they will once the font is in: the swap changes the
+   letterforms, not the layout (on a phone over slow 4G the swap moved
+   About's second section by 38px and Investors' CTA by 37px). The widths
+   are measured on the site's own text - Outfit 400, Urbanist 500, and
+   Montserrat 500 in its caps - and the weight range keeps the stand-in at
+   its regular cut for every weight, as measured. Urbanist has no "Ł" or
+   "ł", which the system font has always drawn (a surname on Our
+   Team); the stand-in leaves them to it, so they look as they did. */
+@font-face {
+  font-family: "Urbanist Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  unicode-range: U+0000-0140, U+0143-10FFFF;
+  font-weight: 100 900;
+  size-adjust: 98.24%;
+  ascent-override: 96.70%;
+  descent-override: 25.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Urbanist Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  unicode-range: U+0000-0140, U+0143-10FFFF;
+  font-weight: 100 900;
+  size-adjust: 98.93%;
+  ascent-override: 96.03%;
+  descent-override: 25.27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 900;
+  size-adjust: 99.31%;
+  ascent-override: 100.69%;
+  descent-override: 26.18%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Outfit Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 900;
+  size-adjust: 99.53%;
+  ascent-override: 100.47%;
+  descent-override: 26.12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 900;
+  size-adjust: 104.11%;
+  ascent-override: 92.98%;
+  descent-override: 24.11%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Montserrat Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 900;
+  size-adjust: 113.86%;
+  ascent-override: 85.02%;
+  descent-override: 22.04%;
+  line-gap-override: 0%;
+}
+
+:root {
   --navy: #161822;
   --navy-deep: #080b13;
   --light: #f0ebe9;
@@ -91,7 +160,7 @@
   --btn-pad-x: 26px;
   --btn-gap: 12px;
   --btn-radius: 999px;
-  --btn-font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  --btn-font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   --btn-ls: 0.18em;
   --btn-icon: 18px;
   --btn-lift: -2px;
@@ -126,7 +195,7 @@ body {
   margin: 0;
   color: var(--light);
   background: var(--navy-deep);
-  font-family: "Outfit", system-ui, sans-serif;
+  font-family: "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-rendering: geometricPrecision;
 }
 
@@ -255,7 +324,7 @@ a {
   gap: 10px;
   /* 4.5:1 on the sunset heroes and on the scrolled bar - it is small text */
   color: rgba(240, 235, 233, 0.78);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -403,7 +472,7 @@ a {
   display: block;
   margin: 18px 0 2px;
   color: rgba(240, 235, 233, 0.72);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: default;
@@ -417,7 +486,7 @@ a {
      words do not move. */
   padding-block: 6px;
   color: var(--light-80);
-  font: 400 14px / 1.2 "Outfit", system-ui, sans-serif;
+  font: 400 14px / 1.2 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   letter-spacing: 0;
   white-space: nowrap;
   transition: color 240ms ease;
@@ -461,7 +530,7 @@ a {
   border: 1px solid rgba(240, 235, 233, 0.55);
   border-radius: 40px;
   color: var(--light);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   transition: border-color 240ms ease, background 240ms ease, color 240ms ease, transform 240ms ease;
@@ -573,7 +642,7 @@ a {
 
 .mobile-menu__links a {
   color: var(--light);
-  font: 500 clamp(28px, 9vw, 44px) / 1.08 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(28px, 9vw, 44px) / 1.08 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -957,13 +1026,13 @@ body.menu-open {
 
 .hero-trail-label strong {
   color: var(--light);
-  font: 500 clamp(18px, 1.6vw, 26px) / 1.05 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(18px, 1.6vw, 26px) / 1.05 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
 }
 
 .hero-trail-label span {
   color: var(--light-60);
-  font: 500 clamp(9px, 0.72vw, 11px) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 clamp(9px, 0.72vw, 11px) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1090,7 +1159,7 @@ body.menu-open {
 .eyebrow {
   margin: 0 0 22px;
   color: var(--light-80);
-  font: 500 clamp(13px, 1.2vw, 17px) / 1.1 "Montserrat", system-ui, sans-serif;
+  font: 500 clamp(13px, 1.2vw, 17px) / 1.1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1106,7 +1175,7 @@ body.menu-open {
   max-width: 720px;
   margin: 0;
   color: var(--light-80);
-  font: 500 clamp(30px, 2.9vw, 54px) / 1.06 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(30px, 2.9vw, 54px) / 1.06 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
   text-shadow: 0 2px 18px rgba(5, 8, 15, 0.5), 0 1px 4px rgba(5, 8, 15, 0.35);
@@ -1120,7 +1189,7 @@ body.menu-open {
   max-width: 560px;
   margin: 28px 0 0;
   color: var(--light-80);
-  font: 400 clamp(15px, 1.1vw, 18px) / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.1vw, 18px) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   letter-spacing: 0;
   text-shadow: 0 2px 12px rgba(5, 8, 15, 0.55), 0 1px 3px rgba(5, 8, 15, 0.45);
 }
@@ -1182,7 +1251,7 @@ body.menu-open {
 
 .hero-stat strong {
   color: var(--light);
-  font: 500 clamp(26px, 2.4vw, 38px) / 1 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(26px, 2.4vw, 38px) / 1 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -1190,7 +1259,7 @@ body.menu-open {
   color: var(--light-80);
   /* the stat label: the label size at a closer tracking, so a label runs
      on one line under its figure (About's figures take the same) */
-  font: 500 var(--fs-label) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-stat);
   text-transform: uppercase;
 }
@@ -1203,7 +1272,7 @@ body.menu-open {
   max-width: 200px;
   margin: 0 auto;
   color: var(--light-60);
-  font: 400 var(--fs-small) / var(--lh-small) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   letter-spacing: 0;
   text-align: center;
   opacity: calc((var(--hero-progress, 0) - 0.5) * 5);
@@ -1241,7 +1310,7 @@ body.menu-open {
   border-radius: 999px;
   background: #f0ebe9;
   color: #070912;
-  font: 500 14px / 1.2 "Outfit", system-ui, sans-serif;
+  font: 500 14px / 1.2 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   outline: 2px solid #ff612c;
   outline-offset: 2px;
 }
@@ -1454,7 +1523,7 @@ main:focus {
 .audience-intro__eyebrow {
   margin: 0 0 22px;
   color: var(--eyebrow-color);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.36em;
   text-transform: uppercase;
 }
@@ -1462,7 +1531,7 @@ main:focus {
 .audience-intro__title {
   margin: 0 0 18px;
   color: var(--light);
-  font: 500 clamp(28px, 3.6vw, 52px) / 1.02 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(28px, 3.6vw, 52px) / 1.02 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -1470,7 +1539,7 @@ main:focus {
 .audience-intro__lede {
   margin: 0;
   color: rgba(240, 235, 233, 0.72);
-  font: 400 clamp(13.5px, 1vw, 15.5px) / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(13.5px, 1vw, 15.5px) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -1604,7 +1673,7 @@ main:focus {
 
 .preview__num {
   color: var(--accent-text, var(--accent));
-  font: 500 var(--fs-label) / 1 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
 }
 
@@ -1619,7 +1688,7 @@ main:focus {
 .preview__name {
   margin: 0;
   color: var(--light);
-  font: 500 clamp(22px, 2.2vw, 30px) / 1.05 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(22px, 2.2vw, 30px) / 1.05 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
 }
 
@@ -1628,7 +1697,7 @@ main:focus {
   color: var(--light-60);
   /* upright: Outfit has no italic, and a slanted copy of the roman was the
      browser's guess, not a face */
-  font: 400 var(--fs-small) / 1.4 "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-small) / 1.4 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .preview__body {
@@ -1653,7 +1722,7 @@ main:focus {
 .preview__copy {
   margin: 0 0 14px;
   color: rgba(240, 235, 233, 0.78);
-  font: 400 13.5px / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 13.5px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -1671,7 +1740,7 @@ main:focus {
   position: relative;
   padding-left: 18px;
   color: rgba(240, 235, 233, 0.75);
-  font: 400 13px / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 13px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .preview__list li::before {
@@ -1690,7 +1759,7 @@ main:focus {
   align-items: center;
   gap: 10px;
   color: var(--light);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
@@ -2034,7 +2103,7 @@ main:focus {
 
 .audience-intro__title {
   margin: 0 0 clamp(18px, 2.2vh, 28px);
-  font: 500 clamp(46px, 5.4vw, 78px) / 0.94 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(46px, 5.4vw, 78px) / 0.94 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -2736,14 +2805,14 @@ main:focus {
 .site-footer__brand p {
   margin: 0;
   color: rgba(240, 235, 233, 0.6);
-  font: 400 14px / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 14px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   max-width: 280px;
 }
 
 .site-footer__col-title {
   margin: 0 0 18px;
   color: rgba(255, 168, 110, 0.72);
-  font: 500 var(--fs-label) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
@@ -2759,7 +2828,7 @@ main:focus {
 
 .site-footer__col li {
   color: rgba(240, 235, 233, 0.74);
-  font: 400 14px / 1.45 "Outfit", system-ui, sans-serif;
+  font: 400 14px / 1.45 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .site-footer__col a {
@@ -2823,7 +2892,7 @@ main:focus {
   flex-wrap: wrap;
   gap: 8px 24px;
   color: rgba(240, 235, 233, 0.5);
-  font: 400 12px / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 12px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .site-footer__legal a {
@@ -3142,7 +3211,7 @@ main:focus {
 .page-hero__eyebrow {
   margin: 0 0 18px;
   color: rgba(255, 168, 110, 0.92);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
@@ -3150,7 +3219,7 @@ main:focus {
 .page-hero__title {
   margin: 0 0 22px;
   color: var(--light);
-  font: 500 clamp(32px, 5vw, 62px) / 1.08 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(32px, 5vw, 62px) / 1.08 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -3159,7 +3228,7 @@ main:focus {
   margin: 0;
   max-width: 620px;
   color: var(--light-80);
-  font: 400 clamp(15px, 1.2vw, 19px) / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.2vw, 19px) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -3194,7 +3263,7 @@ main:focus {
 .exwork__title {
   margin: 0;
   color: var(--light);
-  font: 500 clamp(28px, 3.4vw, 48px) / 1.08 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(28px, 3.4vw, 48px) / 1.08 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -3203,7 +3272,7 @@ main:focus {
   max-width: 560px;
   margin: 20px auto 0;
   color: var(--light-80);
-  font: 400 clamp(15px, 1.1vw, 17px) / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -3281,7 +3350,7 @@ main:focus {
 .team-editorial__eyebrow {
   margin: 0 0 22px;
   color: var(--eyebrow-color);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
@@ -3294,7 +3363,7 @@ main:focus {
   max-width: 760px;
   margin: 0;
   color: var(--light-80);
-  font: 400 clamp(18px, 1.5vw, 22px) / 1.6 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(18px, 1.5vw, 22px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -3588,7 +3657,7 @@ main:focus {
   bottom: -0.06em;
   z-index: 0;
   color: rgba(255, 168, 110, 0.07);
-  font: 600 clamp(120px, 16vw, 220px) / 1 "Urbanist", system-ui, sans-serif;
+  font: 600 clamp(120px, 16vw, 220px) / 1 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.04em;
   pointer-events: none;
   user-select: none;
@@ -3616,7 +3685,7 @@ main:focus {
 .member__role {
   margin: 0 0 12px;
   color: rgba(255, 168, 110, 0.72);
-  font: 500 var(--fs-label) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
@@ -3626,7 +3695,7 @@ main:focus {
   color: var(--light);
   /* a name is the title of its section: H2 of the scale, under the page's
      H1 (it was 52-60px, larger than the headline) */
-  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   display: flex;
   flex-direction: column;
@@ -3645,7 +3714,7 @@ main:focus {
 .member__bio {
   margin: 0 0 14px;
   color: var(--light-80);
-  font: 400 clamp(15px, 1.1vw, 17px) / 1.66 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.66 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   max-width: 540px;
 }
 
@@ -3666,7 +3735,7 @@ main:focus {
   background: transparent;
   border: 0;
   color: #FFA86E;
-  font: 500 14px / 1.2 "Outfit", system-ui, sans-serif;
+  font: 500 14px / 1.2 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   cursor: pointer;
   transition: color 200ms ease, gap 200ms ease;
 }
@@ -3721,7 +3790,7 @@ main:focus {
 .member__expertise-label {
   margin: 0 0 14px;
   color: var(--light-60);
-  font: 500 var(--fs-label) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
@@ -3740,7 +3809,7 @@ main:focus {
   position: relative;
   padding-left: 18px;
   color: var(--light-80);
-  font: 400 14px / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 14px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .member__expertise li::before {
@@ -3799,7 +3868,7 @@ main:focus {
 .aud-grow__title {
   margin: 0;
   color: var(--light);
-  font: 500 clamp(32px, 4.4vw, 56px) / 1.05 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(32px, 4.4vw, 56px) / 1.05 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 
@@ -3811,7 +3880,7 @@ main:focus {
   background: var(--light);
   color: #1c1419;
   border-radius: 999px;
-  font: 500 14px / 1 "Outfit", system-ui, sans-serif;
+  font: 500 14px / 1 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   transition: background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
@@ -3922,7 +3991,7 @@ main:focus {
 .contact-channels__label {
   display: block;
   color: var(--light);
-  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
 }
 
@@ -3930,7 +3999,7 @@ main:focus {
   display: block;
   margin-top: 3px;
   color: rgba(240, 235, 233, 0.76);
-  font: 400 var(--fs-body) / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 a.contact-channels__value {
@@ -4002,7 +4071,7 @@ a.contact-channels__value:focus-visible {
 .contact-band__title {
   margin: 0;
   color: #1c1419;
-  font: 500 clamp(26px, 2.6vw, 38px) / 1.2 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(26px, 2.6vw, 38px) / 1.2 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -4029,7 +4098,7 @@ a.contact-channels__value:focus-visible {
   border-bottom: 1px solid rgba(28, 20, 25, 0.55);
   border-radius: 0;
   color: #1c1419;
-  font: 400 16px / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 16px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   transition: border-color 220ms ease;
 }
 
@@ -4088,7 +4157,7 @@ a.contact-channels__value:focus-visible {
   overflow: visible;
   clip: auto;
   color: rgba(28, 20, 25, 0.72);
-  font: 500 11px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 11px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   pointer-events: none;
@@ -4118,7 +4187,7 @@ a.contact-channels__value:focus-visible {
   border: 0;
   border-radius: 999px;
   color: var(--light);
-  font: 500 13px / 1 "Montserrat", system-ui, sans-serif;
+  font: 500 13px / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
@@ -4584,7 +4653,7 @@ a.contact-channels__value:focus-visible {
   margin: 14px auto 26px;
   max-width: 520px;
   color: rgba(240, 235, 233, 0.82);
-  font: 400 clamp(15px, 1.1vw, 17px) / 1.6 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 /* Team careers CTA: title + subline stacked left, button on the right
@@ -4651,7 +4720,7 @@ a.contact-channels__value:focus-visible {
 .exwork__eyebrow {
   margin: 0 0 18px;
   color: var(--eyebrow-color);
-  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
   text-wrap: balance;
@@ -4731,14 +4800,14 @@ a.contact-channels__value:focus-visible {
   color: var(--light);
   /* the step names and notes take the roles the audience pages' How We
      Work points take: H4 and small */
-  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
 }
 
 .exwork-terrain__labels p {
   margin: 0;
   color: rgba(240, 235, 233, 0.68);
-  font: 400 var(--fs-small) / var(--lh-small) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 @media (max-width: 980px) {
@@ -5019,7 +5088,7 @@ a.contact-channels__value:focus-visible {
 .ex-areas__eyebrow {
   margin: 0 0 18px;
   color: var(--eyebrow-color);
-  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
   text-wrap: balance;
@@ -5028,7 +5097,7 @@ a.contact-channels__value:focus-visible {
 .ex-areas__title {
   margin: 0 24px 0 0;
   color: var(--light);
-  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
 }
 
@@ -5036,7 +5105,7 @@ a.contact-channels__value:focus-visible {
   max-width: var(--ex-measure);
   margin: 0;
   color: var(--light-80);
-  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -5083,7 +5152,7 @@ a.contact-channels__value:focus-visible {
   width: fit-content;
   max-width: 19em;
   color: rgba(240, 235, 233, 0.66);
-  font: 400 var(--fs-body) / 1.3 "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / 1.3 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-decoration: none;
   text-wrap: balance;
   transition: color 0.25s ease;
@@ -5188,7 +5257,7 @@ a.contact-channels__value:focus-visible {
   max-width: 16em;
   margin: 0 0 var(--ex-title-gap);
   color: var(--light);
-  font: 500 var(--fs-h3) / var(--lh-h3) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h3) / var(--lh-h3) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
 }
@@ -5197,7 +5266,7 @@ a.contact-channels__value:focus-visible {
   max-width: 34em;
   margin: 0 0 var(--ex-text-gap);
   color: var(--light-80);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -5236,7 +5305,7 @@ a.contact-channels__value:focus-visible {
   padding: var(--ex-row-pad) 0 var(--ex-row-pad) 16px;
   border-bottom: 1px solid var(--ex-line);
   color: rgba(240, 235, 233, 0.84);
-  font: 400 var(--fs-body) / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -5723,14 +5792,14 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .ex-rail__num {
   margin: 0 0 12px;
   color: var(--eyebrow-color);
-  font: 500 var(--fs-label) / 1 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
 }
 
 .ex-rail__name {
   margin: 0 0 16px;
   color: var(--light);
-  font: 500 clamp(25px, 2.7vw, 40px) / 1.12 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(25px, 2.7vw, 40px) / 1.12 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -5739,7 +5808,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   margin: 0;
   max-width: 44ch;
   color: var(--light-80);
-  font: 400 clamp(15px, 1.15vw, 17.5px) / 1.65 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.15vw, 17.5px) / 1.65 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -5980,7 +6049,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: 42ch;
   margin: 0;
   color: var(--scene-cream);
-  font: 500 clamp(19px, 1.75vw, 28px) / 1.32 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(19px, 1.75vw, 28px) / 1.32 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -5990,7 +6059,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   margin: clamp(18px, 2.4vh, 30px) 0 0;
   /* 0.66 was 3.6:1 on the Companies taupe ground */
   color: rgba(244, 236, 231, 0.84);
-  font: 400 clamp(14px, 1.05vw, 17px) / 1.62 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(14px, 1.05vw, 17px) / 1.62 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 /* ============ FOUNDERS HERO VARIANTS ============
@@ -6690,7 +6759,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 :is(.page--founders, .page--companies, .page--investors) :is(.aud-help__title, .aud-work__title, .aud-expertise__title) {
   max-width: var(--hero-measure);
   margin: 0;
-  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
 }
@@ -6704,7 +6773,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: var(--lead-measure);
   margin: var(--head-lede-gap) 0 0;
   color: var(--aud-ink-soft);
-  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 /* three to a row, as the Figma frames set the list: seven points close on
@@ -6765,7 +6834,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: 34ch;
   margin: 0;
   color: rgba(28, 20, 25, 0.84);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 /* ---------- How We Work ---------- */
@@ -6938,7 +7007,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: 18em;
   margin: 0 0 10px;
   color: var(--scene-cream);
-  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   text-wrap: wrap;
 }
@@ -6954,7 +7023,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: 30ch;
   margin: 0;
   color: rgba(244, 236, 231, 0.88);
-  font: 400 var(--fs-small) / var(--lh-small) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 /* === fb-aud2: How We Work on the page colour (Companies, Investors) ===
@@ -7047,7 +7116,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: none;
   margin: 0;
   color: var(--aud-ink-soft);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 :is(.page--founders, .page--companies, .page--investors) .aud-expertise__more {
@@ -7086,7 +7155,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   background: none;
   box-shadow: none;
   color: rgba(28, 20, 25, 0.84);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
@@ -7399,7 +7468,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     align-items: center;
     gap: 8px;
     color: rgba(28, 20, 25, 0.78);
-    font: 400 clamp(13.5px, 1.02vw, 15.5px) / 1.45 "Outfit", system-ui, sans-serif;
+    font: 400 clamp(13.5px, 1.02vw, 15.5px) / 1.45 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     text-align: center;
     text-wrap: balance;
     transition: color 360ms ease;
@@ -7418,7 +7487,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   :is(.page--founders, .page--investors) .aud-curve__num {
     display: block;
     color: var(--aud-ink-soft);
-    font: 500 12px / 1 "Montserrat", system-ui, sans-serif;
+    font: 500 12px / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
     letter-spacing: 0.2em;
     transition: color 360ms ease;
   }
@@ -7584,14 +7653,14 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 
   .aud-hub__core-name {
     color: var(--aud-ink);
-    font: 500 clamp(22px, 1.8vw, 27px) / 1.15 "Urbanist", system-ui, sans-serif;
+    font: 500 clamp(22px, 1.8vw, 27px) / 1.15 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
     letter-spacing: -0.005em;
     text-wrap: balance;
   }
 
   .aud-hub__core-more {
     color: var(--aud-ink-soft);
-    font: 400 clamp(13.5px, 0.98vw, 15px) / 1.5 "Outfit", system-ui, sans-serif;
+    font: 400 clamp(13.5px, 0.98vw, 15px) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     text-wrap: balance;
   }
 
@@ -7624,7 +7693,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.4);
     color: rgba(28, 20, 25, 0.7);
-    font: 400 clamp(13px, 0.95vw, 14.5px) / 1.35 "Outfit", system-ui, sans-serif;
+    font: 400 clamp(13px, 0.95vw, 14.5px) / 1.35 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     text-align: center;
     text-wrap: balance;
     cursor: pointer;
@@ -7868,7 +7937,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .routes-strip__eyebrow {
   margin: 0 0 18px;
   color: var(--eyebrow-color);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
@@ -7876,7 +7945,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .routes-strip__title {
   margin: 0;
   color: var(--light);
-  font: 500 clamp(30px, 3.8vw, 50px) / 1.06 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(30px, 3.8vw, 50px) / 1.06 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -7924,7 +7993,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .routes-strip__kicker {
   margin: 0 0 14px;
   color: rgba(var(--aud-kicker-rgb, var(--aud-tint-rgb)), 0.9);
-  font: 500 var(--fs-label) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
@@ -7932,7 +8001,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .routes-strip__name {
   margin: 0 0 12px;
   color: var(--light);
-  font: 500 clamp(22px, 2vw, 28px) / 1.1 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(22px, 2vw, 28px) / 1.1 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 
@@ -7942,7 +8011,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   min-height: 3.2em;
   margin: 0 0 clamp(22px, 2.6vh, 32px);
   color: var(--light-60);
-  font: 400 clamp(14px, 1vw, 16px) / 1.6 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(14px, 1vw, 16px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .routes-strip__link {
@@ -7953,7 +8022,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   gap: 10px;
   margin-top: auto;
   color: var(--light);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   transition: color 240ms ease, gap 240ms var(--ease-out);
@@ -8008,7 +8077,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .clients__eyebrow {
   margin: 0 0 16px;
   color: var(--eyebrow-color);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
@@ -8016,7 +8085,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .clients__title {
   margin: 0 0 var(--head-lede-gap);
   color: var(--light);
-  font: 500 clamp(26px, 3.2vw, 40px) / 1.1 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(26px, 3.2vw, 40px) / 1.1 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -8024,7 +8093,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .clients__lede {
   margin: 0;
   color: var(--light-80);
-  font: 400 clamp(14px, 1vw, 16px) / 1.6 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(14px, 1vw, 16px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .clients__viewport {
@@ -8106,7 +8175,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   justify-self: end;
   margin-top: -6px;
   color: rgba(240, 235, 233, 0.62);
-  font: 400 14px / 1.4 "Outfit", system-ui, sans-serif;
+  font: 400 14px / 1.4 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   border-bottom: 1px solid rgba(240, 235, 233, 0.22);
   padding-bottom: 3px;
   transition: color 240ms ease, border-color 240ms ease;
@@ -8133,7 +8202,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   gap: 10px;
   margin: 4px 0 0;
   color: rgba(28, 20, 25, 0.72);
-  font: 400 13px / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 13px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .contact-form__consent input {
@@ -8155,7 +8224,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .contact-form__noscript {
   margin: 0;
   color: #1c1419;
-  font: 400 clamp(16px, 1.2vw, 19px) / 1.6 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(16px, 1.2vw, 19px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .contact-form__noscript a {
@@ -8184,7 +8253,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .contact-form__status {
   margin: 4px 0 0;
   color: #7a3418;
-  font: 400 14.5px / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 14.5px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -8330,7 +8399,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .whoweare__eyebrow {
   margin: 0 0 18px;
   color: var(--eyebrow-color);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
@@ -8338,7 +8407,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .whoweare__title {
   margin: 0 0 var(--head-lede-gap);
   color: var(--light);
-  font: 500 clamp(30px, 3.8vw, 50px) / 1.08 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(30px, 3.8vw, 50px) / 1.08 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -8346,7 +8415,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .whoweare__lede {
   margin: 0;
   color: var(--light-80);
-  font: 400 clamp(15px, 1.1vw, 17px) / 1.62 "Outfit", system-ui, sans-serif;
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.62 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 /* where the spine ends, as the rail's old call to action stood; the link
@@ -8461,7 +8530,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .home-expertise__eyebrow {
   margin: 0 0 18px;
   color: var(--eyebrow-color);
-  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
@@ -8469,7 +8538,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .home-expertise__title {
   margin: 0 0 var(--head-lede-gap);
   color: var(--light);
-  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
 }
@@ -8477,7 +8546,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .home-expertise__lede {
   margin: 0;
   color: var(--light-80);
-  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -8543,7 +8612,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   grid-area: name;
   max-width: 12em;
   color: var(--light);
-  font: 500 clamp(20px, 1.6vw, 24px) / 1.15 "Urbanist", system-ui, sans-serif;
+  font: 500 clamp(20px, 1.6vw, 24px) / 1.15 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -8553,7 +8622,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   max-width: 24em;
   margin-top: 10px;
   color: var(--light-60);
-  font: 400 15px / 1.55 "Outfit", system-ui, sans-serif;
+  font: 400 15px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -8657,7 +8726,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   position: relative;
   padding-left: 18px;
   color: rgba(240, 235, 233, 0.74);
-  font: 400 14px / 1.5 "Outfit", system-ui, sans-serif;
+  font: 400 14px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -9223,7 +9292,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   border-radius: 10px;
   background: rgba(10, 12, 20, 0.92);
   color: #f0ebe9;
-  font: 400 12px / 1.45 "Outfit", system-ui, sans-serif;
+  font: 400 12px / 1.45 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
@@ -9256,7 +9325,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   border: 0;
   background: none;
   color: inherit;
-  font: 500 12px / 1.45 "Outfit", system-ui, sans-serif;
+  font: 500 12px / 1.45 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.04em;
   text-align: left;
   cursor: pointer;
@@ -9319,7 +9388,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   border-radius: 12px;
   background: rgba(10, 12, 20, 0.94);
   color: #f0ebe9;
-  font: 400 12px / 1.45 "Outfit", system-ui, sans-serif;
+  font: 400 12px / 1.45 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
@@ -9342,7 +9411,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   border-bottom: 1px solid rgba(240, 235, 233, 0.12);
   background: none;
   color: inherit;
-  font: 500 12px / 1.3 "Outfit", system-ui, sans-serif;
+  font: 500 12px / 1.3 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.04em;
   text-align: left;
   cursor: pointer;
@@ -9407,7 +9476,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   padding-top: 12px;
   border-top: 1px solid rgba(240, 235, 233, 0.12);
   color: #ffa86e;
-  font: 500 10px / 1.3 "Montserrat", system-ui, sans-serif;
+  font: 500 10px / 1.3 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -10099,7 +10168,7 @@ main {
     min-height: 48px;
     padding: 4px 0 4px 30px;
     color: rgba(240, 235, 233, 0.84);
-    font: 400 21px / 1.2 "Outfit", system-ui, sans-serif;
+    font: 400 21px / 1.2 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     letter-spacing: 0.01em;
     transition: color 200ms ease;
   }
@@ -10150,7 +10219,7 @@ main {
     gap: 10px;
     margin: 0 0 10px;
     color: rgba(240, 235, 233, 0.72);
-    font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+    font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
@@ -10182,7 +10251,7 @@ main {
     gap: 14px;
     min-height: 48px;
     color: rgba(240, 235, 233, 0.8);
-    font: 400 21px / 1.2 "Outfit", system-ui, sans-serif;
+    font: 400 21px / 1.2 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     letter-spacing: 0.01em;
     transition: color 200ms ease;
   }
@@ -10221,7 +10290,7 @@ main {
     border-radius: 999px;
     background: var(--light);
     color: #1c1419;
-    font: 500 14px / 1 "Outfit", system-ui, sans-serif;
+    font: 500 14px / 1 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
@@ -10260,7 +10329,7 @@ main {
     min-width: 0;
     min-height: 44px;
     color: rgba(240, 235, 233, 0.8);
-    font: 400 15px / 1.3 "Outfit", system-ui, sans-serif;
+    font: 400 15px / 1.3 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
     overflow-wrap: anywhere;
     text-decoration: underline;
     text-decoration-color: rgba(255, 168, 110, 0.45);
@@ -13364,7 +13433,7 @@ main {
 .ab-eyebrow {
   margin: 0 0 18px;
   color: var(--eyebrow-color);
-  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
@@ -13375,7 +13444,7 @@ main {
 .page--about .manifesto__title {
   margin: 0;
   color: var(--light);
-  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   text-wrap: balance;
 }
@@ -13425,7 +13494,7 @@ main {
   padding-top: 20px;
   border-top: 1px solid var(--ab-rule);
   color: var(--light-80);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -13482,7 +13551,7 @@ main {
 .perspective__triangulation b {
   position: absolute;
   color: rgba(240, 235, 233, 0.72);
-  font: 500 11px / 1.35 "Montserrat", system-ui, sans-serif;
+  font: 500 11px / 1.35 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -13569,7 +13638,7 @@ main {
   margin: 0;
   max-width: 32em;
   color: var(--light-80);
-  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -13601,7 +13670,7 @@ main {
 .big-stat__num {
   margin: 0;
   color: var(--light);
-  font: 500 var(--big-stat-num-size) / 0.88 "Urbanist", system-ui, sans-serif;
+  font: 500 var(--big-stat-num-size) / 0.88 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: -0.025em;
 }
 
@@ -13630,7 +13699,7 @@ main {
 .big-stat__label {
   margin: 0;
   color: var(--light-80);
-  font: 500 var(--fs-label) / 1.35 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.35 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-stat);
   text-transform: uppercase;
 }
@@ -13639,7 +13708,7 @@ main {
   margin: 0;
   max-width: 280px;
   color: var(--light-60);
-  font: 400 var(--fs-small) / var(--lh-small) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
 .track-record__foot {
@@ -13652,7 +13721,7 @@ main {
 .track-record__foot p {
   margin: 0;
   color: var(--light-80);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -13726,7 +13795,7 @@ main {
   display: block;
   margin: 0 0 16px;
   color: rgba(255, 168, 110, 0.9);
-  font: 500 var(--fs-label) / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
@@ -13734,7 +13803,7 @@ main {
 .philosophy__card p {
   margin: 0;
   color: var(--light);
-  font: 500 var(--fs-h4) / 1.42 "Urbanist", system-ui, sans-serif;
+  font: 500 var(--fs-h4) / 1.42 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
   letter-spacing: var(--ls-heading);
   text-wrap: pretty;
 }
@@ -13783,7 +13852,7 @@ main {
   max-width: 36em;
   margin: 0;
   color: var(--light-80);
-  font: 400 var(--fs-body) / var(--lh-body) "Outfit", system-ui, sans-serif;
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   text-wrap: pretty;
 }
 
@@ -16002,7 +16071,7 @@ main {
   .page-hero__title {
     max-width: var(--hero-measure);
     margin: 0 0 24px;
-    font: 500 var(--fs-h1) / var(--lh-h1) "Urbanist", system-ui, sans-serif;
+    font: 500 var(--fs-h1) / var(--lh-h1) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
     letter-spacing: var(--ls-heading);
   }
 
@@ -16020,7 +16089,7 @@ main {
   .page-hero__tagline {
     max-width: var(--lead-measure);
     margin: 0;
-    font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", system-ui, sans-serif;
+    font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
   }
 
   /* ---------- eyebrow: "— label —" ---------- */
@@ -16034,7 +16103,7 @@ main {
   .team-editorial__eyebrow,
   .ascent__eyebrow {
     margin-bottom: var(--eyebrow-gap);
-    font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", system-ui, sans-serif;
+    font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
     letter-spacing: var(--ls-eyebrow);
     text-transform: uppercase;
   }
@@ -16903,7 +16972,7 @@ main {
   gap: 12px;
   padding: 8px 12px;
   color: var(--light);
-  font: 500 12px / 1.2 "Montserrat", system-ui, sans-serif;
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   text-decoration: none;
