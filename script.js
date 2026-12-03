@@ -974,6 +974,80 @@ function setupAudienceTriptych() {
   });
 }
 
+/* Three routes on a desktop (the team, 3.12): the cards stood as tall as
+   the screen, and the shorter copy of 25.11 left a gap between the
+   paragraph and the list. The cards now take the height the longest of the
+   three needs when open - measured on a hidden copy of each at the open
+   card's width, again when the window or the fonts change - never more
+   than the screen allows, and the list follows the paragraph. */
+function setupRouteCardHeight() {
+  const grid = document.querySelector("[data-audience-triptych]");
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll("[data-audience-card]"));
+  if (!cards.length) return;
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  const measure = () => {
+    if (!desktop.matches) {
+      grid.style.removeProperty("--route-card-h");
+      return;
+    }
+    const open = grid.querySelector("[data-audience-card].is-expanded");
+    const width = open ? open.getBoundingClientRect().width : 0;
+    if (!width) return;
+    let tallest = 0;
+    cards.forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.classList.add("is-expanded");
+      copy.removeAttribute("data-audience-card");
+      copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      Object.assign(copy.style, {
+        position: "absolute",
+        top: "0",
+        left: "0",
+        width: `${width}px`,
+        height: "auto",
+        maxHeight: "none",
+        visibility: "hidden",
+        transition: "none",
+      });
+      grid.appendChild(copy);
+      tallest = Math.max(tallest, copy.getBoundingClientRect().height);
+      copy.remove();
+    });
+    if (tallest) grid.style.setProperty("--route-card-h", `${Math.ceil(tallest)}px`);
+  };
+  let timer = 0;
+  const later = () => {
+    clearTimeout(timer);
+    timer = setTimeout(measure, 160);
+  };
+  /* until the section is reached no card is open: measure once one opens,
+     after the columns have finished moving (720ms) */
+  let measured = 0;
+  const onOpen = () => {
+    const open = grid.querySelector("[data-audience-card].is-expanded");
+    if (!open) return;
+    const width = Math.round(open.getBoundingClientRect().width);
+    if (width === measured) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      measure();
+      const settled = grid.querySelector("[data-audience-card].is-expanded");
+      measured = settled ? Math.round(settled.getBoundingClientRect().width) : 0;
+    }, 780);
+  };
+  new MutationObserver(onOpen).observe(grid, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.addEventListener("resize", () => {
+    measured = 0;
+    later();
+  });
+  desktop.addEventListener("change", measure);
+}
+
 function setupAudienceConnectors() {
   const section = document.querySelector(".audience-intro");
   if (!section) return;
@@ -1141,6 +1215,52 @@ function setupMemberReadmore() {
       if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
     });
   });
+}
+
+/* Our Expertise on Home, on a phone (the team, 3.12): each card shows its
+   name, its drawing and its questions, and its own call to action ("Let's
+   hire" and so on) opens what the area covers under them, with the link to
+   Contact after the list and "Show less" to fold it again - so the six stay
+   short until a reader asks for more. From a tablet up, and without
+   JavaScript, every list shows as before; the button is the script's and
+   the stylesheet shows it only on a phone. Folding keeps the button where
+   it was on screen, as the team's bios do. */
+function setupExpertiseCards() {
+  const list = document.querySelector(".home-expertise__list");
+  if (!list) return;
+  list.querySelectorAll(".home-expertise__item").forEach((item, i) => {
+    const points = item.querySelector(".home-expertise__points");
+    const cta = item.querySelector(".home-expertise__cta");
+    const name = item.querySelector(".home-expertise__name");
+    if (!points || !cta) return;
+    const word = (cta.querySelector("span") || cta).textContent.trim();
+    points.id = points.id || `hx-points-${i + 1}`;
+    if (name && !name.id) name.id = `hx-name-${i + 1}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "home-expertise__more link-arrow";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", points.id);
+    if (name) btn.setAttribute("aria-describedby", name.id);
+    const label = document.createElement("span");
+    label.textContent = word;
+    const sign = document.createElement("span");
+    sign.className = "home-expertise__more-sign";
+    sign.setAttribute("aria-hidden", "true");
+    btn.append(label, sign);
+    item.appendChild(btn);
+    btn.addEventListener("click", () => {
+      const before = btn.getBoundingClientRect().top;
+      const open = item.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Show less" : word;
+      if (!open) {
+        const shift = btn.getBoundingClientRect().top - before;
+        if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
+      }
+    });
+  });
+  list.classList.add("has-toggles");
 }
 
 /* Team portrait frames are a proposal for the client, so the page keeps the
@@ -1875,8 +1995,10 @@ setupPlaceholderLinks();
 setupHeroTrail();
 setupSceneClearance();
 setupAudienceTriptych();
+setupRouteCardHeight();
 setupAudienceConnectors();
 setupMemberReadmore();
+setupExpertiseCards();
 setupPreviewSwitches();
 setupCapitalM();
 setupExpertiseOrder();

@@ -2216,6 +2216,26 @@ main:focus {
   transition-delay: 220ms;
 }
 
+/* From a laptop the cards take the height the longest of the three needs
+   open (--route-card-h, measured by the script; never more than the
+   stage), and the list follows the paragraph rather than standing at the
+   card's foot (the team, 3.12). */
+@media (min-width: 1024px) {
+  .audience-intro [data-audience-card] {
+    align-self: start;
+    height: min(100%, var(--route-card-h, 100%));
+  }
+
+  .audience-intro .preview.is-expanded .preview__body {
+    grid-template-rows: auto auto auto;
+    align-content: start;
+  }
+
+  .audience-intro .preview.is-expanded .preview__list {
+    align-self: start;
+  }
+}
+
 /* while it scrolls, script puts the list in the Tab order: the site's ring */
 .preview.is-expanded .preview__list[tabindex]:focus-visible {
   outline: 2px solid var(--focus-ring, var(--orange));
@@ -8722,6 +8742,81 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     padding-top: 12px;
   }
 }
+/* On a phone (the team, 3.12) each card folds to its name, drawing and
+   questions; its call to action, as a button of the script's, opens the
+   list, the link to Contact and "Show less" under them. Without the
+   script, and from a tablet up, every list shows. */
+.home-expertise__more {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  :root .page--home .home-expertise__list.has-toggles .home-expertise__item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "name"
+      "art"
+      "desc"
+      "points"
+      "cta"
+      "more";
+  }
+
+  .home-expertise__list.has-toggles .home-expertise__item:not(.is-open) :is(.home-expertise__points, .home-expertise__cta) {
+    display: none;
+  }
+
+  /* the whole card no longer opens Contact: a tap on it is a tap on its
+     button or its link */
+  .home-expertise__list.has-toggles .home-expertise__cta::before {
+    content: none;
+  }
+
+  .home-expertise__list.has-toggles .home-expertise__more {
+    --link-ink: var(--orange);
+    display: inline-flex;
+    grid-area: more;
+    justify-self: start;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 8px;
+  }
+
+  .home-expertise__list.has-toggles .is-open .home-expertise__more {
+    --link-ink: var(--light-60);
+    margin-top: 0;
+  }
+
+  .home-expertise__more-sign {
+    position: relative;
+    width: 11px;
+    height: 11px;
+  }
+
+  .home-expertise__more-sign::before,
+  .home-expertise__more-sign::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+    translate: 0 -50%;
+    transition: rotate 240ms var(--ease-out), opacity 240ms ease;
+  }
+
+  .home-expertise__more-sign::after {
+    rotate: 90deg;
+  }
+
+  .is-open .home-expertise__more-sign::after {
+    rotate: 0deg;
+    opacity: 0;
+  }
+}
 /* === end OUR EXPERTISE on Home === */
 
 /* === CLIENT MARKS on Home ===
@@ -11302,8 +11397,10 @@ main {
     width: 100%;
     max-width: none;
     height: var(--photo-h);
-    object-position: 80% 50%;
-    transform: scaleX(-1);
+    /* the misty ranges left of the lit peaks, as on a desktop (the team,
+       3.12: the sunlit peaks drew the eye from the copy); unmirrored */
+    object-position: 20% 50%;
+    transform: none;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%);
     mask-image: linear-gradient(180deg, transparent, #000 18%);
   }
@@ -12031,25 +12128,32 @@ main {
   }
 
   .page--home .hero-bg {
-    transform: scaleX(-1) scale(1.3);
+    transform: scale(1.3);
     transform-origin: 50% 100%;
   }
 }
 
-/* The mirror and the closer framing are where the photo stands, not
-   motion, so less motion keeps them (its general rule stills every hero
-   layer with transform: none, which on a phone showed the photo unmirrored
-   and at the old size). */
+/* The closer framing is where the photo stands, not motion, so less
+   motion keeps it (its general rule stills every hero layer with
+   transform: none, which on a phone showed the photo at the old size). */
 @media (max-width: 767px) and (prefers-reduced-motion: reduce),
   (max-width: 1023px) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
   .page--home .hero-bg {
-    transform: scaleX(-1) !important;
+    transform: none !important;
   }
 }
 
 @media (max-width: 767px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
   .page--home .hero-bg {
-    transform: scaleX(-1) scale(1.3) !important;
+    transform: scale(1.3) !important;
+  }
+}
+
+/* an upright phone gets its own crop (background-crop-home), cut around
+   those ranges: centred */
+@media (max-width: 480px) and (max-aspect-ratio: 3/4) {
+  .page--home .hero-bg {
+    object-position: 50% 50%;
   }
 }
 
