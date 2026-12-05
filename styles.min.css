@@ -1889,7 +1889,7 @@ transform: none;
 max-height: 48px;
 }
 }
-@media (min-width: 1024px) and (max-height: 800px) {
+@media (min-width: 1024px) and (max-height: 550px) {
 .preview.is-expanded .preview__chart {
 display: none;
 }
@@ -1921,9 +1921,6 @@ padding-top: 12px;
 }
 }
 @media (min-width: 1024px) and (max-height: 710px) {
-.preview.is-expanded .preview__chart {
-display: none;
-}
 .preview.is-expanded .preview__copy {
 line-height: 1.5;
 }
