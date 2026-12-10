@@ -112,16 +112,21 @@
            scene runs straight into the page instead of stopping at a panel. -->
       <div class="hz-scene">
         <section class="hero" aria-labelledby="hero-title">
-          <!-- The sky (1.12): an angular mass with projecting floor plates
-               and a steel truss climbing past it towards a light high on
-               the right, in navy mist, as faint as Founders' stairs
-               (rendered from a small scene, not generated or photographed).
-               The fluted glass (29.10) is the preview ?investors=flutes,
-               loaded only then. -->
+          <!-- The sky (6.12): a soaring faceted concrete tower with cantilevered
+               floor slabs and a rising diagonal buttress, graded as light and
+               shade through soft-light on the page's navy exactly as Founders'
+               stairs are (docs/tools/arch-hero.py). The 1.12 mist render stays
+               as ?investors=mist, and the fluted glass (29.10) as ?investors=flutes. -->
           <div class="hz-photo hz-photo--art" aria-hidden="true">
             <picture>
+              <source media="(max-width: 1023px) and (max-aspect-ratio: 3/4)" srcset="hero-investors-tower-crop.webp" width="992" height="1371" />
+              <img src="hero-investors-tower.webp" srcset="hero-investors-tower-640.webp 640w, hero-investors-tower-1024.webp 1024w, hero-investors-tower.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1371" alt="" fetchpriority="high" decoding="async" />
+            </picture>
+          </div>
+          <div class="hz-photo hz-photo--mist" aria-hidden="true">
+            <picture>
               <source media="(max-width: 1023px) and (max-aspect-ratio: 3/4)" srcset="hero-investors-mist-crop.webp" width="992" height="1371" />
-              <img src="hero-investors-mist.webp" srcset="hero-investors-mist-640.webp 640w, hero-investors-mist-1024.webp 1024w, hero-investors-mist.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1371" alt="" fetchpriority="high" decoding="async" />
+              <img src="hero-investors-mist.webp" srcset="hero-investors-mist-640.webp 640w, hero-investors-mist-1024.webp 1024w, hero-investors-mist.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1371" alt="" loading="lazy" decoding="async" />
             </picture>
           </div>
           <div class="hz-photo hz-photo--flutes" aria-hidden="true">
@@ -241,12 +246,15 @@
         </ul>
       </section>
 
-      <!-- HOW WE WORK: on the page's colour, with the hero's architecture
-           along its top (1.12): the floor plates and the truss closer to, in
-           the same mist. The fluted glass it had is the preview ?hww=flutes,
-           loaded only then; the points sit on one trail. -->
+      <!-- HOW WE WORK: on the page's colour, with a closer upward view of
+           the hero's cantilevered floor plates and diagonal concrete ribs
+           along its top (6.12). The 1.12 mist render stays as ?hww=mist, and
+           the fluted glass as ?hww=flutes; the points sit on one trail. -->
       <section class="aud-work aud-work--investors" aria-labelledby="aud-work-title">
         <div class="aud-work__photo aud-work__photo--art" aria-hidden="true">
+          <img src="hww-investors-tower.webp" srcset="hww-investors-tower-640.webp 640w, hww-investors-tower-1024.webp 1024w, hww-investors-tower.webp 1920w" sizes="(min-width: 1024px) 1920px, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="aud-work__photo aud-work__photo--mist" aria-hidden="true">
           <img src="hww-investors-mist.webp" srcset="hww-investors-mist-640.webp 640w, hww-investors-mist-1024.webp 1024w, hww-investors-mist.webp 1920w" sizes="(min-width: 1024px) 1920px, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="aud-work__photo aud-work__photo--flutes" aria-hidden="true">
