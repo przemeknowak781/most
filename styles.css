@@ -6463,25 +6463,26 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   object-position: 50% 52%;
 }
 
+/* The shade behind the copy is one soft veil centred on the copy column
+   (the team, 10.12: "a black ugly gradient" on the hero). It used to be
+   three gradients - an ellipse, a band along the top and one down the
+   left - which pooled to some 60% black in the top left corner; on the
+   lighter mist of 1.12 that read as fog, on the clear architecture of 6.12
+   as a black smear. The veil keeps every line of hero type at AA (small
+   type 4.5:1, the headline 3:1) from 360 to 2560px. */
 .page--horizon .hz-photo::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
-  background:
-    radial-gradient(ellipse 56% 58% at 24% 40%, rgba(var(--hz-shade), 0.42), rgba(var(--hz-shade), 0.26) 55%, transparent 84%),
-    linear-gradient(180deg, rgba(var(--hz-shade), 0.4) 0%, rgba(var(--hz-shade), 0.22) 26%, rgba(var(--hz-shade), 0.08) 50%, transparent 76%, rgba(var(--hz-shade), 0.1) 100%),
-    linear-gradient(90deg, rgba(var(--hz-shade), 0.3), rgba(var(--hz-shade), 0.08) 44%, transparent 74%);
+  background: radial-gradient(ellipse 72% 78% at 18% 34%, rgba(var(--hz-shade), 0.5), rgba(var(--hz-shade), 0.42) 38%, rgba(var(--hz-shade), 0.2) 66%, transparent 90%);
 }
 
-/* Below a laptop the tagline runs the full width of the screen, halfway
-   down the hero: the shade stays a little deeper further down */
+/* Below a laptop the copy runs the full width of the screen, down to
+   halfway: the veil is wider and reaches a little lower */
 @media (max-width: 1023px) {
   .page--horizon .hz-photo::after {
-    background:
-      radial-gradient(ellipse 95% 52% at 40% 38%, rgba(var(--hz-shade), 0.46), rgba(var(--hz-shade), 0.28) 55%, transparent 88%),
-      linear-gradient(180deg, rgba(var(--hz-shade), 0.44) 0%, rgba(var(--hz-shade), 0.3) 26%, rgba(var(--hz-shade), 0.18) 50%, rgba(var(--hz-shade), 0.08) 70%, transparent 82%, rgba(var(--hz-shade), 0.1) 100%),
-      linear-gradient(90deg, rgba(var(--hz-shade), 0.3), rgba(var(--hz-shade), 0.08) 44%, transparent 74%);
+    background: radial-gradient(ellipse 130% 62% at 30% 34%, rgba(var(--hz-shade), 0.52), rgba(var(--hz-shade), 0.44) 42%, rgba(var(--hz-shade), 0.2) 70%, transparent 92%);
   }
 }
 
@@ -11346,10 +11347,17 @@ main {
   }
 
   /* one tracked line of capitals: balanced, so the last word never sits
-     alone on a narrow phone; 16px over the headline, as on every hero */
+     alone on a narrow phone; 16px over the headline, as on every hero.
+     On a phone it breaks in two ("let's make the most / at every stage"),
+     and the two lines get room between them (the team, 10.12): at the
+     shared 1.1 they read as one cramped block. The extra half-leading
+     over the first line and under the last is taken back from the
+     margins, so only the gap between the lines grows. */
   .page--home .hero-content .eyebrow {
-    margin-bottom: var(--eyebrow-gap);
+    margin-top: -0.35em;
+    margin-bottom: calc(var(--eyebrow-gap) - 0.35em);
     font-size: var(--m-label);
+    line-height: 1.8;
     text-wrap: balance;
   }
 
@@ -11470,10 +11478,11 @@ main {
     width: 100%;
     max-width: none;
     height: var(--photo-h);
-    /* the misty ranges left of the lit peaks, as on a desktop (the team,
-       3.12: the sunlit peaks drew the eye from the copy); unmirrored */
-    object-position: 20% 50%;
-    transform: none;
+    /* the middle of the photograph, mirrored as before 3.12: the misty
+       ranges alone (3.12) read as no photograph at all (the team, 10.12),
+       the lit peaks at the right edge drew the eye from the copy */
+    object-position: 50% 50%;
+    transform: scaleX(-1);
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%);
     mask-image: linear-gradient(180deg, transparent, #000 18%);
   }
@@ -12201,29 +12210,30 @@ main {
   }
 
   .page--home .hero-bg {
-    transform: scale(1.3);
+    transform: scaleX(-1) scale(1.3);
     transform-origin: 50% 100%;
   }
 }
 
-/* The closer framing is where the photo stands, not motion, so less
-   motion keeps it (its general rule stills every hero layer with
-   transform: none, which on a phone showed the photo at the old size). */
+/* The mirror and the closer framing are where the photo stands, not
+   motion, so less motion keeps them (its general rule stills every hero
+   layer with transform: none, which on a phone showed the photo unmirrored
+   and at the old size). */
 @media (max-width: 767px) and (prefers-reduced-motion: reduce),
   (max-width: 1023px) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
   .page--home .hero-bg {
-    transform: none !important;
+    transform: scaleX(-1) !important;
   }
 }
 
 @media (max-width: 767px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
   .page--home .hero-bg {
-    transform: scale(1.3) !important;
+    transform: scaleX(-1) scale(1.3) !important;
   }
 }
 
-/* an upright phone gets its own crop (background-crop-home), cut around
-   those ranges: centred */
+/* an upright phone gets its own crop (background-crop-home), cut from the
+   middle of the photograph (10.12): centred */
 @media (max-width: 480px) and (max-aspect-ratio: 3/4) {
   .page--home .hero-bg {
     object-position: 50% 50%;
@@ -17633,15 +17643,14 @@ main {
   }
 }
 
-/* on a small laptop the tagline reaches the portico's lit slab: a light
-   shade where it ends keeps the small type at 4.5:1 */
+/* on a small laptop the tagline reaches the portico's lit slab: a second,
+   wide and light veil where it ends keeps the small type at 4.5:1 (it was
+   a dark 62% blot in the middle of the hero, 6.12) */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .page--horizon :is(.hz-photo--art, .hz-photo--mist)::after {
     background:
-      radial-gradient(ellipse 46% 36% at 56% 38%, rgba(var(--hz-shade), 0.62), rgba(var(--hz-shade), 0.28) 58%, transparent),
-      radial-gradient(ellipse 56% 58% at 24% 40%, rgba(var(--hz-shade), 0.46), rgba(var(--hz-shade), 0.28) 55%, transparent 84%),
-      linear-gradient(180deg, rgba(var(--hz-shade), 0.4) 0%, rgba(var(--hz-shade), 0.22) 26%, rgba(var(--hz-shade), 0.08) 50%, transparent 76%, rgba(var(--hz-shade), 0.1) 100%),
-      linear-gradient(90deg, rgba(var(--hz-shade), 0.34), rgba(var(--hz-shade), 0.1) 46%, transparent 74%);
+      radial-gradient(ellipse 64% 46% at 44% 40%, rgba(var(--hz-shade), 0.4), rgba(var(--hz-shade), 0.24) 50%, transparent 88%),
+      radial-gradient(ellipse 72% 78% at 18% 34%, rgba(var(--hz-shade), 0.5), rgba(var(--hz-shade), 0.42) 38%, rgba(var(--hz-shade), 0.2) 66%, transparent 90%);
   }
 }
 

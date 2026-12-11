@@ -843,6 +843,24 @@ function setupAudienceTriptych() {
     if (label) label.textContent = open ? "show less" : "read more";
   }
 
+  /* A card opens downwards (the team, 10.12): its head - number, name,
+     drawing and toggle - keeps its place on screen and the copy unfolds
+     under it; closing it keeps the head in place too. Left alone, Chrome's
+     scroll anchoring held the cards below still instead, so the second and
+     third cards opened upwards, their heads pushed off the top of the
+     screen. The correction runs at once and again before the next paint,
+     after the browser has made its own adjustment. */
+  function foldInPlace(card, open) {
+    const top = card.getBoundingClientRect().top;
+    const hold = () => {
+      const shift = card.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
+    };
+    setFolded(card, open);
+    hold();
+    window.requestAnimationFrame(hold);
+  }
+
   function foldAll() {
     activeIndex = null;
     chosen = null;
@@ -929,7 +947,7 @@ function setupAudienceTriptych() {
     toggle.addEventListener("click", (e) => {
       e.preventDefault();
       if (compactMode) {
-        setFolded(card, !card.classList.contains("is-expanded"));
+        foldInPlace(card, !card.classList.contains("is-expanded"));
         return;
       }
       /* show less closes the card; read more opens it */
@@ -947,7 +965,7 @@ function setupAudienceTriptych() {
       const selection = window.getSelection && window.getSelection();
       if (selection && !selection.isCollapsed) return;
       if (compactMode) {
-        setFolded(card, true);
+        foldInPlace(card, true);
         return;
       }
       chosen = cards.indexOf(card);
