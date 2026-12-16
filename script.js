@@ -1239,14 +1239,16 @@ function setupMemberReadmore() {
   });
 }
 
-/* Our Expertise on Home, on a phone (the team, 3.12): each card shows its
-   name, its drawing and its questions, and its own call to action ("Let's
-   hire" and so on) opens what the area covers under them, with the link to
-   Contact after the list and "Show less" to fold it again - so the six stay
-   short until a reader asks for more. From a tablet up, and without
-   JavaScript, every list shows as before; the button is the script's and
-   the stylesheet shows it only on a phone. Folding keeps the button where
-   it was on screen, as the team's bios do. */
+/* Our Expertise on Home (the team: on a phone 3.12, at every width 14.12):
+   each card shows its name, its drawing and its questions, and its own
+   call to action ("Let's hire" and so on) opens what the area covers under
+   them, with the link to Contact after the list and "Show less" to fold it
+   again - so the six stay short until a reader asks for more. Without
+   JavaScript every list shows as before; the button is the script's.
+   Opening keeps the card's top edge where it was on screen, so the card
+   grows only downwards (Chrome's scroll anchoring could otherwise hold the
+   cards below still and push this one up); folding keeps the button where
+   it was, as the team's bios do. */
 function setupExpertiseCards() {
   const list = document.querySelector(".home-expertise__list");
   if (!list) return;
@@ -1272,14 +1274,18 @@ function setupExpertiseCards() {
     btn.append(label, sign);
     item.appendChild(btn);
     btn.addEventListener("click", () => {
-      const before = btn.getBoundingClientRect().top;
-      const open = item.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", String(open));
-      label.textContent = open ? "Show less" : word;
-      if (!open) {
-        const shift = btn.getBoundingClientRect().top - before;
+      const opening = !item.classList.contains("is-open");
+      const anchor = opening ? item : btn;
+      const before = anchor.getBoundingClientRect().top;
+      const hold = () => {
+        const shift = anchor.getBoundingClientRect().top - before;
         if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
-      }
+      };
+      item.classList.toggle("is-open", opening);
+      btn.setAttribute("aria-expanded", String(opening));
+      label.textContent = opening ? "Show less" : word;
+      hold();
+      window.requestAnimationFrame(hold);
     });
   });
   list.classList.add("has-toggles");
