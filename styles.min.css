@@ -5348,6 +5348,7 @@ padding-bottom: 0;
 --curve-head: clamp(140px, 10vw, 150px);
 --curve-cols: 7;
 --curve-end: 1;
+--curve-start: 0;
 grid-column: 1 / -1;
 margin-top: clamp(24px, 3vw, 48px);
 padding: var(--curve-head) 0 0;
@@ -5369,10 +5370,13 @@ border-top: 2px solid var(--aud-accent);
 background: var(--curve-sky);
 }
 :is(.page--founders, .page--investors) .aud-curve::after {
-right: 100%;
-bottom: -1px;
-height: 2px;
-background: var(--aud-accent);
+right: calc(100% - 1px);
+bottom: -3px;
+width: calc(var(--aud-section-x) + 8px);
+box-sizing: border-box;
+height: calc(var(--curve-plot) * var(--curve-start) + 4px);
+border-top: 2px solid var(--aud-accent);
+background: var(--curve-sky);
 }
 :is(.page--founders, .page--investors) .aud-curve__chart {
 position: absolute;
@@ -5460,7 +5464,7 @@ content: none;
 :is(.page--founders, .page--investors) .aud-curve__label {
 position: absolute;
 right: clamp(6px, 0.7vw, 12px);
-bottom: calc(var(--curve-plot) * var(--y) + var(--curve-lead));
+bottom: calc(var(--curve-plot) * (var(--y) + var(--lift, 0)) + var(--curve-lead));
 left: clamp(6px, 0.7vw, 12px);
 display: flex;
 flex-direction: column;
@@ -5478,7 +5482,7 @@ position: absolute;
 top: calc(100% + 8px);
 left: 50%;
 width: 1px;
-height: calc(var(--curve-lead) - 18px);
+height: calc(var(--curve-lead) + var(--curve-plot) * var(--lift, 0) - 18px);
 background: repeating-linear-gradient(180deg, rgba(var(--aud-accent-rgb), 0.7) 0 2px, transparent 2px 5px);
 }
 :is(.page--founders, .page--investors) .aud-curve__num {
@@ -5735,11 +5739,13 @@ border-top: 2px solid var(--aud-accent);
 background: var(--curve-sky);
 }
 .page--companies .aud-ridge::after {
-right: 100%;
-bottom: -1px;
-width: var(--aud-section-x);
-height: 2px;
-background: var(--aud-accent);
+right: calc(100% - 1px);
+bottom: -3px;
+box-sizing: border-box;
+width: calc(var(--aud-section-x) + 8px);
+height: calc(var(--ridge-h) * var(--ridge-start, 0) + 4px);
+border-top: 2px solid var(--aud-accent);
+background: var(--curve-sky);
 }
 .aud-ridge__chart {
 position: absolute;
@@ -5792,9 +5798,10 @@ opacity: 0;
 scale: 0.4;
 transition: opacity 500ms ease, scale 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.aud-ridge__dot:nth-of-type(1) { transition-delay: 380ms; }
-.aud-ridge__dot:nth-of-type(2) { transition-delay: 860ms; }
-.aud-ridge__dot:nth-of-type(3) { transition-delay: 1360ms; }
+.aud-ridge__dot:nth-of-type(1) { transition-delay: 450ms; }
+.aud-ridge__dot:nth-of-type(2) { transition-delay: 880ms; }
+.aud-ridge__dot:nth-of-type(3) { transition-delay: 1420ms; }
+.aud-ridge__dot:nth-of-type(4) { transition-delay: 1640ms; }
 .aud-ridge.is-visible .aud-ridge__dot {
 opacity: 1;
 scale: 1;

@@ -7322,15 +7322,19 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     --curve-head: clamp(140px, 10vw, 150px);
     --curve-cols: 7;
     /* where the line meets the column's right edge, as a share of the
-       plot's height: the run-on to the window's edge keeps that height */
+       plot's height: the run-on to the window's edge keeps that height;
+       and where it leaves the left one (the foot, unless the line starts
+       higher, as Investors' hero trail does) */
     --curve-end: 1;
+    --curve-start: 0;
     grid-column: 1 / -1;
     margin-top: clamp(24px, 3vw, 48px);
     padding: var(--curve-head) 0 0;
   }
 
-  /* past the column, out to the window's edges: the top at the right,
-     with the band's sky under it, and the foot at the left */
+  /* past the column, out to the window's edges, each at the line's height
+     there with the band's sky under it: the top at the right, the start
+     at the left (the foot on Founders) */
   :is(.page--founders, .page--investors) .aud-curve::before,
   :is(.page--founders, .page--investors) .aud-curve::after {
     content: "";
@@ -7353,11 +7357,16 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     background: var(--curve-sky);
   }
 
+  /* as the right's, mirrored (16.12: Investors' line starts above the
+     foot, so its run-on keeps that height with the sky under it) */
   :is(.page--founders, .page--investors) .aud-curve::after {
-    right: 100%;
-    bottom: -1px;
-    height: 2px;
-    background: var(--aud-accent);
+    right: calc(100% - 1px);
+    bottom: -3px;
+    width: calc(var(--aud-section-x) + 8px);
+    box-sizing: border-box;
+    height: calc(var(--curve-plot) * var(--curve-start) + 4px);
+    border-top: 2px solid var(--aud-accent);
+    background: var(--curve-sky);
   }
 
   :is(.page--founders, .page--investors) .aud-curve__chart {
@@ -7462,11 +7471,13 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   }
 
   /* the words over the point, the number over the words, and a dotted lead
-     down to the point */
+     down to the point; --lift (a share of the plot) raises one area's
+     words further where the line climbs steeply across its column
+     (Investors' 06 on the hero's trail, 16.12) */
   :is(.page--founders, .page--investors) .aud-curve__label {
     position: absolute;
     right: clamp(6px, 0.7vw, 12px);
-    bottom: calc(var(--curve-plot) * var(--y) + var(--curve-lead));
+    bottom: calc(var(--curve-plot) * (var(--y) + var(--lift, 0)) + var(--curve-lead));
     left: clamp(6px, 0.7vw, 12px);
     display: flex;
     flex-direction: column;
@@ -7485,7 +7496,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     top: calc(100% + 8px);
     left: 50%;
     width: 1px;
-    height: calc(var(--curve-lead) - 18px);
+    height: calc(var(--curve-lead) + var(--curve-plot) * var(--lift, 0) - 18px);
     background: repeating-linear-gradient(180deg, rgba(var(--aud-accent-rgb), 0.7) 0 2px, transparent 2px 5px);
   }
 
@@ -7766,10 +7777,11 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
    The team liked how Founders' curve and Investors' ridge run into the
    band below and missed it here. Under the hub, a ridge in the band's own
    grey (the land's colour, --hz-field) with the orange route along its
-   crest: it draws in from the left as it comes into view, over three
-   summits lit by a dot each, as on the hero's route, and runs on at the
-   edges - along the foot at the left, at its height at the right - so
-   the section ends at the ridge's foot and the band rises out of it.
+   crest: it draws in from the left as it comes into view, in the hero's
+   trail's own shape (16.12, the team: as the hero's chart), lit by a dot
+   where the hero has its four checkpoints, and runs on at the edges at
+   its own heights (--ridge-start, --ridge-end), so the section ends at
+   the ridge's foot and the band rises out of it.
    From 1024px; a phone keeps the list and the plain cream. */
 .page--companies {
   --curve-sky: var(--hz-field);
@@ -7799,9 +7811,9 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     translate: none;
   }
 
-  /* past the column, out to the window's edges: at its height on the
-     right, with the band's sky under it, and along the foot on the left
-     (a little past the right edge, which the root clips) */
+  /* past the column, out to the window's edges, each at the line's height
+     there with the band's sky under it (a little past the edges, which
+     the root clips) */
   .page--companies .aud-ridge::before,
   .page--companies .aud-ridge::after {
     content: "";
@@ -7820,11 +7832,13 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   }
 
   .page--companies .aud-ridge::after {
-    right: 100%;
-    bottom: -1px;
-    width: var(--aud-section-x);
-    height: 2px;
-    background: var(--aud-accent);
+    right: calc(100% - 1px);
+    bottom: -3px;
+    box-sizing: border-box;
+    width: calc(var(--aud-section-x) + 8px);
+    height: calc(var(--ridge-h) * var(--ridge-start, 0) + 4px);
+    border-top: 2px solid var(--aud-accent);
+    background: var(--curve-sky);
   }
 
   .aud-ridge__chart {
@@ -7889,9 +7903,10 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     transition: opacity 500ms ease, scale 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
   }
 
-  .aud-ridge__dot:nth-of-type(1) { transition-delay: 380ms; }
-  .aud-ridge__dot:nth-of-type(2) { transition-delay: 860ms; }
-  .aud-ridge__dot:nth-of-type(3) { transition-delay: 1360ms; }
+  .aud-ridge__dot:nth-of-type(1) { transition-delay: 450ms; }
+  .aud-ridge__dot:nth-of-type(2) { transition-delay: 880ms; }
+  .aud-ridge__dot:nth-of-type(3) { transition-delay: 1420ms; }
+  .aud-ridge__dot:nth-of-type(4) { transition-delay: 1640ms; }
 
   .aud-ridge.is-visible .aud-ridge__dot {
     opacity: 1;
