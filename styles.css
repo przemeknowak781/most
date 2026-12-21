@@ -1674,6 +1674,31 @@ main:focus {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
 }
 
+/* ===== AUDIENCE ROUTE ICONS (21 Dec 2026) ===== START =====
+   Each card's chart draws its own route (founders: a rising curve,
+   companies: a flat line with three squares, investors: a stepped line)
+   instead of the one hero trail on all three. The chart sets its route's
+   colour, and the SVGs draw in currentColor, so line, dots and the faint
+   divider underneath all take the same --accent. The investors' drawing
+   had kept the old #5b7ab0 while its card had moved to #7391c4. The rest
+   of the chart's sizing (width, max-height, the divider, the short-window
+   and phone/tablet rules) was already here; see .preview__chart above,
+   .preview.is-expanded .preview__route and the "Three routes" media
+   queries. */
+.preview__chart--founders  { --accent: #d17e5f; }
+.preview__chart--companies { --accent: #ab8e82; }
+.preview__chart--investors { --accent: #7391c4; }
+
+.preview__chart {
+  color: var(--accent);
+}
+
+/* the end dot sits on the viewBox's edge band: let it show whole */
+.preview__route {
+  overflow: visible;
+}
+/* ===== END AUDIENCE ROUTE ICONS (21 Dec 2026) ===== */
+
 .preview__num {
   color: var(--accent-text, var(--accent));
   font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
@@ -8460,54 +8485,17 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
     transform: none !important;
     transition: none !important;
   }
-
-  .page--home .home-expertise .ex-icon path {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-  }
 }
 /* === end WHO WE ARE === */
 
-/* === OUR EXPERTISE on Home ===
-   The meeting of 25.10: the section stays dark and shows the six areas as
-   cards - rounded and softly lit, as the routes' cards (Three routes, and
-   About's "Find the Route"), but all six in one light, the site's warm
-   one, never the three routes' colours: an area is not Founders' or
-   Investors' own. Each card: its drawing small and half see-through (not
-   blurred), the name, a few words on it (the Expertise page's own lines,
-   shortened) and its call to action, which opens Contact; the whole card
-   is the link's target. Behind them About's Track Record treatment: the
-   concrete fins, toned into the navy above and below. (The earlier
-   previews - larger drawings, tiles, the light section and the coloured
-   tiles - were set aside at that meeting.)
-   It starts under Three routes' torn bottom edge, as Who we are did (one
-   cut depth up, so its ground fills to the edge's rim), on navy deepening
-   to navy-deep, where the client marks carry on. */
-.home-expertise {
-  --hx-under: var(--audience-cut-depth);
-  /* the torn edge's line runs about 1.5 cut depths under the section's
-     top at the left, higher to the right; the eyebrow stands at the left,
-     under the line's lowest dip, and as far under it as Who we are's
-     eyebrow stands under the hero's band */
-  --hx-air: clamp(64px, 9vh, 112px);
-  /* the drawings: small (the meeting of 25.10) */
-  --hx-icon: clamp(36px, 2.9vw, 44px);
-  --hx-pad: clamp(24px, 2.2vw, 34px);
-  /* the cards' light: the trail's peach, the one warm light for all six */
-  --hx-light: 255, 168, 110;
-  position: relative;
-  isolation: isolate;
-  margin-top: calc(-1 * var(--hx-under));
-  padding: calc(var(--hx-under) * 1.5 + var(--hx-air)) var(--container-x) clamp(88px, 12vh, 140px);
-  background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 46%, var(--navy-deep) 100%);
-  color: var(--light);
-}
-
-/* Track Record's fins (About Us), from under the torn edge: hung from
-   their top, as there, and gone before the ledge the photograph has 57%
-   down; a veil of the section's own navy over them, warmer on the right,
-   so they read as rhythm behind the cards, not as a picture */
+/* ===== EXPERTISE BACKGROUND (added back 21 Dec 2026) ===== START =====
+   Brought back from the old Our Expertise section: Track Record's fins
+   (About Us) behind the new Expertise cards, from under the torn edge,
+   hung from their top and gone before the photograph's ledge, under a
+   veil of the section's navy, warmer on the right. The section itself
+   (position: relative; isolation: isolate) comes from expertise-cards.css. */
 .home-expertise__bg {
+  --hx-bg-h: 1290px;
   position: absolute;
   inset: var(--hx-under) 0 0;
   z-index: -1;
@@ -8518,11 +8506,12 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .home-expertise__bg img {
   display: block;
   width: 100%;
-  height: 100%;
+  /* a fixed height (the section's closed height at each width), not 100%:
+     opening a card makes the section taller, and the fins must not grow
+     or shrink with it - the box clips them instead */
+  height: var(--hx-bg-h);
   object-fit: cover;
   object-position: 50% 0;
-  /* the copper of the photograph a step quieter than on About, where the
-     figures stand on it: here six cards do */
   filter: saturate(0.6);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 36%, transparent 56%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 36%, transparent 56%);
@@ -8531,422 +8520,31 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
 .home-expertise__bg::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--hx-bg-h);
   background:
     radial-gradient(55% 46% at 84% 34%, rgba(255, 97, 44, 0.07), transparent 70%),
     linear-gradient(180deg, rgba(22, 24, 34, 0.95) 0%, rgba(20, 22, 32, 0.86) 26%, rgba(16, 19, 28, 0.84) 50%, rgba(10, 13, 22, 0.92) 78%, transparent 100%);
 }
 
-/* the head over the six, as Three routes' and About's heads stand */
-.home-expertise__inner {
-  position: relative;
-}
-
-.home-expertise__copy {
-  max-width: 40rem;
-}
-
-/* Who we are's eyebrow, title and lede: the type scale's roles */
-.home-expertise__eyebrow {
-  margin: 0 0 18px;
-  color: var(--eyebrow-color);
-  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-}
-
-.home-expertise__title {
-  margin: 0 0 var(--head-lede-gap);
-  color: var(--light);
-  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
-  letter-spacing: var(--ls-heading);
-  text-wrap: balance;
-}
-
-.home-expertise__lede {
-  margin: 0;
-  color: var(--light-80);
-  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
-  text-wrap: pretty;
-}
-
-.home-expertise__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 1.8vw, 28px);
-  margin: clamp(40px, 5.2vh, 64px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* the card: Three routes' glass (16px corner, a hairline, a faint light
-   fill) with the warm light coming in at its top left */
-.home-expertise__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas:
-    "art"
-    "name"
-    "desc"
-    "cta";
-  min-height: clamp(220px, 17vw, 264px);
-  padding: var(--hx-pad);
-  border: 1px solid rgba(240, 235, 233, 0.1);
-  border-radius: 16px;
-  background:
-    radial-gradient(110% 80% at 0% 0%, rgba(var(--hx-light), 0.1), transparent 62%),
-    linear-gradient(180deg, rgba(240, 235, 233, 0.045), rgba(240, 235, 233, 0.012));
-  box-shadow: inset 0 1px 0 rgba(240, 235, 233, 0.05);
-  transition: border-color 280ms ease, background-color 280ms ease, transform 280ms var(--ease-out);
-}
-
-.home-expertise__item:hover,
-.home-expertise__item:focus-within {
-  border-color: rgba(var(--hx-light), 0.32);
-  background-color: rgba(var(--hx-light), 0.035);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-expertise__item:hover {
-    transform: translateY(-3px);
+@media (max-width: 1279px) {
+  .home-expertise__bg {
+    --hx-bg-h: 1490px;
   }
 }
 
-/* the drawing: small, its strokes as drawn, half see-through */
-.home-expertise__art {
-  grid-area: art;
-  display: flex;
-  align-items: flex-start;
-  height: var(--hx-icon);
-  margin-bottom: clamp(18px, 1.8vw, 24px);
-  opacity: 0.6;
-}
-
-.home-expertise .ex-icon {
-  height: 100%;
-}
-
-.home-expertise__name {
-  grid-area: name;
-  max-width: 12em;
-  color: var(--light);
-  font: 500 clamp(20px, 1.6vw, 24px) / 1.15 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.home-expertise__desc {
-  grid-area: desc;
-  max-width: 24em;
-  margin-top: 10px;
-  color: var(--light-60);
-  font: 400 15px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
-  text-wrap: pretty;
-}
-
-/* the call to action, in the words of the Expertise page, in orange; it
-   opens Contact, and the whole card is its target */
-.home-expertise__cta {
-  grid-area: cta;
-  --link-ink: var(--orange);
-  justify-self: start;
-  display: inline-flex;
-  min-height: 44px;
-  margin-top: clamp(14px, 1.6vw, 20px);
-  white-space: nowrap;
-}
-
-.home-expertise__cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-}
-
-/* The drawing beside the words (the review of 31.10): the name, the line
-   and the call to action keep to the left, and the drawing stands at the
-   right, level with the name - larger than before, in fuller ink and a
-   firmer stroke, so it reads at a glance. Every card gives the drawing
-   the same column, so the words of all six share one edge. To leave the
-   words a readable measure beside it, the cards stand three to a row from
-   1280px, two from 768px, one on a phone. The drawing above the name, as
-   it was, is ?expertise=top. */
-.home-expertise {
-  --hx-art-w: clamp(96px, 8.4vw, 132px);
-  --hx-art-h: clamp(46px, 3.9vw, 60px);
-}
-
-:root:not([data-expertise="top"]) .home-expertise__item {
-  grid-template-columns: minmax(0, 1fr) var(--hx-art-w);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "name art"
-    "desc art"
-    "cta art";
-  column-gap: clamp(14px, 1.4vw, 22px);
-}
-
-:root:not([data-expertise="top"]) .home-expertise__art {
-  justify-content: flex-end;
-  align-self: start;
-  height: var(--hx-art-h);
-  margin: 0;
-  opacity: 0.92;
-}
-
-:root:not([data-expertise="top"]) .home-expertise .ex-icon {
-  max-width: 100%;
-}
-
-/* in the drawing's own units, so the draw-in's dashes still fit it */
-:root:not([data-expertise="top"]) .home-expertise .ex-icon path {
-  stroke-width: 1.5;
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  :root:not([data-expertise="top"]) .home-expertise__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 1023px) {
+  .home-expertise__bg {
+    --hx-bg-h: 1380px;
   }
-}
-
-@media (max-width: 767px) {
-  .home-expertise {
-    --hx-art-w: 88px;
-    --hx-art-h: 44px;
-  }
-
-  :root:not([data-expertise="top"]) .home-expertise__list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* the six draw as one, each drawing a beat after the one before it: row
-   by row, left to right, in the order they are read */
-[data-draw-group] .ex-icon.is-drawing path {
-  transition-delay: var(--draw-delay, 0ms);
-}
-/* What each area covers (the copy of 25.11): under the questions, the
-   card's full width, in the small type and short orange dashes of Three
-   routes' lists, a hairline above it; the call to action keeps the foot
-   of the card, so the six still end on one line in each row. */
-.home-expertise__points {
-  grid-area: points;
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  margin: 16px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid rgba(240, 235, 233, 0.1);
-  list-style: none;
-}
-
-.home-expertise__points li {
-  position: relative;
-  padding-left: 18px;
-  color: rgba(240, 235, 233, 0.74);
-  font: 400 14px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
-  text-wrap: pretty;
-}
-
-.home-expertise__points li::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 0;
-  width: 8px;
-  height: 1px;
-  background: var(--orange);
-  opacity: 0.75;
-}
-
-.home-expertise__item {
-  grid-template-rows: auto auto auto 1fr auto;
-  grid-template-areas:
-    "art"
-    "name"
-    "desc"
-    "points"
-    "cta";
-}
-
-/* The card as the wireframe of 2.12 lays it: the name centred at the top,
-   in room for two lines so the single-line names stand level with the
-   others; the drawing centred under it; then, from the left edge, the
-   questions, a hairline, what the area covers and, at the foot, the call
-   to action, so the six still end on one line in each row. */
-:root:not([data-expertise="top"]) .home-expertise__item {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr auto;
-  grid-template-areas:
-    "name"
-    "art"
-    "desc"
-    "points"
-    "cta";
-}
-
-:root:not([data-expertise="top"]) .home-expertise__name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  min-height: 2.3em;
-  max-width: 14em;
-  text-align: center;
-}
-
-:root:not([data-expertise="top"]) .home-expertise__art {
-  justify-content: center;
-  justify-self: center;
-  width: var(--hx-art-w);
-  height: var(--hx-art-h);
-  margin: clamp(14px, 1.4vw, 20px) 0 clamp(16px, 1.6vw, 22px);
-}
-
-.home-expertise__desc {
-  max-width: none;
-  margin-top: 0;
 }
 
 @media (max-width: 639px) {
-  :root:not([data-expertise="top"]) .page--home .home-expertise__item {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto auto;
-    grid-template-areas:
-      "name"
-      "art"
-      "desc"
-      "points"
-      "cta";
-  }
-
-  :root:not([data-expertise="top"]) .page--home .home-expertise__name {
-    min-height: 0;
-  }
-
-  .home-expertise__points {
-    margin-top: 14px;
-    padding-top: 12px;
+  .home-expertise__bg {
+    --hx-bg-h: 2020px;
   }
 }
-/* Folded cards (the team: on a phone 3.12, at every width 14.12): each
-   card shows its name, its drawing and its questions; its call to action
-   ("Let's start" and so on, with a plus) is the card's only one and opens,
-   downwards, what the area covers, the link to Contact after it and "Show
-   less". The card itself is no longer a link to Contact: only the button
-   and the link act, and the card does not lift under the pointer. The
-   button is the script's (.has-toggles); without the script every list
-   shows and the call to action is the link, as before. Until 14.12 the
-   button showed on a laptop beside the link - the shared .link-arrow
-   style, later in the sheet, overrode its hiding - so the call to action
-   read twice. */
-.home-expertise__list.has-toggles {
-  align-items: start;
-}
-
-:root .page--home .home-expertise__list.has-toggles .home-expertise__item {
-  min-height: 0;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto;
-  grid-template-areas:
-    "name"
-    "art"
-    "desc"
-    "points"
-    "cta"
-    "more";
-}
-
-:root[data-expertise="top"] .page--home .home-expertise__list.has-toggles .home-expertise__item {
-  grid-template-areas:
-    "art"
-    "name"
-    "desc"
-    "points"
-    "cta"
-    "more";
-}
-
-/* folded, the questions keep room for their longest card (four lines
-   below 1440px, three from there), so the cards of a row end level and
-   their buttons stand on one line */
-@media (min-width: 768px) {
-  .home-expertise__list.has-toggles .home-expertise__desc {
-    min-height: calc(4 * 1.55em);
-  }
-}
-
-@media (min-width: 1440px) {
-  .home-expertise__list.has-toggles .home-expertise__desc {
-    min-height: calc(3 * 1.55em);
-  }
-}
-
-.home-expertise__list.has-toggles .home-expertise__item:not(.is-open) :is(.home-expertise__points, .home-expertise__cta) {
-  display: none;
-}
-
-.home-expertise__list.has-toggles .home-expertise__cta::before {
-  content: none;
-}
-
-.home-expertise__list.has-toggles .home-expertise__item:hover:not(:focus-within) {
-  border-color: rgba(240, 235, 233, 0.1);
-  background-color: transparent;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-expertise__list.has-toggles .home-expertise__item:hover {
-    transform: none;
-  }
-}
-
-.home-expertise__list.has-toggles .home-expertise__more {
-  --link-ink: var(--orange);
-  display: inline-flex;
-  grid-area: more;
-  justify-self: start;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  margin-top: 8px;
-}
-
-.home-expertise__list.has-toggles .is-open .home-expertise__more {
-  --link-ink: var(--light-60);
-  margin-top: 0;
-}
-
-.home-expertise__more-sign {
-  position: relative;
-  width: 11px;
-  height: 11px;
-}
-
-.home-expertise__more-sign::before,
-.home-expertise__more-sign::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background: currentColor;
-  translate: 0 -50%;
-  transition: rotate 240ms var(--ease-out), opacity 240ms ease;
-}
-
-.home-expertise__more-sign::after {
-  rotate: 90deg;
-}
-
-.is-open .home-expertise__more-sign::after {
-  rotate: 0deg;
-  opacity: 0;
-}
-/* === end OUR EXPERTISE on Home === */
+/* ===== END EXPERTISE BACKGROUND (added back 21 Dec 2026) ===== */
 
 /* === CLIENT MARKS on Home ===
    About Us' carousel (CLIENT MARKS, above) closes Home as well: with
@@ -8962,11 +8560,12 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   background: var(--navy-deep);
 }
 
-/* A preview, ?clients=center|right (the switch in script.js; the client,
-   18.10): the head of Who We Work With centred over the logos, or set to
-   the right as a counterweight to the left-set heads above it (from a
-   tablet up). Without the switch it stays on the left. */
-:root[data-clients="center"] .page--home .clients__head {
+/* ===== WHO WE WORK WITH CENTRED (21 Dec 2026) ===== START =====
+   The head of Who We Work With now stands centred over the logos by
+   default (it was a preview, ?clients=center). ?clients=left brings back
+   the left-set head it had, ?clients=right (from a tablet up) sets it to
+   the right as a counterweight to the left-set heads above it. */
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__head {
   margin-inline: auto;
   text-align: center;
 }
@@ -8976,7 +8575,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   text-align: right;
 }
 
-:root[data-clients="center"] .page--home .clients__lede {
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__lede {
   margin-inline: auto;
 }
 
@@ -8985,9 +8584,10 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   margin-right: 0;
 }
 
-:root[data-clients] .page--home .clients__lede {
+:root:not([data-clients="left"]) .page--home .clients__lede {
   text-wrap: balance;
 }
+/* ===== END WHO WE WORK WITH CENTRED (21 Dec 2026) ===== */
 
 /* the counterweight is a wide screen's: on a phone the right-set head
    reads as ragged, so it stays on the left there */
@@ -12678,77 +12278,6 @@ main {
   }
 }
 
-/* ---------- Our Expertise (<=1023px) ----------
-   The head, then the cards: two to a row on a tablet and on a phone on its
-   side, one on a phone held upright, where each card lays the drawing at
-   its top right, level with the name, to stay short. The torn edge above
-   is a phone's 130px cut. */
-@media (max-width: 1023px) {
-  .page--home .home-expertise {
-    --hx-air: clamp(40px, 9vw, 64px);
-    --hx-pad: 22px;
-    padding-bottom: var(--m-section);
-  }
-
-  .page--home .home-expertise__eyebrow {
-    margin-bottom: var(--eyebrow-gap);
-  }
-
-  .page--home .home-expertise__lede {
-    max-width: var(--m-measure);
-  }
-
-  .page--home .home-expertise__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 36px;
-  }
-
-  .page--home .home-expertise__item {
-    min-height: 0;
-  }
-
-  .page--home .home-expertise__name {
-    font-size: 20px;
-  }
-
-  .page--home .home-expertise__desc {
-    font-size: 15px;
-  }
-}
-
-@media (max-width: 639px) {
-  .page--home .home-expertise {
-    --hx-icon: 34px;
-  }
-
-  .page--home .home-expertise__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  .page--home .home-expertise__item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto auto;
-    grid-template-areas:
-      "name art"
-      "desc desc"
-      "cta cta";
-    column-gap: 16px;
-    padding: 20px 20px 10px;
-  }
-
-  .page--home .home-expertise__art {
-    justify-content: flex-end;
-    margin: 0;
-  }
-
-  .page--home .home-expertise__cta {
-    margin-top: 8px;
-  }
-}
-
 /* ---------- Client marks (<=1023px) ----------
    As About Us sets them: the row keeps moving at a phone's scale, the
    title and lede take the H2 and lead of the other heads here, the
@@ -16263,7 +15792,6 @@ main {
    is set from 1024px, and three section titles kept an older -0.01em of
    their own on a phone and a tablet */
 .whoweare__title,
-.home-expertise__title,
 .routes-strip__title {
   letter-spacing: var(--ls-heading);
 }
@@ -17250,11 +16778,11 @@ main {
 /* === The copy of 25.10 (the client's review of the Home texts) ===
    Some ledes and descriptions run to two paragraphs now: they keep their
    element's type and stand a short step apart. */
-:is(.whoweare__lede, .ex-rail__copy, .preview__copy, .home-expertise__lede) > p {
+:is(.whoweare__lede, .ex-rail__copy, .preview__copy) > p {
   margin: 0;
 }
 
-:is(.whoweare__lede, .ex-rail__copy, .home-expertise__lede) > p + p {
+:is(.whoweare__lede, .ex-rail__copy) > p + p {
   margin-top: 0.75em;
 }
 
@@ -17262,28 +16790,6 @@ main {
   margin-top: 0.6em;
 }
 
-/* ?excta=next|most (a preview): a call to action under Our Expertise's
-   cards, in one of the two lines the review offers; it opens Contact */
-.home-expertise__next {
-  display: none;
-}
-
-:root:is([data-excta="next"], [data-excta="most"]) .home-expertise__next {
-  display: inline-flex;
-  gap: 12px;
-  margin-top: clamp(28px, 4vh, 44px);
-  padding-inline: 26px;
-}
-
-.home-expertise__next svg {
-  width: 16px;
-  height: 16px;
-}
-
-:root[data-excta="next"] .home-expertise__next-b,
-:root[data-excta="most"] .home-expertise__next-a {
-  display: none;
-}
 /* "Europe · US · UK" is wider than "EU · US · UK" was: under 1024px, where
    the four stand in two or four narrow columns, the words take a smaller
    size than the figures so they stay within their column */

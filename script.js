@@ -1239,58 +1239,6 @@ function setupMemberReadmore() {
   });
 }
 
-/* Our Expertise on Home (the team: on a phone 3.12, at every width 14.12):
-   each card shows its name, its drawing and its questions, and its own
-   call to action ("Let's hire" and so on) opens what the area covers under
-   them, with the link to Contact after the list and "Show less" to fold it
-   again - so the six stay short until a reader asks for more. Without
-   JavaScript every list shows as before; the button is the script's.
-   Opening keeps the card's top edge where it was on screen, so the card
-   grows only downwards (Chrome's scroll anchoring could otherwise hold the
-   cards below still and push this one up); folding keeps the button where
-   it was, as the team's bios do. */
-function setupExpertiseCards() {
-  const list = document.querySelector(".home-expertise__list");
-  if (!list) return;
-  list.querySelectorAll(".home-expertise__item").forEach((item, i) => {
-    const points = item.querySelector(".home-expertise__points");
-    const cta = item.querySelector(".home-expertise__cta");
-    const name = item.querySelector(".home-expertise__name");
-    if (!points || !cta) return;
-    const word = (cta.querySelector("span") || cta).textContent.trim();
-    points.id = points.id || `hx-points-${i + 1}`;
-    if (name && !name.id) name.id = `hx-name-${i + 1}`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "home-expertise__more link-arrow";
-    btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-controls", points.id);
-    if (name) btn.setAttribute("aria-describedby", name.id);
-    const label = document.createElement("span");
-    label.textContent = word;
-    const sign = document.createElement("span");
-    sign.className = "home-expertise__more-sign";
-    sign.setAttribute("aria-hidden", "true");
-    btn.append(label, sign);
-    item.appendChild(btn);
-    btn.addEventListener("click", () => {
-      const opening = !item.classList.contains("is-open");
-      const anchor = opening ? item : btn;
-      const before = anchor.getBoundingClientRect().top;
-      const hold = () => {
-        const shift = anchor.getBoundingClientRect().top - before;
-        if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
-      };
-      item.classList.toggle("is-open", opening);
-      btn.setAttribute("aria-expanded", String(opening));
-      label.textContent = opening ? "Show less" : word;
-      hold();
-      window.requestAnimationFrame(hold);
-    });
-  });
-  list.classList.add("has-toggles");
-}
-
 /* Team portrait frames are a proposal for the client, so the page keeps the
    neutral silhouettes unless a frame is asked for: ?portraits=a (terracotta
    sky) or ?portraits=b (latte sky) - #portraits-a / #portraits-b where a
@@ -1325,9 +1273,7 @@ function setupPortraitProposal() {
 
 /* Alternatives for the client to look at, off by default (client, 6.10):
    ?titles=smaller the titles a size smaller, ?hero=low Home's mountain
-   photograph lower behind the headline, ?expertise=top the drawing above
-   the name on Home's Our Expertise cards, as it was before it moved beside
-   the words (31.10), ?excta=next|most a call to action under Home's cards, ?scroll=peek|cue
+   photograph lower behind the headline, ?scroll=peek|cue
    a cue to scroll on Our Team's hero, ?founders=fins Founders'
    hero on the fins in its sky (10.11) rather than the stairs (24.11),
    ?curve=s Founders' Our Expertise on the S curve rather than the stairs
@@ -1340,8 +1286,8 @@ function setupPortraitProposal() {
    Founders' on the roof's diagrid rather than the sketch of steps (24.11), ?footer=up the closing band's photograph lower
    behind the walkers' ridge, ?rail=dots small dots on
    the audience pages' Our Expertise rail (a phone's list), ?order=work Our
-   Expertise's How We Work above Our Areas, ?clients=center|right Who We
-   Work With's head centred or on the right and ?m=outfit|raleway a straight
+   Expertise's How We Work above Our Areas, ?clients=left|right Who We
+   Work With's head on the left (as it was) or on the right and ?m=outfit|raleway a straight
    capital M in the headings, as the logo's - each as a data attribute
    on <html> the stylesheet answers. #titles-smaller and the like do the
    same where a preview host drops the query. Without one the page is as
@@ -1369,8 +1315,6 @@ function setupPortraitProposal() {
 const PREVIEW_SWITCHES = {
   titles: ["smaller"],
   hero: ["low"],
-  expertise: ["top"],
-  excta: ["next", "most"],
   scroll: ["peek", "cue"],
   founders: ["fins"],
   curve: ["s"],
@@ -1380,7 +1324,7 @@ const PREVIEW_SWITCHES = {
   footer: ["up"],
   rail: ["dots"],
   order: ["work"],
-  clients: ["center", "right"],
+  clients: ["left", "right"],
   m: ["outfit", "raleway"],
 };
 
@@ -1402,9 +1346,7 @@ const PREVIEW_PAGES = {
 const AUDIENCE_PAGES = ["for-founders", "for-companies", "for-investors"];
 const PREVIEW_PANEL = [
   ["hero", ["index"], "Hero: zdjęcie gór (od 1024 px)", [["", "obecne"], ["low", "niżej, więcej granatu za napisem"]]],
-  ["expertise", ["index"], "Our Expertise: ikona na karcie", [["", "po prawej, tekst po lewej"], ["top", "nad nazwą (jak było)"]]],
-  ["excta", ["index"], "Our Expertise: przycisk pod kartami", [["", "bez przycisku"], ["next", "What's your next move?"], ["most", "Making the most of your next move"]]],
-  ["clients", ["index"], "Who We Work With: tekst", [["", "po lewej"], ["center", "na środku"], ["right", "po prawej"]]],
+  ["clients", ["index"], "Who We Work With: tekst", [["", "na środku"], ["left", "po lewej (jak było)"], ["right", "po prawej"]]],
   ["scroll", ["our-team"], "Zachęta do przewinięcia w hero", [["", "bez"], ["peek", "portrety spod hero"], ["cue", "napis ze strzałką"]]],
   ["order", ["expertise"], "Kolejność sekcji", [["", "obszary, potem How We Work"], ["work", "najpierw How We Work"]]],
   ["founders", ["for-founders"], "Hero Founders: tło", [["", "schody"], ["fins", "lamele w niebie (jak było)"]]],
@@ -2026,7 +1968,6 @@ setupAudienceTriptych();
 setupRouteCardHeight();
 setupAudienceConnectors();
 setupMemberReadmore();
-setupExpertiseCards();
 setupPreviewSwitches();
 setupCapitalM();
 setupExpertiseOrder();
