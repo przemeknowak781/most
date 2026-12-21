@@ -1674,6 +1674,31 @@ main:focus {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
 }
 
+/* ===== AUDIENCE ROUTE ICONS (21 Dec 2026) ===== START =====
+   Each card's chart draws its own route (founders: a rising curve,
+   companies: a flat line with three squares, investors: a stepped line)
+   instead of the one hero trail on all three. The chart sets its route's
+   colour, and the SVGs draw in currentColor, so line, dots and the faint
+   divider underneath all take the same --accent. The investors' drawing
+   had kept the old #5b7ab0 while its card had moved to #7391c4. The rest
+   of the chart's sizing (width, max-height, the divider, the short-window
+   and phone/tablet rules) was already here; see .preview__chart above,
+   .preview.is-expanded .preview__route and the "Three routes" media
+   queries. */
+.preview__chart--founders  { --accent: #d17e5f; }
+.preview__chart--companies { --accent: #ab8e82; }
+.preview__chart--investors { --accent: #7391c4; }
+
+.preview__chart {
+  color: var(--accent);
+}
+
+/* the end dot sits on the viewBox's edge band: let it show whole */
+.preview__route {
+  overflow: visible;
+}
+/* ===== END AUDIENCE ROUTE ICONS (21 Dec 2026) ===== */
+
 .preview__num {
   color: var(--accent-text, var(--accent));
   font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;

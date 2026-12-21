@@ -1286,6 +1286,15 @@ inset: auto 0 -1px;
 height: 1px;
 background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
 }
+.preview__chart--founders  { --accent: #d17e5f; }
+.preview__chart--companies { --accent: #ab8e82; }
+.preview__chart--investors { --accent: #7391c4; }
+.preview__chart {
+color: var(--accent);
+}
+.preview__route {
+overflow: visible;
+}
 .preview__num {
 color: var(--accent-text, var(--accent));
 font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
