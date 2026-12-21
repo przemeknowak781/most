@@ -42,8 +42,8 @@ jobs:
       - name: Minify CSS and JS
         working-directory: _site
         run: |
-          npx --yes esbuild@0.24.0 styles.css --minify --outfile=styles.css --allow-overwrite --log-level=warning
-          npx --yes esbuild@0.24.0 script.js copy-review.js --minify --outdir=. --allow-overwrite --log-level=warning
+          npx --yes esbuild@0.24.0 css/styles.css --minify --outfile=css/styles.css --allow-overwrite --log-level=warning
+          npx --yes esbuild@0.24.0 js/script.js js/copy-review.js --minify --outdir=js --allow-overwrite --log-level=warning
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

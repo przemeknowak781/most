@@ -13,7 +13,7 @@
 import json, math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEX = [float(v) for v in re.search(r'const RIDGE_TEXTURE = "([^"]+)"', open(os.path.join(ROOT, 'script.js')).read()).group(1).split(',')]
+TEX = [float(v) for v in re.search(r'const RIDGE_TEXTURE = "([^"]+)"', open(os.path.join(ROOT, 'js', 'script.js')).read()).group(1).split(',')]
 RIDGE_PX = 0.72
 
 # the skyline's rhythm, some way into the land (the client, 18.10: the

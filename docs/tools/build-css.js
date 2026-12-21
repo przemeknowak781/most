@@ -9,8 +9,8 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..', '..');
-const SRC = path.join(root, 'styles.css');
-const OUT = path.join(root, 'styles.min.css');
+const SRC = path.join(root, 'css', 'styles.css');
+const OUT = path.join(root, 'css', 'styles.min.css');
 const OPEN = '/' + '*';
 const CLOSE = '*' + '/';
 const HEADER = OPEN + ' Built from styles.css by docs/tools/build-css.js: edit styles.css, then run the tool. ' + CLOSE;
