@@ -8560,11 +8560,12 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   background: var(--navy-deep);
 }
 
-/* A preview, ?clients=center|right (the switch in script.js; the client,
-   18.10): the head of Who We Work With centred over the logos, or set to
-   the right as a counterweight to the left-set heads above it (from a
-   tablet up). Without the switch it stays on the left. */
-:root[data-clients="center"] .page--home .clients__head {
+/* ===== WHO WE WORK WITH CENTRED (21 Dec 2026) ===== START =====
+   The head of Who We Work With now stands centred over the logos by
+   default (it was a preview, ?clients=center). ?clients=left brings back
+   the left-set head it had, ?clients=right (from a tablet up) sets it to
+   the right as a counterweight to the left-set heads above it. */
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__head {
   margin-inline: auto;
   text-align: center;
 }
@@ -8574,7 +8575,7 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   text-align: right;
 }
 
-:root[data-clients="center"] .page--home .clients__lede {
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__lede {
   margin-inline: auto;
 }
 
@@ -8583,9 +8584,10 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   margin-right: 0;
 }
 
-:root[data-clients] .page--home .clients__lede {
+:root:not([data-clients="left"]) .page--home .clients__lede {
   text-wrap: balance;
 }
+/* ===== END WHO WE WORK WITH CENTRED (21 Dec 2026) ===== */
 
 /* the counterweight is a wide screen's: on a phone the right-set head
    reads as ragged, so it stays on the left there */

@@ -6236,7 +6236,7 @@ linear-gradient(180deg, rgba(22, 24, 34, 0.95) 0%, rgba(20, 22, 32, 0.86) 26%, r
 .page--home .clients {
 background: var(--navy-deep);
 }
-:root[data-clients="center"] .page--home .clients__head {
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__head {
 margin-inline: auto;
 text-align: center;
 }
@@ -6244,14 +6244,14 @@ text-align: center;
 margin-left: auto;
 text-align: right;
 }
-:root[data-clients="center"] .page--home .clients__lede {
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__lede {
 margin-inline: auto;
 }
 :root[data-clients="right"] .page--home .clients__lede {
 margin-left: auto;
 margin-right: 0;
 }
-:root[data-clients] .page--home .clients__lede {
+:root:not([data-clients="left"]) .page--home .clients__lede {
 text-wrap: balance;
 }
 @media (max-width: 767px) {

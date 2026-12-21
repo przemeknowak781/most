@@ -1286,8 +1286,8 @@ function setupPortraitProposal() {
    Founders' on the roof's diagrid rather than the sketch of steps (24.11), ?footer=up the closing band's photograph lower
    behind the walkers' ridge, ?rail=dots small dots on
    the audience pages' Our Expertise rail (a phone's list), ?order=work Our
-   Expertise's How We Work above Our Areas, ?clients=center|right Who We
-   Work With's head centred or on the right and ?m=outfit|raleway a straight
+   Expertise's How We Work above Our Areas, ?clients=left|right Who We
+   Work With's head on the left (as it was) or on the right and ?m=outfit|raleway a straight
    capital M in the headings, as the logo's - each as a data attribute
    on <html> the stylesheet answers. #titles-smaller and the like do the
    same where a preview host drops the query. Without one the page is as
@@ -1324,7 +1324,7 @@ const PREVIEW_SWITCHES = {
   footer: ["up"],
   rail: ["dots"],
   order: ["work"],
-  clients: ["center", "right"],
+  clients: ["left", "right"],
   m: ["outfit", "raleway"],
 };
 
@@ -1346,7 +1346,7 @@ const PREVIEW_PAGES = {
 const AUDIENCE_PAGES = ["for-founders", "for-companies", "for-investors"];
 const PREVIEW_PANEL = [
   ["hero", ["index"], "Hero: zdjęcie gór (od 1024 px)", [["", "obecne"], ["low", "niżej, więcej granatu za napisem"]]],
-  ["clients", ["index"], "Who We Work With: tekst", [["", "po lewej"], ["center", "na środku"], ["right", "po prawej"]]],
+  ["clients", ["index"], "Who We Work With: tekst", [["", "na środku"], ["left", "po lewej (jak było)"], ["right", "po prawej"]]],
   ["scroll", ["our-team"], "Zachęta do przewinięcia w hero", [["", "bez"], ["peek", "portrety spod hero"], ["cue", "napis ze strzałką"]]],
   ["order", ["expertise"], "Kolejność sekcji", [["", "obszary, potem How We Work"], ["work", "najpierw How We Work"]]],
   ["founders", ["for-founders"], "Hero Founders: tło", [["", "schody"], ["fins", "lamele w niebie (jak było)"]]],
