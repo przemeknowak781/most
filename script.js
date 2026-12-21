@@ -716,6 +716,55 @@ function setupAudienceTriptych() {
      left the screen; only then does the scroll take the cards back. */
   let chosen = null;
 
+  /* ===== SMOOTH CARD OPENING (21 Dec 2026) ===== START ===== card height slide below 1024px */
+  const stackedQuery = compactQuery;
+  const SIZE_MS = reducedMotion ? 0 : 420;
+  const sizeTimers = new Map();
+  let anchorTimer = 0;
+  function holdAnchor(ms) {
+    document.documentElement.style.overflowAnchor = "none";
+    window.clearTimeout(anchorTimer);
+    anchorTimer = window.setTimeout(() => {
+      document.documentElement.style.overflowAnchor = "";
+    }, ms);
+  }
+
+  function sizeCards(list, change) {
+    if (!SIZE_MS || !stackedQuery.matches) {
+      change();
+      return;
+    }
+    /* measure current height (21 Dec 2026) */
+    const from = list.map((card) => card.getBoundingClientRect().height);
+    const wasOpen = list.map((card) => card.classList.contains("is-expanded"));
+    list.forEach((card) => {
+      window.clearTimeout(sizeTimers.get(card));
+      card.classList.remove("is-sizing", "is-closing");
+      card.style.height = "";
+    });
+    change();
+    const to = list.map((card) => card.getBoundingClientRect().height);
+    const moving = list.filter((card, i) => Math.abs(to[i] - from[i]) >= 1);
+    if (!moving.length) return;
+    holdAnchor(SIZE_MS + 200);
+    list.forEach((card, i) => {
+      if (!moving.includes(card)) return;
+      card.classList.toggle("is-closing", wasOpen[i] && !card.classList.contains("is-expanded"));
+      card.style.height = `${from[i]}px`;
+    });
+    void root.offsetHeight;
+    list.forEach((card, i) => {
+      if (!moving.includes(card)) return;
+      card.classList.add("is-sizing");
+      card.style.height = `${to[i]}px`;
+      sizeTimers.set(card, window.setTimeout(() => {
+        card.classList.remove("is-sizing", "is-closing");
+        card.style.height = "";
+      }, SIZE_MS + 40));
+    });
+  }
+  /* ===== END SMOOTH CARD OPENING (21 Dec 2026) ===== */
+
   function updateBackdrop(progress) {
     if (reducedMotion) {
       setCssVar(section, "--audience-bg-x", "0px");
@@ -753,7 +802,8 @@ function setupAudienceTriptych() {
       section.classList.toggle(`is-audience-${theme}`, idx === index);
     });
 
-    cards.forEach((card, idx) => {
+    /* smooth slide on mobile (21 Dec 2026) */
+    sizeCards(cards, () => cards.forEach((card, idx) => {
       const expanded = idx === index;
       card.classList.toggle("is-expanded", expanded);
       card.classList.toggle("is-active", expanded);
@@ -773,7 +823,7 @@ function setupAudienceTriptych() {
 
       const label = toggle?.querySelector(".preview__toggle-label");
       if (label) label.textContent = expanded ? "show less" : "read more";
-    });
+    }));
 
     scheduleAudienceConnectors();
     window.requestAnimationFrame(scheduleAudienceConnectors);
@@ -856,7 +906,8 @@ function setupAudienceTriptych() {
       const shift = card.getBoundingClientRect().top - top;
       if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
     };
-    setFolded(card, open);
+    /* smooth slide on mobile (21 Dec 2026) */
+    sizeCards([card], () => setFolded(card, open));
     hold();
     window.requestAnimationFrame(hold);
   }
