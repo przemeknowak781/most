@@ -8579,25 +8579,11 @@ width: 170%;
 max-width: none;
 margin-left: calc(60% - 0.639 * 170%);
 }
-.page--home .hero-bg {
-transform: scaleX(-1) scale(1.3);
-transform-origin: 50% 100%;
-}
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce),
 (max-width: 1023px) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
 .page--home .hero-bg {
 transform: scaleX(-1) !important;
-}
-}
-@media (max-width: 767px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
-.page--home .hero-bg {
-transform: scaleX(-1) scale(1.3) !important;
-}
-}
-@media (max-width: 480px) and (max-aspect-ratio: 3/4) {
-.page--home .hero-bg {
-object-position: 50% 50%;
 }
 }
 @media (max-width: 1023px) {
@@ -12289,5 +12275,35 @@ var(--hero-art) var(--hero-art-pos, 50% 50%) / cover no-repeat;
 @media (max-width: 1023px) {
 :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
 --hero-art: url("hero-investors-towers-1024.webp");
+}
+}
+@media (max-width: 767px) and (orientation: portrait) {
+body.page--home .hero-bg {
+top: 0;
+bottom: 0;
+width: 100%;
+height: 100%;
+object-position: 50% 100%;
+transform: none !important;
+-webkit-mask-image: none;
+mask-image: none;
+}
+}
+@media (max-width: 767px) {
+body.page--home .aud-grow > .footer-ridge .footer-ridge__bg {
+filter: saturate(0.85) contrast(1.06) brightness(0.84);
+}
+body.page--home .aud-grow > .footer-ridge::before {
+background: linear-gradient(
+180deg,
+var(--navy-deep) 0%,
+rgba(8, 11, 19, 0.94) 14%,
+rgba(8, 11, 19, 0.84) 32%,
+rgba(8, 11, 19, 0.72) 50%,
+rgba(8, 11, 19, 0.56) 62%,
+rgba(8, 11, 19, 0.3) 72%,
+rgba(8, 11, 19, 0.08) 80%,
+transparent 86%
+);
 }
 }
