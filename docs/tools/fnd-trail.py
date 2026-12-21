@@ -16,7 +16,7 @@
 import math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEX = [float(v) for v in re.search(r'const RIDGE_TEXTURE = "([^"]+)"', open(os.path.join(ROOT, 'script.js')).read()).group(1).split(',')]
+TEX = [float(v) for v in re.search(r'const RIDGE_TEXTURE = "([^"]+)"', open(os.path.join(ROOT, 'js', 'script.js')).read()).group(1).split(',')]
 RIDGE_PX = 0.72
 
 ANCHORS = [(746, 366.0, 0.34), (800, 396.0, 0.52), (860, 429.0, 0.36), (920, 445.0, 0.0), (980, 433.0, -0.42),

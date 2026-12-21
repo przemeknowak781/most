@@ -4576,7 +4576,7 @@ linear-gradient(179deg, var(--fnd-sky-high) 0%, var(--fnd-sky) 46%, var(--fnd-sk
 content: "";
 position: absolute;
 inset: 0;
-background: url("hero-founders-stairs.webp") 60% 40% / cover no-repeat;
+background: url("../image-assets/founders/hero-founders-stairs.webp") 60% 40% / cover no-repeat;
 mix-blend-mode: soft-light;
 opacity: 0.9;
 -webkit-mask-image: radial-gradient(110% 130% at 88% 4%, #000 26%, rgba(0, 0, 0, 0.55) 56%, transparent 86%);
@@ -4589,14 +4589,14 @@ opacity: 0.72;
 }
 @media (max-width: 1023px) {
 .page--founders .fnd-photo::after {
-background-image: url("hero-founders-stairs-1024.webp");
+background-image: url("../image-assets/founders/hero-founders-stairs-1024.webp");
 opacity: 0.7;
 -webkit-mask-image: radial-gradient(90% 70% at 100% 0%, #000 20%, rgba(0, 0, 0, 0.4) 55%, transparent 82%);
 mask-image: radial-gradient(90% 70% at 100% 0%, #000 20%, rgba(0, 0, 0, 0.4) 55%, transparent 82%);
 }
 }
 :root[data-founders="fins"] .page--founders .fnd-photo::after {
-background-image: url("founders-fins.webp");
+background-image: url("../image-assets/founders/founders-fins.webp");
 background-position: 50% 40%;
 opacity: 0.7;
 -webkit-mask-image: radial-gradient(95% 120% at 88% 0%, #000 22%, rgba(0, 0, 0, 0.5) 52%, transparent 82%);
@@ -4604,7 +4604,7 @@ mask-image: radial-gradient(95% 120% at 88% 0%, #000 22%, rgba(0, 0, 0, 0.5) 52%
 }
 @media (max-width: 1023px) {
 :root[data-founders="fins"] .page--founders .fnd-photo::after {
-background-image: url("founders-fins-1024.webp");
+background-image: url("../image-assets/founders/founders-fins-1024.webp");
 }
 }
 @media (max-width: 767px) {
@@ -4616,7 +4616,7 @@ mask-image: radial-gradient(110% 60% at 80% 0%, #000 20%, transparent 80%);
 }
 @media (max-width: 480px) and (max-aspect-ratio: 3/4) {
 :root[data-founders="fins"] .page--founders .fnd-photo::after {
-background-image: url("founders-fins-crop.webp");
+background-image: url("../image-assets/founders/founders-fins-crop.webp");
 }
 }
 .page--founders {
@@ -6357,31 +6357,31 @@ display: none;
 opacity: 0.45;
 }
 [data-portraits] .member {
---sky-mask: url("portrait-sky-1.svg");
---sky-trail: url("portrait-trail-1.svg");
+--sky-mask: url("../image-assets/team-images/portrait-sky-1.svg");
+--sky-trail: url("../image-assets/team-images/portrait-trail-1.svg");
 --sky-angle: 115deg;
 }
 [data-portraits] .member:nth-of-type(3n + 2) {
---sky-mask: url("portrait-sky-2.svg");
---sky-trail: url("portrait-trail-2.svg");
+--sky-mask: url("../image-assets/team-images/portrait-sky-2.svg");
+--sky-trail: url("../image-assets/team-images/portrait-trail-2.svg");
 }
 [data-portraits] .member:nth-of-type(3n + 3) {
---sky-mask: url("portrait-sky-3.svg");
---sky-trail: url("portrait-trail-3.svg");
+--sky-mask: url("../image-assets/team-images/portrait-sky-3.svg");
+--sky-trail: url("../image-assets/team-images/portrait-trail-3.svg");
 }
 [data-portraits] .member--reverse {
---sky-mask: url("portrait-sky-1r.svg");
---sky-trail: url("portrait-trail-1r.svg");
+--sky-mask: url("../image-assets/team-images/portrait-sky-1r.svg");
+--sky-trail: url("../image-assets/team-images/portrait-trail-1r.svg");
 --sky-angle: 245deg;
 --sky-sun: 36%;
 }
 [data-portraits] .member--reverse:nth-of-type(3n + 2) {
---sky-mask: url("portrait-sky-2r.svg");
---sky-trail: url("portrait-trail-2r.svg");
+--sky-mask: url("../image-assets/team-images/portrait-sky-2r.svg");
+--sky-trail: url("../image-assets/team-images/portrait-trail-2r.svg");
 }
 [data-portraits] .member--reverse:nth-of-type(3n + 3) {
---sky-mask: url("portrait-sky-3r.svg");
---sky-trail: url("portrait-trail-3r.svg");
+--sky-mask: url("../image-assets/team-images/portrait-sky-3r.svg");
+--sky-trail: url("../image-assets/team-images/portrait-trail-3r.svg");
 }
 [data-portraits] .member__plate {
 inset: 0;
@@ -11865,16 +11865,16 @@ pointer-events: none;
 --grow-sky-w: 100vw;
 }
 .page--founders .grow-sky {
---grow-sky-image: url("grow-sky-founders.jpg");
+--grow-sky-image: url("../image-assets/founders/grow-sky-founders.jpg");
 --grow-sky-fill: #e59370;
 --grow-sky-drop: 0.053;
 }
 .page--companies .grow-sky {
---grow-sky-image: url("grow-sky-companies.jpg");
+--grow-sky-image: url("../image-assets/companies/grow-sky-companies.jpg");
 --grow-sky-fill: #575965;
 }
 .page--investors .grow-sky {
---grow-sky-image: url("grow-sky-investors.jpg");
+--grow-sky-image: url("../image-assets/investors/grow-sky-investors.jpg");
 --grow-sky-fill: #32405b;
 --grow-sky-drop: 0.009;
 }
@@ -11954,7 +11954,7 @@ overflow: hidden;
 pointer-events: none;
 }
 .soon-scene__photo {
-background: url("background.webp") 55% 50% / cover no-repeat;
+background: url("../image-assets/others/background.webp") 55% 50% / cover no-repeat;
 filter: saturate(1.04) contrast(1.08) brightness(0.94);
 transform: scale(1.045);
 }
@@ -12152,7 +12152,7 @@ min-height: 0;
 padding-bottom: clamp(300px, 64vw, 470px);
 }
 .soon-scene__photo {
-background-image: url("background-1920.webp");
+background-image: url("../image-assets/others/background-1920.webp");
 background-position: 63% 50%;
 }
 .soon-scene::before {
@@ -12269,12 +12269,12 @@ var(--hero-art) var(--hero-art-pos, 50% 50%) / cover no-repeat;
 }
 }
 :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
---hero-art: url("hero-investors-towers.webp");
+--hero-art: url("../image-assets/investors/hero-investors-towers.webp");
 --hero-art-pos: 50% 30%;
 }
 @media (max-width: 1023px) {
 :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
---hero-art: url("hero-investors-towers-1024.webp");
+--hero-art: url("../image-assets/investors/hero-investors-towers-1024.webp");
 }
 }
 @media (max-width: 767px) and (orientation: portrait) {

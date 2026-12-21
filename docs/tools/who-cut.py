@@ -38,7 +38,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-L = np.asarray(Image.open(os.path.join(ROOT, 'arch-band-facade.webp')).convert('L')).astype(np.float32) / 255
+L = np.asarray(Image.open(os.path.join(ROOT, 'image-assets', 'others', 'arch-band-facade.webp')).convert('L')).astype(np.float32) / 255
 
 # ---------- 1. the structure's straight edges ----------
 Ls = nd.gaussian_filter(L, 1.2)

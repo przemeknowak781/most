@@ -1428,8 +1428,8 @@ function setupCapitalM() {
      Urbanist's 500, 500 beside its 600) so its strokes match; Raleway's
      variable file at the same weights */
   const faces = {
-    outfit: { 500: "m-outfit-400.woff2", 600: "m-outfit-500.woff2", size: "103.5%" },
-    raleway: { 500: "m-raleway.woff2", 600: "m-raleway.woff2", size: "98.6%" },
+    outfit: { 500: "outfit/m-outfit-400.woff2", 600: "outfit/m-outfit-500.woff2", size: "103.5%" },
+    raleway: { 500: "outfit/m-raleway.woff2", 600: "outfit/m-raleway.woff2", size: "98.6%" },
   };
   let style = null;
   const apply = () => {
@@ -1636,7 +1636,7 @@ function setupCopyReview() {
   const run = () => markCopyReview(window.MOST_COPY_REVIEW || {});
   if (window.MOST_COPY_REVIEW) return run();
   const tag = document.createElement("script");
-  tag.src = "copy-review.js";
+  tag.src = "js/copy-review.js";
   tag.onload = run;
   document.head.appendChild(tag);
 }
