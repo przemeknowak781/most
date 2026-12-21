@@ -1674,17 +1674,7 @@ main:focus {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
 }
 
-/* ===== AUDIENCE ROUTE ICONS (21 Dec 2026) ===== START =====
-   Each card's chart draws its own route (founders: a rising curve,
-   companies: a flat line with three squares, investors: a stepped line)
-   instead of the one hero trail on all three. The chart sets its route's
-   colour, and the SVGs draw in currentColor, so line, dots and the faint
-   divider underneath all take the same --accent. The investors' drawing
-   had kept the old #5b7ab0 while its card had moved to #7391c4. The rest
-   of the chart's sizing (width, max-height, the divider, the short-window
-   and phone/tablet rules) was already here; see .preview__chart above,
-   .preview.is-expanded .preview__route and the "Three routes" media
-   queries. */
+/* ===== AUDIENCE ROUTE ICONS (21 Dec 2026) ===== START ===== per-card icon colour */
 .preview__chart--founders  { --accent: #d17e5f; }
 .preview__chart--companies { --accent: #ab8e82; }
 .preview__chart--investors { --accent: #7391c4; }
@@ -1693,7 +1683,7 @@ main:focus {
   color: var(--accent);
 }
 
-/* the end dot sits on the viewBox's edge band: let it show whole */
+/* show end dot whole (21 Dec 2026) */
 .preview__route {
   overflow: visible;
 }
@@ -11681,6 +11671,35 @@ main {
   }
 }
 /* === end Three routes folded cards === */
+
+/* ===== SMOOTH CARD OPENING (21 Dec 2026) ===== START ===== card height slide below 1024px */
+@media (max-width: 1023px) {
+  .audience-intro .preview[data-audience-card].is-sizing {
+    overflow: clip;
+    transition:
+      height 420ms var(--ease-out),
+      padding 420ms var(--ease-out),
+      border-color 320ms ease,
+      background 320ms ease,
+      box-shadow 420ms ease;
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card].is-closing:not(.is-expanded) .preview__body {
+    display: contents;
+  }
+
+  .audience-intro .preview[data-audience-card].is-closing .preview__body > * {
+    opacity: 0;
+    animation: none;
+    transition: opacity 200ms ease;
+  }
+
+  /* no blue tap flash on mobile (21 Dec 2026) */
+  .audience-intro .is-folding .preview[data-audience-card] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+/* ===== END SMOOTH CARD OPENING (21 Dec 2026) ===== */
 
 /* A laptop under 1181px stacks the three cards full width (the scroll
    still opens one at a time), so the route runs as it does on a tablet:

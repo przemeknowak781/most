@@ -8462,6 +8462,28 @@ opacity: 0;
 transform: translateY(8px);
 }
 }
+@media (max-width: 1023px) {
+.audience-intro .preview[data-audience-card].is-sizing {
+overflow: clip;
+transition:
+height 420ms var(--ease-out),
+padding 420ms var(--ease-out),
+border-color 320ms ease,
+background 320ms ease,
+box-shadow 420ms ease;
+}
+.audience-intro .is-folding .preview[data-audience-card].is-closing:not(.is-expanded) .preview__body {
+display: contents;
+}
+.audience-intro .preview[data-audience-card].is-closing .preview__body > * {
+opacity: 0;
+animation: none;
+transition: opacity 200ms ease;
+}
+.audience-intro .is-folding .preview[data-audience-card] {
+-webkit-tap-highlight-color: transparent;
+}
+}
 @media (min-width: 1024px) and (max-width: 1180px) {
 .audience-intro {
 --route-x: calc(clamp(22px, 2.4vw, 34px) + var(--marker-size) / 2);
