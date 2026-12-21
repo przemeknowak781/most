@@ -1,6 +1,5 @@
-/* ===== EXPERTISE CARDS (added 21 Dec 2026) =====
-   Open/close logic + icon reveal. Plain JavaScript, no libraries.
-   Load it at the end of the page:  <script src="expertise-cards.js" defer></script> */
+/* ===== EXPERTISE CARDS (21 Dec 2026) =====
+   Open/close logic + icon reveal.  */
 (function () {
 function startExpertiseCards() {
   let alive = true;
@@ -288,9 +287,7 @@ function startExpertiseCards() {
     else on(window, "resize", syncLayout);
   }
 
-  /* Icon reveal: when the card list reaches the middle band of the screen,
-     each icon gets is-drawing with a 180ms stagger (CSS does a left-to-right
-     clip-path reveal). If the list was scrolled past, icons show at once. */
+  /* Icon reveal*/
   function setupIconReveal() {
     const BAND_TOP = 0.26;
     const BAND_BOTTOM = 0.72;
@@ -351,4 +348,4 @@ if (document.readyState === "loading") {
   startExpertiseCards();
 }
 })();
-/* ===== END EXPERTISE CARDS (added 21 Dec 2026) ===== */
+/* ===== END EXPERTISE CARDS (21 Dec 2026) ===== */

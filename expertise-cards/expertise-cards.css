@@ -1,6 +1,4 @@
-/* ===== EXPERTISE CARDS (added 21 Dec 2026) =====
-   Everything is scoped to the wrapper  <div class="is-home"><div class="page--home"> ... </div></div>
-   that surrounds the section in expertise-cards.html, so nothing here touches the rest of the site. */
+/* ===== EXPERTISE CARDS (21 Dec 2026) ===== */
 
 /* Design tokens the cards use (from the top of home.css) */
 .is-home {
@@ -1046,13 +1044,4 @@
     transition: none;
   }
 }
-
-/* On a normal page the section should not slide up under the section above it
-   (on the original Home page it does). Delete this rule to get the Home behaviour.
-   21 Dec 2026: switched off, because on Home the section sits right under the
-   audience section's torn edge, as the old "Our Expertise" did.
-.is-home .home-expertise {
-  --hx-under: 0px;
-}
-*/
-/* ===== END EXPERTISE CARDS (added 21 Dec 2026) ===== */
+/* ===== END EXPERTISE CARDS (21 Dec 2026) ===== */
