@@ -512,6 +512,24 @@ function setupSectionReveal() {
   onCompactChange(watch);
 }
 
+/* reveal How We Work with Founders on scroll (22 Dec 2026) */
+function setupFoundersWork() {
+  const section = document.querySelector(".founders-work");
+  const list = section && section.querySelector(".founders-work__list");
+  if (!list || !("IntersectionObserver" in window)) return;
+
+  section.classList.add("is-waiting");
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      section.classList.replace("is-waiting", "is-in");
+      io.disconnect();
+    },
+    { threshold: 0.2, rootMargin: "0px 0px -10% 0px" }
+  );
+  io.observe(list);
+}
+
 /* Below 1024px the header folds into one button that opens a full-screen
    modal dialog. While it is open it behaves as a modal must: everything
    behind it is inert (out of the tab order and the accessibility tree), the
@@ -1333,8 +1351,7 @@ function setupPortraitProposal() {
    angular mass and truss in mist (1.12), ?ground=mauve Companies' land in Figma's mauve rather than the
    closing band's grey (10.11), ?hww=flutes|columns How We Work on
    Investors on the fluted glass (29.10) or a glass facade's mullions
-   rather than the hero's architecture in mist (1.12), ?hww=diagrid
-   Founders' on the roof's diagrid rather than the sketch of steps (24.11), ?footer=up the closing band's photograph lower
+   rather than the hero's architecture in mist (1.12), ?footer=up the closing band's photograph lower
    behind the walkers' ridge, ?rail=dots small dots on
    the audience pages' Our Expertise rail (a phone's list), ?order=work Our
    Expertise's How We Work above Our Areas, ?clients=left|right Who We
@@ -1371,7 +1388,7 @@ const PREVIEW_SWITCHES = {
   curve: ["s"],
   investors: ["mist", "flutes", "towers"],
   ground: ["mauve"],
-  hww: ["mist", "flutes", "columns", "diagrid"],
+  hww: ["mist", "flutes", "columns"],
   footer: ["up"],
   rail: ["dots"],
   order: ["work"],
@@ -1403,7 +1420,6 @@ const PREVIEW_PANEL = [
   ["founders", ["for-founders"], "Hero Founders: tło", [["", "schody"], ["fins", "lamele w niebie (jak było)"]]],
   ["investors", ["for-investors"], "Hero Investors: tło", [["", "architektura jak Founders (6.12)"], ["mist", "architektura we mgle (1.12)"], ["flutes", "szkło ryflowane (jak było)"], ["towers", "szklane wieżowce"]]],
   ["ground", ["for-companies"], "Kolor gór i tła strony", [["", "szary jak w stopce"], ["mauve", "śliwkowy (jak było)"]]],
-  ["hww", ["for-founders"], "How We Work: tło", [["", "szkic: schody (24.11)"], ["diagrid", "dach z kratownicą (jak było)"]]],
   ["hww", ["for-investors"], "How We Work: tło", [["", "architektura jak Founders (6.12)"], ["mist", "architektura we mgle (1.12)"], ["flutes", "szkło ryflowane (jak było)"], ["columns", "fasada z pionowymi podziałami"]]],
   ["curve", ["for-founders"], "Our Expertise: linia", [["", "schody"], ["s", "krzywa S (jak było)"]]],
   ["rail", AUDIENCE_PAGES, "Our Expertise na telefonie: kropki przy punktach", [["", "tylko na końcach"], ["dots", "małe przy każdym punkcie"]]],
@@ -2011,6 +2027,7 @@ setupParallax();
 setupAuroraFilm();
 updateScroll();
 setupSectionReveal();
+setupFoundersWork();
 setupMobileMenu();
 setupPlaceholderLinks();
 setupHeroTrail();
