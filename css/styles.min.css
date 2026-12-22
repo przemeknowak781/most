@@ -4927,9 +4927,6 @@ border-color: rgba(var(--hz-ink), 0.45);
 --aud-rule-w: 2px;
 --aud-rule-pad: clamp(20px, 1.8vw, 28px);
 }
-.page--founders {
---aud-ground-rgb: 22, 24, 34;
-}
 .page--companies {
 --aud-ground-rgb: 88, 90, 102;
 }
@@ -5065,9 +5062,6 @@ transform: translate(-50%, -50%);
 will-change: transform;
 filter: brightness(0.8);
 }
-.page--founders .aud-work__photo img {
-filter: none;
-}
 :is(.page--founders, .page--companies, .page--investors) .aud-work__photo::after {
 content: "";
 position: absolute;
@@ -5193,13 +5187,6 @@ display: block;
 }
 :root:is([data-hww="flutes"], [data-hww="columns"], [data-hww="mist"]) .page--investors .aud-work__photo--art {
 display: none;
-}
-.page--founders .aud-work__photo--diagrid,
-:root[data-hww="diagrid"] .page--founders .aud-work__photo--sketch {
-display: none;
-}
-:root[data-hww="diagrid"] .page--founders .aud-work__photo--diagrid {
-display: block;
 }
 :is(.page--companies, .page--investors) .aud-work__photo::after {
 content: none;
@@ -12289,6 +12276,15 @@ transform: none !important;
 mask-image: none;
 }
 }
+@media (max-width: 767px) and (orientation: portrait) {
+body.page--home .hero {
+--ridge-gap: max(clamp(16px, 6vw, 48px), 0.4 * var(--photo-h) + 16px - 21.25vw - 64px);
+grid-template-rows:
+minmax(calc(100svh - var(--hero-pad-top) - var(--ridge-gap) - var(--ridge-art-h) + var(--ridge-sink) - 64px), auto)
+auto
+auto;
+}
+}
 @media (max-width: 767px) {
 body.page--home .aud-grow > .footer-ridge .footer-ridge__bg {
 filter: saturate(0.85) contrast(1.06) brightness(0.84);
@@ -12305,5 +12301,192 @@ rgba(8, 11, 19, 0.3) 72%,
 rgba(8, 11, 19, 0.08) 80%,
 transparent 86%
 );
+}
+}
+.founders-work {
+--work-gap: clamp(48px, 7vw, 120px);
+position: relative;
+isolation: isolate;
+overflow: hidden;
+display: grid;
+grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+align-items: center;
+column-gap: var(--work-gap);
+padding: var(--section-y) var(--container-x);
+color: var(--aud-ink);
+background-color: var(--light);
+}
+.founders-work::before {
+content: "";
+position: absolute;
+inset: 0;
+z-index: -1;
+pointer-events: none;
+background: url("../image-assets/founders/hww-founders-arch-light.webp") center / cover no-repeat;
+-webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.founders-work__head {
+position: relative;
+margin: 0;
+}
+.founders-work__title {
+max-width: 11em;
+margin: 0;
+color: var(--aud-ink);
+font: 500 calc(var(--title-scale, 1) * var(--fs-h2)) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+letter-spacing: var(--ls-heading);
+text-wrap: balance;
+}
+.founders-work__head::after {
+content: "";
+display: block;
+height: 1px;
+margin-top: 24px;
+}
+.founders-work__list {
+position: relative;
+z-index: 0;
+display: flex;
+flex-direction: column;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.founders-work__list::before {
+content: "";
+position: absolute;
+inset: -16% -10%;
+z-index: -1;
+pointer-events: none;
+background: radial-gradient(closest-side, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.25) 55%, transparent);
+}
+.founders-work__item {
+margin: 0;
+padding: clamp(20px, 2.5vw, 36px) 0;
+border-bottom: 1px solid rgba(196, 107, 53, 0.22);
+}
+.founders-work__item:first-child {
+padding-top: 0;
+}
+.founders-work__item:last-child {
+padding-bottom: 0;
+border-bottom: 0;
+}
+.founders-work__name {
+margin: 0 0 10px;
+color: var(--aud-ink);
+font: 500 var(--fs-h4) / 1.25 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+letter-spacing: var(--ls-heading);
+text-wrap: balance;
+}
+.founders-work__copy {
+margin: 0;
+color: rgba(28, 20, 25, 0.76);
+font: 400 var(--fs-small) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+text-wrap: pretty;
+}
+.founders-work__line {
+--line-h: clamp(40px, 4vw, 60px);
+--line-draw: 1700ms;
+--line-delay: 350ms;
+position: absolute;
+top: calc(100% - 0.5px);
+left: 0;
+width: calc(100% + var(--work-gap) - 28px);
+height: var(--line-h);
+pointer-events: none;
+}
+.founders-work__line svg {
+display: block;
+width: 100%;
+height: 100%;
+overflow: visible;
+filter: drop-shadow(0 0 2px rgba(255, 97, 44, 0.55)) drop-shadow(0 0 6px rgba(255, 97, 44, 0.35));
+}
+.founders-work__line path {
+fill: none;
+stroke: url(#founders-work-ink);
+stroke-width: 1;
+stroke-linecap: round;
+vector-effect: non-scaling-stroke;
+}
+.founders-work__point {
+position: absolute;
+left: var(--x);
+top: var(--y);
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: var(--orange);
+box-shadow: 0 0 0 3px rgba(255, 97, 44, 0.1), 0 0 10px rgba(255, 97, 44, 0.3);
+transform: translate(-50%, -50%);
+}
+.founders-work__point::after {
+content: "";
+position: absolute;
+inset: -7px;
+border-radius: 50%;
+background: radial-gradient(closest-side, rgba(255, 140, 90, 0.32), transparent);
+opacity: 0.6;
+}
+@media (max-width: 767px) {
+.founders-work {
+grid-template-columns: minmax(0, 1fr);
+row-gap: 32px;
+}
+.founders-work__head::after {
+margin-top: 18px;
+}
+.founders-work__item {
+padding: 22px 0;
+}
+.founders-work__line {
+--line-h: 14px;
+width: min(78%, 300px);
+}
+}
+@media (prefers-reduced-motion: no-preference) {
+.founders-work.is-waiting :is(.founders-work__head, .founders-work__item) {
+opacity: 0;
+translate: 0 10px;
+}
+.founders-work.is-in .founders-work__head {
+transition: opacity 600ms ease, translate 600ms ease;
+}
+.founders-work.is-in .founders-work__item {
+transition:
+opacity 600ms ease calc(200ms + var(--i) * 120ms),
+translate 600ms ease calc(200ms + var(--i) * 120ms);
+}
+.founders-work__line path {
+stroke-dasharray: 1;
+stroke-dashoffset: 0;
+}
+.founders-work.is-waiting .founders-work__line path {
+stroke-dashoffset: 1;
+}
+.founders-work.is-in .founders-work__line path {
+transition: stroke-dashoffset var(--line-draw) cubic-bezier(0.45, 0, 0.25, 1) var(--line-delay);
+}
+.founders-work.is-waiting .founders-work__point {
+opacity: 0;
+scale: 0.4;
+}
+.founders-work.is-in .founders-work__point {
+transition:
+opacity 500ms ease calc(var(--line-delay) + var(--at) * var(--line-draw) - 150ms),
+scale 600ms cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(var(--line-delay) + var(--at) * var(--line-draw) - 150ms);
+}
+.founders-work.is-in .founders-work__point::after {
+animation: founders-work-glow 5s ease-in-out calc(var(--line-delay) + var(--line-draw)) infinite alternate;
+}
+}
+@keyframes founders-work-glow {
+from {
+opacity: 0.6;
+}
+to {
+opacity: 1;
 }
 }
