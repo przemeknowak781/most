@@ -212,34 +212,6 @@
   border-color: rgba(var(--hz-ink), 0.45);
 }
 
-/* Investors (23 Dec 2026) */
-
-.aud-curve[data-reveal] {
-  opacity: 1;
-  translate: none;
-}
-
-@media (min-width: 1024px) {
-
-  /* the lit column: the first, or the one under the pointer */
-  .aud-curve__band {
-    fill: rgba(var(--aud-accent-rgb), 0.12);
-    opacity: 0;
-    transition: opacity 360ms ease;
-  }
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-
-  .page--investors .aud-curve .aud-expertise__list li::before,
-  .page--investors .aud-curve__label {
-    opacity: 0;
-    transition:
-      opacity 500ms ease calc(240ms + var(--i) * 230ms),
-      color 360ms ease,
-      box-shadow 360ms ease;
-  }
-}
-
 /* common (23 Dec 2026) */
 
 .routes-strip__card {
