@@ -18,8 +18,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="image" href="image-assets/others/background.webp" media="(min-width: 1024px)" />
     <link rel="preload" as="image" href="image-assets/others/background-1920.webp" media="(max-width: 1023px)" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Outfit:wght@400;500&family=Urbanist:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Outfit:wght@400;500&family=Urbanist:wght@500;600&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Outfit:wght@400;500&family=Urbanist:ital,wght@0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Outfit:wght@400;500&family=Urbanist:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="css/styles.min.css" />
     <script src="js/script.js" defer></script>
     <script src="js/contact.js" defer></script>
@@ -110,7 +110,7 @@
 
     <main id="main" tabindex="-1" class="contact-page">
 
-      <!-- PAGE HERO: eyebrow, heading and the channels, per the Figma frame -->
+      <!-- hero (23 Dec 2026) -->
       <section class="page-hero page-hero--contact" aria-labelledby="page-hero-title">
         <!-- the hero of the coming-soon page (10.11, the team's wish): the
              same dusk photograph and its grade, the low sun breathing, the
@@ -157,93 +157,134 @@
             of Every&nbsp;Stage.
           </h1>
 
-          <ul class="contact-channels reveal" aria-label="Contact details">
-            <li class="contact-channels__item">
-              <svg class="contact-channels__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17V6Zm.9.9 7.6 5.6 7.6-5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span class="contact-channels__body">
-                <span class="contact-channels__label">Write a message</span>
-                <a class="contact-channels__value" href="mailto:bemost@mostpartners.com">bemost@mostpartners.com</a>
-              </span>
-            </li>
-            <li class="contact-channels__item">
-              <svg class="contact-channels__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.9 6.5-11.4A6.5 6.5 0 0 0 5.5 9.6C5.5 15.1 12 21 12 21Zm0-8.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span class="contact-channels__body">
-                <span class="contact-channels__label">Visit us</span>
-                <span class="contact-channels__value">Bracka 20, 00-028 Warsaw,&nbsp;Poland</span>
-              </span>
-            </li>
-          </ul>
-
-          <a class="contact-social reveal" href="#" aria-label="MOST Partners on LinkedIn">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3v11H3V6Zm1.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM8 6h3v1.5c.5-1 1.6-1.7 3-1.7 2.2 0 3 1.4 3 3.8V17h-3v-6c0-1.4-.4-2-1.4-2-1 0-1.6.7-1.6 2v6H8V6Z" fill="currentColor"/></svg>
+          <a class="page-hero__cta btn reveal" href="#contact">
+            <span>Let&rsquo;s connect</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M5.5 11l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </a>
         </div>
       </section>
 
-      <!-- FORM BAND: the cream surface, heading left, form right -->
-      <section class="contact-band" aria-labelledby="contact-form-title">
+      <!-- contact details and form (23 Dec 2026) -->
+      <section class="contact-band" id="contact" aria-labelledby="contact-form-title">
         <div class="contact-band__inner">
-          <h2 class="contact-band__title" id="contact-form-title" data-reveal>
-            Fill Out the Form and We Will Get Back to You&nbsp;Shortly
-          </h2>
+          <div class="contact-band__intro" data-reveal>
+            <p class="contact-band__eyebrow"><span aria-hidden="true">&mdash;</span> let&rsquo;s connect <span aria-hidden="true">&mdash;</span></p>
+            <h2 class="contact-band__title" id="contact-form-title">Let&rsquo;s <span>build</span><br>what&rsquo;s next.</h2>
+            <p class="contact-band__lede">A short conversation is often the best place to start. Tell us where you are in your journey and how we can help.</p>
+            <ul class="contact-channels" aria-label="Contact details">
+              <li class="contact-channels__item">
+                <svg class="contact-channels__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17V6Zm.9.9 7.6 5.6 7.6-5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span class="contact-channels__body">
+                  <span class="contact-channels__label">Write a message</span>
+                  <a class="contact-channels__value" href="mailto:bemost@mostpartners.com">bemost@mostpartners.com</a>
+                </span>
+              </li>
+              <li class="contact-channels__item">
+                <svg class="contact-channels__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.9 6.5-11.4A6.5 6.5 0 0 0 5.5 9.6C5.5 15.1 12 21 12 21Zm0-8.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span class="contact-channels__body">
+                  <span class="contact-channels__label">Visit us</span>
+                  <span class="contact-channels__value">Bracka 20, 00-028 Warsaw,&nbsp;Poland</span>
+                </span>
+              </li>
+            </ul>
+  
+            <a class="contact-social" href="#" aria-label="MOST Partners on LinkedIn">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h3v11H3V6Zm1.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM8 6h3v1.5c.5-1 1.6-1.7 3-1.7 2.2 0 3 1.4 3 3.8V17h-3v-6c0-1.4-.4-2-1.4-2-1 0-1.6.7-1.6 2v6H8V6Z" fill="currentColor"/></svg>
+            </a>
+          </div>
 
-          <!-- data-endpoint takes the URL of the mail service that will deliver
-               these messages (Formspree, Resend, a Cloud Function - whatever the
-               firm settles on). It is deliberately empty: while it is empty the
-               form hands the message to the visitor's own mail client rather
-               than reporting a delivery that did not happen. Script sends it
-               either way; the form has no action of its own (a mailto: action
-               is an insecure target), so without script it gives way to the
-               plain address below. Once the service is chosen, its https URL
-               can go in action as well. -->
-          <noscript>
-            <p class="contact-form__noscript">Write to us at <a href="mailto:bemost@mostpartners.com">bemost@mostpartners.com</a>.</p>
-          </noscript>
-          <form class="contact-form" id="contact-form" data-reveal style="--reveal-delay: 120ms"
-                data-endpoint="" data-mailto="bemost@mostpartners.com">
-            <p class="contact-form__field">
-              <label class="sr-only" for="cf-name">Your Name</label>
-              <input id="cf-name" type="text" name="name" placeholder="Your Name" required autocomplete="name" autocapitalize="words" />
-            </p>
-            <p class="contact-form__field">
-              <label class="sr-only" for="cf-email">Email</label>
-              <input id="cf-email" type="email" name="email" placeholder="Email" required autocomplete="email" />
-            </p>
-            <p class="contact-form__field">
-              <label class="sr-only" for="cf-phone">Phone (optional)</label>
-              <input id="cf-phone" type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel" />
-            </p>
-            <p class="contact-form__field">
-              <label class="sr-only" for="cf-message">Message</label>
-              <textarea id="cf-message" name="message" placeholder="Message" rows="3" required></textarea>
-            </p>
+          <div class="contact-band__form" data-reveal style="--reveal-delay: 120ms">
+            <!-- data-endpoint takes the URL of the mail service that will deliver
+                 these messages (Formspree, Resend, a Cloud Function - whatever the
+                 firm settles on). It is deliberately empty: while it is empty the
+                 form hands the message to the visitor's own mail client rather
+                 than reporting a delivery that did not happen. Script sends it
+                 either way; the form has no action of its own (a mailto: action
+                 is an insecure target), so without script it gives way to the
+                 plain address below. Once the service is chosen, its https URL
+                 can go in action as well. -->
+            <noscript>
+              <p class="contact-form__noscript">Write to us at <a href="mailto:bemost@mostpartners.com">bemost@mostpartners.com</a>.</p>
+            </noscript>
+            <form class="contact-form" id="contact-form" data-endpoint="" data-mailto="bemost@mostpartners.com">
+              <!-- visitor type (23 Dec 2026) -->
+              <fieldset class="contact-audience">
+                <legend class="contact-audience__legend">I&rsquo;m reaching out as a&hellip;</legend>
+                <div class="contact-audience__options">
+                  <label class="contact-audience__option contact-audience__option--founders">
+                    <input type="radio" name="audience" value="Founders" />
+                    <span class="contact-audience__name">Founders</span>
+                    <img class="contact-audience__img" src="image-assets/contact/founders-icon.webp" width="324" height="180" alt="" loading="lazy" decoding="async" />
+                  </label>
+                  <label class="contact-audience__option contact-audience__option--companies">
+                    <input type="radio" name="audience" value="Companies" />
+                    <span class="contact-audience__name">Companies</span>
+                    <img class="contact-audience__img" src="image-assets/contact/companies-icon.webp" width="304" height="180" alt="" loading="lazy" decoding="async" />
+                  </label>
+                  <label class="contact-audience__option contact-audience__option--investors">
+                    <input type="radio" name="audience" value="Investors" />
+                    <span class="contact-audience__name">Investors</span>
+                    <img class="contact-audience__img" src="image-assets/contact/investors-icon.webp" width="341" height="180" alt="" loading="lazy" decoding="async" />
+                  </label>
+                </div>
+              </fieldset>
 
-            <p class="contact-form__consent">
-              <input id="cf-consent" type="checkbox" name="consent" required />
-              <label for="cf-consent">
-                I agree that MOST Partners may process the data above in order to answer my enquiry.
-                <a href="#">Privacy Policy</a>.
-              </label>
-            </p>
+              <div class="contact-form__row">
+                <p class="contact-form__field">
+                  <label class="sr-only" for="cf-name">Your Name</label>
+                  <input id="cf-name" type="text" name="name" placeholder="Your Name" required autocomplete="name" autocapitalize="words" />
+                </p>
+                <p class="contact-form__field">
+                  <label class="sr-only" for="cf-email">Email</label>
+                  <input id="cf-email" type="email" name="email" placeholder="Email" required autocomplete="email" />
+                </p>
+              </div>
+              <p class="contact-form__field">
+                <label class="sr-only" for="cf-phone">Phone (optional)</label>
+                <input id="cf-phone" type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel" />
+              </p>
+              <p class="contact-form__field">
+                <label class="sr-only" for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" placeholder="Message" rows="3" required></textarea>
+              </p>
 
-            <!-- a field no person sees and every naive bot fills in -->
-            <p class="contact-form__trap" aria-hidden="true">
-              <label for="cf-company">Company</label>
-              <input id="cf-company" type="text" name="company" tabindex="-1" autocomplete="off" />
-            </p>
+              <p class="contact-form__consent">
+                <input id="cf-consent" type="checkbox" name="consent" required />
+                <label for="cf-consent">
+                  I agree that MOST Partners may process the data above in order to answer my enquiry.
+                  <a href="#">Privacy Policy</a>.
+                </label>
+              </p>
 
-            <button class="contact-form__submit btn btn--solid" type="submit">Submit</button>
+              <!-- a field no person sees and every naive bot fills in -->
+              <p class="contact-form__trap" aria-hidden="true">
+                <label for="cf-company">Company</label>
+                <input id="cf-company" type="text" name="company" tabindex="-1" autocomplete="off" />
+              </p>
 
-            <p class="contact-form__status" hidden role="status" tabindex="-1"></p>
-          </form>
+              <button class="contact-form__submit btn btn--solid" type="submit">Contact us &rarr;</button>
+
+              <p class="contact-form__status" hidden role="status" tabindex="-1"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- footer picture (23 Dec 2026) -->
+      <section class="aud-grow" aria-hidden="true">
+        <div class="aud-grow__inner contact-grow-spacer">
+          <p class="aud-grow__title">
+            <span class="aud-grow__line">Want to unlock business</span>
+            <span class="aud-grow__line">potential built for growth?</span>
+          </p>
+          <span class="aud-grow__btn btn btn--solid"><span>Partner with us</span><svg viewBox="0 0 20 20"></svg></span>
+        </div>
+        <div class="footer-ridge" aria-hidden="true">
+          <img class="footer-ridge__bg" src="image-assets/others/background.webp" srcset="image-assets/others/background-640.webp 640w, image-assets/others/background-1280.webp 1280w, image-assets/others/background-1920.webp 1920w, image-assets/others/background.webp 2496w" sizes="(min-width: 1024px) 2496px, 100vw" width="2496" height="1696" alt="" loading="lazy" decoding="async" />
+          <img class="footer-ridge__overlay" src="image-assets/others/footer.svg" width="1440" height="437" alt="" loading="lazy" decoding="async" />
         </div>
       </section>
     </main>
-
-    <div class="footer-ridge" aria-hidden="true">
-      <img class="footer-ridge__bg" src="image-assets/others/background.webp" srcset="image-assets/others/background-640.webp 640w, image-assets/others/background-1280.webp 1280w, image-assets/others/background-1920.webp 1920w, image-assets/others/background.webp 2496w" sizes="(min-width: 1024px) 2496px, 100vw" width="2496" height="1696" alt="" loading="lazy" decoding="async" />
-      <img class="footer-ridge__overlay" src="image-assets/others/footer.svg" width="1440" height="437" alt="" loading="lazy" decoding="async" />
-    </div>
 
     <footer class="site-footer">
       <div class="site-footer__inner">

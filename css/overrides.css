@@ -1681,7 +1681,7 @@
   background: radial-gradient(ellipse at 43% 40%, rgba(246, 146, 88, 0.94), rgba(204, 96, 52, 0.78) 26%, rgba(139, 66, 39, 0.42) 48%, rgba(86, 38, 26, 0.18) 66%, transparent 84%);
   filter: blur(26px) saturate(0.78);
   mix-blend-mode: plus-lighter;
-  opacity: 0.62;
+  opacity: 0.15;
   transform-origin: 42% 50%;
 }
 
@@ -1765,7 +1765,7 @@
 
   .soon-scene__sun {
     bottom: -40%;
-    opacity: 0.4;
+    opacity: 0.16;
   }
 
   .soon-scene__mountains {

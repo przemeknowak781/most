@@ -4245,15 +4245,10 @@ main {
   margin-top: 0.6em;
 }
 
-@keyframes soon-breathe {
-  from { transform: scale(1.045) translate3d(-0.18%, -0.14%, 0); }
-  to { transform: scale(1.06) translate3d(0.24%, 0.18%, 0); }
-}
-
 @keyframes soon-sun {
-  from { opacity: 0.54; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
-  48% { opacity: 1; }
-  to { opacity: 0.68; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.18); }
+  from { opacity: 0.13; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
+  48% { opacity: 0.24; }
+  to { opacity: 0.16; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.18); }
 }
 
 @keyframes soon-drift-one {
@@ -4266,11 +4261,6 @@ main {
   to { transform: translate3d(-8vw, 6vh, 0) rotate(-6deg); }
 }
 
-@keyframes soon-stars {
-  from { transform: translate3d(-0.55vw, -0.32vh, 0); }
-  to { transform: translate3d(0.68vw, 0.42vh, 0); }
-}
-
 @keyframes soon-star {
   0%, 100% { opacity: calc(var(--a) * 0.24); transform: translate(-50%, -50%) scale(0.72); }
   34% { opacity: calc(var(--a) * 0.72); transform: translate(-50%, -50%) scale(1); }
@@ -4278,20 +4268,10 @@ main {
   76% { opacity: calc(var(--a) * 0.16); transform: translate(-50%, -50%) scale(0.82); }
 }
 
-@keyframes soon-overlay {
-  from { transform: translate3d(-1.5%, -1%, 0) scale(1.03); }
-  to { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
-}
-
-@keyframes soon-mountains {
-  from { transform: translate3d(-50%, 0, 0) scale(1); }
-  to { transform: translate3d(-50%, 1.2vh, 0) scale(1.012); }
-}
-
 @keyframes soon-sun-soft {
-  from { opacity: 0.46; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
-  48% { opacity: 0.62; }
-  to { opacity: 0.5; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.08); }
+  from { opacity: 0.18; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
+  48% { opacity: 0.24; }
+  to { opacity: 0.2; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.08); }
 }
 
 @keyframes founders-work-glow {

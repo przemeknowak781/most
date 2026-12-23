@@ -1,4 +1,4 @@
-/* code only Contact uses (23 Dec 2026) */
+/* contact page (23 Dec 2026) */
 
 /* ------------------------------------------------------------------
    CONTACT FORM
@@ -45,6 +45,18 @@ function contactForm() {
     if (field.hasAttribute && field.hasAttribute("aria-invalid") && field.checkValidity()) field.removeAttribute("aria-invalid");
   });
 
+  /* click again to clear (23 Dec 2026) */
+  let wasChosen = false;
+  form.addEventListener("pointerdown", (event) => {
+    const card = event.target.closest(".contact-audience__option");
+    wasChosen = Boolean(card && card.querySelector("input").checked);
+  });
+  form.addEventListener("click", (event) => {
+    if (event.target.name !== "audience" || !wasChosen || event.detail === 0) return;
+    event.target.checked = false;
+    wasChosen = false;
+  });
+
   function fields() {
     const data = new FormData(form);
     data.delete("company");
@@ -55,6 +67,7 @@ function contactForm() {
   function handOverToMailClient() {
     const data = fields();
     const body = [
+      `Reaching out as: ${data.get("audience") || "General enquiry"}`,
       `Name: ${data.get("name") || ""}`,
       `Email: ${data.get("email") || ""}`,
       `Phone: ${data.get("phone") || ""}`,
