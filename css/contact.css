@@ -1,0 +1,1009 @@
+/* styles only Contact uses (23 Dec 2026) */
+
+/* ============ CONTACT PAGE ============
+   Laid out to the Figma frame "Contact - Desktop": the channels sit in the
+   hero under the heading with the LinkedIn badge below them, a 2px rail runs
+   down the left edge from a ring marker and crosses into the band below, and
+   the form sits on the cream surface - heading left, single column of fields
+   right, full-width dark submit. The shell is the site's own page-hero and
+   its type scale; only the arrangement comes from the frame. */
+
+.contact-page {
+  background: var(--navy-deep);
+  color: var(--light);
+}
+
+/* ---------- THE LEFT RAIL ---------- */
+
+/* Figma puts it at x=75 of 1440, just outside the content column; deriving it
+   from the container keeps that relationship at every width. */
+.contact-rail {
+  position: absolute;
+  top: calc(var(--nav-height) + clamp(8px, 1.4vh, 18px));
+  bottom: 0;
+  left: max(16px, calc(var(--container-x) - clamp(12px, 1.2vw, 18px)));
+  width: var(--rail-width);
+  z-index: 4;
+  /* leaves the start ring from its lower edge, as the F/C/I spines do */
+  background: linear-gradient(180deg, var(--trail-line), rgba(255, 168, 110, 0.55)) 0 100% / 100% calc(100% - var(--ring-size) / 2) no-repeat;
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  pointer-events: none;
+}
+
+/* the ring the rail hangs from */
+.contact-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 var(--ring-stroke) var(--orange),
+    0 0 0 var(--ring-halo) rgba(255, 97, 44, 0.14);
+  transform: translate(-50%, -50%);
+}
+
+/* and its 80px continuation past the seam, per the frame */
+.contact-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: max(16px, calc(var(--container-x) - clamp(12px, 1.2vw, 18px)));
+  width: var(--rail-width);
+  height: clamp(48px, 5.6vw, 80px);
+  background: linear-gradient(180deg, rgba(255, 168, 110, 0.55), transparent);
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  pointer-events: none;
+}
+
+/* ---------- HERO CHANNELS ---------- */
+
+.contact-channels {
+  list-style: none;
+  margin: clamp(30px, 4.4vh, 52px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(18px, 2.6vh, 28px);
+  justify-items: start;
+}
+
+.contact-channels__item {
+  display: grid;
+  grid-template-columns: 24px auto;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.contact-channels__icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  color: rgba(255, 168, 110, 0.9);
+}
+
+.contact-channels__body {
+  min-width: 0;
+}
+
+.contact-channels__label {
+  display: block;
+  color: var(--light);
+  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+}
+
+.contact-channels__value {
+  display: block;
+  margin-top: 3px;
+  color: rgba(240, 235, 233, 0.76);
+  font: 400 var(--fs-body) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+a.contact-channels__value {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 168, 110, 0.34);
+  transition: color 220ms ease, text-decoration-color 220ms ease;
+}
+
+a.contact-channels__value:hover,
+a.contact-channels__value:focus-visible {
+  color: rgba(255, 168, 110, 0.95);
+  text-decoration-color: rgba(255, 168, 110, 0.9);
+}
+
+/* the footer's LinkedIn badge (36px, a 16px mark, the peach tint and the
+   lift on hover), on a dark disc of its own over the photograph. It was a
+   32px badge that filled orange, and its lift was a transform the hero's
+   reveal holds, so it never moved. */
+.contact-social {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: clamp(34px, 6vh, 64px);
+  border-radius: 50%;
+  background: rgba(8, 11, 19, 0.72);
+  border: 1px solid rgba(240, 235, 233, 0.16);
+  color: var(--light);
+  transition: background 240ms ease, border-color 240ms ease, translate 240ms var(--ease-out);
+}
+
+.contact-social svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact-social:hover,
+.contact-social:focus-visible {
+  background: linear-gradient(rgba(255, 168, 110, 0.16), rgba(255, 168, 110, 0.16)), rgba(8, 11, 19, 0.72);
+  translate: 0 var(--btn-lift);
+}
+
+/* ---------- FORM BAND ---------- */
+
+.contact-band {
+  position: relative;
+  /* the band rhythm every cream band keeps (it was 72 / 81px at 1440x900) */
+  padding: var(--section-y) var(--container-x);
+  background: #f0ebe9;
+  color: #1c1419;
+}
+
+/* Figma hangs the heading on the hero copy's left edge and starts the 400px
+   form on the page's centre line (x=720 of 1440). Centring the pair left
+   the heading 125px (1440) to 360px (1920) right of the text above it. When
+   the centre line falls inside the 520px heading, the old gap takes over. */
+.contact-band__inner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 400px);
+  gap: max(clamp(48px, 6vw, 88px), calc(50vw - var(--container-x) - 520px));
+  align-items: start;
+}
+
+.contact-band__title {
+  margin: 0;
+  color: #1c1419;
+  font: 500 clamp(26px, 2.6vw, 38px) / 1.2 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.contact-form {
+  display: grid;
+  gap: clamp(18px, 2.4vh, 28px);
+}
+
+/* The frame labels each field inside the line rather than above it, so the
+   visible text is a placeholder and the accessible name comes from a label
+   that is there for assistive tech only. */
+.contact-form__field {
+  margin: 0;
+}
+
+.contact-form__field input,
+.contact-form__field textarea {
+  width: 100%;
+  padding: 4px 0 10px;
+  background: transparent;
+  border: 0;
+  /* once text is typed this line is the field's only edge - 3.8:1 */
+  border-bottom: 1px solid rgba(28, 20, 25, 0.55);
+  border-radius: 0;
+  color: #1c1419;
+  font: 400 16px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  transition: border-color 220ms ease;
+}
+
+.contact-form__field textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  /* the placeholders are the visible labels, so they are held to 4.5:1 */
+  color: rgba(28, 20, 25, 0.66);
+  opacity: 1;
+}
+
+.contact-form__field input:hover,
+.contact-form__field textarea:hover {
+  border-bottom-color: rgba(28, 20, 25, 0.5);
+}
+
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+  outline: none;
+  border-bottom-color: #c2410c;
+}
+
+/* Focus is the field's own line, doubled to 2px in the form's rust
+   (5.4:1 on the band), as on a phone: the ring that stood 4px out around
+   the field crossed the label that now rises above it. The transparent
+   outline is what forced-colours modes draw instead. */
+.contact-form__field input:focus-visible,
+.contact-form__field textarea:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  border-bottom-color: #a8380b;
+  box-shadow: 0 1px 0 0 #a8380b;
+}
+
+/* A placeholder is gone once something is typed, so it cannot be a field's
+   only visible label (WCAG 3.3.2). The field's own label, there for
+   assistive tech while the field is empty, rises into view over the value
+   when the field is focused or holds something, in the form's rust while
+   focused, and the placeholder steps aside. On a laptop it sits in the gap
+   above the line, so the form keeps its measures; a phone seats it inside
+   the field's taller top (CONTACT <=1023px). */
+.page--contact .contact-form__field {
+  position: relative;
+}
+
+.page--contact .contact-form__field label.sr-only {
+  top: -13px;
+  left: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  color: rgba(28, 20, 25, 0.72);
+  font: 500 11px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 180ms ease, translate 180ms ease, color 180ms ease;
+}
+
+.page--contact .contact-form__field:has(:is(input, textarea):focus, :is(input, textarea):not(:placeholder-shown)) label.sr-only {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.page--contact .contact-form__field:has(:is(input, textarea):focus) label.sr-only {
+  color: var(--ct-focus, #a8380b);
+}
+
+.page--contact .contact-form__field :is(input, textarea):focus::placeholder {
+  color: transparent;
+}
+
+.contact-form__submit {
+  width: 100%;
+  margin-top: clamp(10px, 1.6vh, 20px);
+  padding: 15px 24px;
+  background: var(--navy-deep);
+  border: 0;
+  border-radius: 999px;
+  color: var(--light);
+  font: 500 13px / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.contact-form__submit:disabled {
+  background: rgba(28, 20, 25, 0.32);
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.page--contact .site-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-band__inner {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vh, 44px);
+  }
+  .contact-band__title {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__submit,
+  .contact-social {
+    transition: none;
+  }
+}
+
+/* The form's consent line, its honeypot, and the one place it reports what
+   actually happened to a submission. */
+.contact-form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 0;
+  color: rgba(28, 20, 25, 0.72);
+  font: 400 13px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+.contact-form__consent input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--orange);
+}
+
+.contact-form__consent a {
+  color: #1c1419;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (scripting: none) {
+  .contact-form {
+    display: none;
+  }
+}
+
+.contact-form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-form__status {
+  margin: 4px 0 0;
+  color: #7a3418;
+  font: 400 14.5px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.contact-form__status:focus {
+  outline: none;
+}
+
+.contact-form__status.is-error {
+  color: #9c2415;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root[data-titles] .page--contact .contact-band__title {
+    font-size: calc(var(--title-scale) * clamp(28px, 3.2vw, 34px));
+  }
+}
+
+@media (min-width: 560px) and (max-width: 666px) and (max-height: 500px) and (orientation: landscape), (min-width: 560px) and (max-width: 767px) and (max-height: 350px) and (orientation: landscape) {
+  :root[data-titles] .page--contact .page-hero__title {
+    font-size: calc(var(--title-scale) * clamp(34px, 10.6svh, 40px));
+  }
+}
+@media (min-width: 1024px) {
+
+  .contact-form__consent a:focus-visible {
+    outline: 2px solid transparent;
+    background: rgba(168, 56, 11, 0.14);
+    border-radius: 2px;
+    color: #a8380b;
+    text-decoration-color: #a8380b;
+    text-decoration-thickness: 2px;
+  }
+}
+@media (min-width: 1024px) and (any-pointer: coarse) {
+
+  .page--contact .contact-social::after {
+    inset: -7px;
+  }
+}
+
+/* ---------- Contact (and the copy-review legend on every page) ---------- */
+
+/* ===== CONTACT (<=1023px) ===== */
+
+@media (max-width: 1023px) {
+  .page--contact {
+    --ct-rail-x: calc(var(--m-gutter) / 2 - var(--rail-width) / 2);
+    --ct-ring-top: calc(var(--nav-height) + 14px);
+    --ct-ink: #1c1419;
+    --ct-focus: #a8380b;
+  }
+
+  .page--contact .page-hero__eyebrow {
+    margin-bottom: 16px;
+    font-size: var(--m-label);
+  }
+
+  .page--contact .page-hero__title {
+    margin: 0;
+    font-size: var(--m-h1);
+    line-height: 1.08;
+  }
+
+  .page--contact .contact-rail {
+    top: var(--ct-ring-top);
+    left: var(--ct-rail-x);
+  }
+
+  .page--contact .contact-channels {
+    margin-top: 32px;
+    gap: 22px;
+  }
+
+  .page--contact .contact-channels__item {
+    position: relative;
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .page--contact .contact-channels__label {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+  }
+
+  .page--contact .contact-channels__value {
+    font-size: var(--m-body);
+  }
+
+  /* the whole channel row is the mail link's target, not just its text */
+  .page--contact a.contact-channels__value::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  .page--contact a.contact-channels__value:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .page--contact .contact-social {
+    width: 44px;
+    height: 44px;
+    margin-top: 32px;
+  }
+
+  .page--contact .contact-social svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .page--contact .contact-social:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
+
+  /* ---------- form band ---------- */
+  .page--contact .contact-band {
+    padding: var(--m-section) var(--m-gutter) calc(var(--m-section) + 8px);
+  }
+
+  .page--contact .contact-band::before {
+    left: var(--ct-rail-x);
+    height: 44px;
+  }
+
+  .page--contact .contact-band__inner {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .page--contact .contact-band__title {
+    font-size: var(--m-h2);
+    line-height: 1.12;
+  }
+
+  .page--contact .contact-form {
+    gap: 10px;
+  }
+
+  .page--contact .contact-form__field {
+    position: relative;
+  }
+
+  .page--contact .contact-form__field input,
+  .page--contact .contact-form__field textarea {
+    padding: 22px 0 10px;
+    font-size: 16px;
+    scroll-margin-block: 24px;
+  }
+
+  /* the message box grows with what is typed where the browser can; the
+     corner grip is then noise (and no use to a finger) */
+  .page--contact .contact-form__field textarea {
+    min-height: 124px;
+  }
+
+  @supports (field-sizing: content) {
+    .page--contact .contact-form__field textarea {
+      field-sizing: content;
+      max-height: 50svh;
+      resize: none;
+    }
+  }
+
+  /* the label rides above the value once there is one (the rules for
+     every width are with the form's), here inside the field's taller top */
+  .page--contact .contact-form__field label.sr-only {
+    top: 2px;
+    font-size: var(--m-label);
+  }
+
+  .page--contact .contact-form__field :is(input, textarea):focus,
+  .page--contact .contact-form__field :is(input, textarea):focus-visible {
+    outline: none;
+    border-bottom-color: var(--ct-focus);
+    box-shadow: 0 1px 0 0 var(--ct-focus);
+  }
+
+  /* autofill keeps the cream band instead of the browser's tint */
+  .page--contact .contact-form__field :is(input, textarea):-webkit-autofill {
+    -webkit-text-fill-color: var(--ct-ink);
+    box-shadow: inset 0 0 0 100px #f0ebe9;
+  }
+
+  .page--contact .contact-form__field :is(input, textarea):-webkit-autofill:focus {
+    box-shadow: inset 0 0 0 100px #f0ebe9, 0 1px 0 0 var(--ct-focus);
+  }
+
+  /* consent */
+  .page--contact .contact-form__consent {
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .page--contact .contact-form__consent input {
+    position: relative;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: -1px 0 0;
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    place-content: center;
+    background: transparent;
+    border: 1.5px solid rgba(28, 20, 25, 0.62);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+
+  .page--contact .contact-form__consent input::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4 5.6 10.3 11.5 3.8' fill='none' stroke='%23f0ebe9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  /* a 44px square to hit, centred on the 24px box */
+  .page--contact .contact-form__consent input::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+
+  .page--contact .contact-form__consent input:checked {
+    background: var(--navy-deep);
+    border-color: var(--navy-deep);
+  }
+
+  .page--contact .contact-form__consent input:checked::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .page--contact .contact-form__consent input:focus-visible {
+    outline: 2px solid var(--ct-focus);
+    outline-offset: 3px;
+  }
+
+  .page--contact .contact-form__consent label {
+    cursor: pointer;
+  }
+
+  /* inline padding grows the hit area to 24px+ without moving the line
+     (an inline-block would let the full stop wrap on its own) */
+  .page--contact .contact-form__consent a {
+    padding-block: 5px;
+    white-space: nowrap;
+  }
+
+  /* focus is drawn on the words themselves - a tint, the focus orange and
+     a heavier underline - not as a ring: a ring around the tap padding
+     crossed the line above, and one around the words touched the full
+     stops either side. The tap padding is dropped while focused (inline
+     padding moves nothing), so the tint stays inside its own line. The
+     transparent outline is what forced-colours modes draw instead. */
+  .page--contact .contact-form__consent a:focus-visible {
+    padding-block: 0;
+    outline: 2px solid transparent;
+    background: rgba(168, 56, 11, 0.14);
+    border-radius: 2px;
+    color: var(--ct-focus);
+    text-decoration-color: var(--ct-focus);
+    text-decoration-thickness: 2px;
+  }
+
+  /* the honeypot is clipped out of sight and reach; say so outright */
+  .page--contact .contact-form__trap input {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .page--contact .contact-form__submit {
+    min-height: 52px;
+    margin-top: 18px;
+    padding: 0 24px;
+  }
+
+  .page--contact .contact-form__submit:focus-visible {
+    outline: 2px solid var(--ct-focus);
+    outline-offset: 3px;
+  }
+
+  .page--contact .contact-form__status.is-error {
+    border-left-color: #9c2415;
+    background: rgba(156, 36, 21, 0.07);
+  }
+}
+
+/* From 640px (tablets, a phone on its side) the band is the desktop's
+   pair again - the heading on the left, the form beside it - rather than
+   one column of 600px-long field lines. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page--contact .contact-band__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 6vw, 56px);
+  }
+
+  /* beside the form the heading is a column title, as on the desktop
+     (26.6px at 1024), not a full-width h2: two or three lines, not four.
+     The top padding matches the room the fields keep for their floating
+     labels, so the heading starts level with the first field's text. */
+  .page--contact .contact-band__title {
+    padding-top: 18px;
+    font-size: clamp(28px, 3.2vw, 34px);
+  }
+}
+
+/* ---------- tablets, and anything compact held sideways ----------
+   There is width for the ways to reach the firm to share one row: the
+   two channels, then the LinkedIn badge closing it. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--contact .page-hero__content {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: 40px;
+  }
+
+  .page--contact .page-hero__eyebrow,
+  .page--contact .page-hero__title {
+    flex: 0 0 100%;
+  }
+
+  .page--contact .contact-channels {
+    display: flex;
+    flex: 0 1 auto;
+    column-gap: 48px;
+  }
+
+  .page--contact .contact-social {
+    flex: none;
+    margin-top: 0;
+  }
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  .page--contact .contact-channels {
+    margin-top: 26px;
+  }
+}
+
+/* a phone's width on its side: the three still share one row. The
+   channels take what the badge leaves (never more than they need), so
+   where the row is short - under ~655px, 640x360, 592x360, 568x320 - the
+   address folds after its postcode instead of the badge dropping to a
+   row of its own under the mail link's hit area. The e-mail never
+   breaks; the badge stays at the row's foot. */
+@media (min-width: 560px) and (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+  .page--contact .page-hero__content {
+    column-gap: 20px;
+  }
+
+  .page--contact .contact-channels {
+    flex: 1 1 0;
+    max-width: max-content;
+    column-gap: 24px;
+  }
+
+  .page--contact .contact-channels__item:first-child {
+    flex: none;
+  }
+}
+@media (min-width: 560px) and (max-width: 666px) and (max-height: 500px) and (orientation: landscape), (min-width: 560px) and (max-width: 767px) and (max-height: 350px) and (orientation: landscape) {
+
+  .page--contact .page-hero__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .page--contact .page-hero__title {
+    font-size: clamp(34px, 10.6svh, 40px);
+  }
+
+  .page--contact .contact-channels {
+    margin-top: 20px;
+    column-gap: 20px;
+  }
+}
+
+/* ---------- touch ----------
+   A tap leaves :hover stuck, so the lifts and the badge's orange stay on
+   screens that can hover; a finger gets the press state instead. */
+@media (max-width: 1023px) and (hover: none) {
+  .page--contact .contact-social:hover {
+    translate: none;
+    background: rgba(8, 11, 19, 0.72);
+    border-color: rgba(240, 235, 233, 0.16);
+  }
+
+  .page--contact .contact-social:active {
+    background: linear-gradient(rgba(255, 168, 110, 0.16), rgba(255, 168, 110, 0.16)), rgba(8, 11, 19, 0.72);
+  }
+
+  /* the hover colours stick too: Submit would stay in its pressed shade
+     after a tap, the mail link orange after a trip to the mail app */
+  .page--contact .contact-form__submit:not(:disabled):hover {
+    background: var(--navy-deep);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .page--contact .contact-form__submit:not(:disabled):active {
+    background: #1c2436;
+  }
+
+  .page--contact a.contact-channels__value:hover:not(:focus-visible) {
+    color: rgba(240, 235, 233, 0.76);
+    text-decoration-color: rgba(255, 168, 110, 0.34);
+  }
+
+  .page--contact a.contact-channels__value:active:not(:focus-visible) {
+    color: rgba(255, 168, 110, 0.95);
+    text-decoration-color: rgba(255, 168, 110, 0.9);
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .page--contact .contact-form__field label.sr-only,
+  .page--contact .contact-form__consent input,
+  .page--contact .contact-form__consent input::before {
+    transition: none;
+  }
+}
+
+/* the cream form: the solid pill in ink, the ring in the form's rust */
+.contact-band {
+  --btn-fill: var(--navy-deep);
+  --btn-on-fill: var(--light);
+  --btn-fill-hover: var(--navy);
+  --focus-ring: #a8380b;
+}
+
+.contact-form__submit.btn {
+  width: 100%;
+}
+
+.contact-form__submit.btn--solid:not(:disabled):hover {
+  box-shadow: 0 18px 36px -18px rgba(8, 11, 19, 0.7);
+}
+
+.contact-form__submit.btn:disabled {
+  color: var(--light);
+  background-color: rgba(28, 20, 25, 0.32);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.soon-scene,
+.soon-scene::before,
+.soon-scene::after,
+.soon-scene__photo,
+.soon-scene__sun,
+.soon-scene__stars,
+.soon-scene__overlay,
+.soon-scene__mountains,
+.soon-scene__aurora {
+  position: absolute;
+  inset: 0;
+}
+
+.soon-scene {
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.soon-scene__photo {
+  background: url("../image-assets/others/background.webp") 55% 50% / cover no-repeat;
+  filter: saturate(1.04) contrast(1.08) brightness(0.94);
+  transform: scale(1.045);
+}
+
+.soon-scene::before {
+  content: "";
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(5, 13, 25, 0.9) 0%, rgba(8, 17, 31, 0.8) 28%, rgba(41, 36, 42, 0.62) 48%, rgba(121, 64, 43, 0.58) 68%, rgba(55, 24, 17, 0.68) 100%),
+    radial-gradient(980px 620px at 12% 60%, rgba(164, 84, 52, 0.36), rgba(104, 48, 32, 0.2) 48%, transparent 74%),
+    radial-gradient(900px 520px at 80% 38%, rgba(9, 18, 33, 0.56), rgba(8, 11, 19, 0.16) 58%, transparent 82%),
+    linear-gradient(90deg, rgba(8, 11, 19, 0.72), rgba(8, 11, 19, 0.32) 46%, rgba(8, 11, 19, 0.1) 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.42) 67%, transparent 82%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.42) 67%, transparent 82%);
+}
+
+.soon-scene::after {
+  content: "";
+  z-index: 7;
+  background:
+    linear-gradient(180deg, rgba(6, 12, 23, 0.5), rgba(6, 12, 23, 0.2) 24%, transparent 46%, rgba(8, 11, 19, 0.52) 100%),
+    radial-gradient(1120px 680px at 48% -8%, rgba(5, 13, 25, 0.66), transparent 70%),
+    radial-gradient(circle at 16% 58%, rgba(8, 11, 19, 0.22), transparent 48%),
+    linear-gradient(90deg, rgba(8, 11, 19, 0.24), transparent 52%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 58% 48% at 16% 74%, transparent 0%, transparent 34%, rgba(0, 0, 0, 0.42) 52%, #000 74%),
+    linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.28) 68%, transparent 82%);
+  mask-image:
+    radial-gradient(ellipse 58% 48% at 16% 74%, transparent 0%, transparent 34%, rgba(0, 0, 0, 0.42) 52%, #000 74%),
+    linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.28) 68%, transparent 82%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.soon-scene__aurora--one {
+  top: 46%;
+  left: -18vw;
+  background: rgba(172, 92, 58, 0.18);
+}
+
+.soon-scene__aurora--two {
+  top: 6%;
+  right: -22vw;
+  left: auto;
+  background: rgba(48, 84, 122, 0.28);
+}
+
+.soon-scene__stars {
+  z-index: 5;
+  -webkit-mask-image: linear-gradient(180deg, #000 0 50%, transparent 78%);
+  mask-image: linear-gradient(180deg, #000 0 50%, transparent 78%);
+}
+
+.soon-scene__stars span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(2px * var(--s));
+  height: calc(2px * var(--s));
+  border-radius: 50%;
+  background: rgba(243, 239, 237, var(--a));
+  box-shadow: 0 0 calc(8px * var(--s)) rgba(255, 176, 119, calc(var(--a) * 0.7));
+  opacity: calc(var(--a) * 0.52);
+  transform: translate(-50%, -50%) scale(0.86);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soon-scene__photo {
+    animation: soon-breathe 28s ease-in-out infinite alternate;
+  }
+
+  .soon-scene__sun {
+    animation: soon-sun 7.5s ease-in-out infinite alternate;
+  }
+
+  .soon-scene__aurora--one {
+    animation: soon-drift-one 16s ease-in-out infinite alternate;
+  }
+
+  .soon-scene__aurora--two {
+    animation: soon-drift-two 20s ease-in-out infinite alternate;
+  }
+
+  .soon-scene__stars {
+    animation: soon-stars 24s ease-in-out infinite alternate;
+  }
+
+  .soon-scene__stars span {
+    animation: soon-star var(--d) ease-in-out var(--delay) infinite;
+  }
+
+  .soon-scene__overlay {
+    animation: soon-overlay 26s ease-in-out infinite alternate;
+  }
+
+  .soon-scene__mountains {
+    animation: soon-mountains 14s ease-in-out infinite alternate;
+  }
+}
+
+/* From a laptop the ways to reach the firm stand as on the coming-soon
+   page: in one row at the hero's lower right, on the dark ground in front
+   of the walker, the LinkedIn badge closing it; over the sunset under the
+   heading they fell to 2.2:1. The copy box takes the hero's height (its
+   paddings aside), so the row is set from its foot. */
+@media (min-width: 1024px) {
+  .page--contact .page-hero__content {
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+  }
+
+  .page--contact .contact-channels {
+    position: absolute;
+    right: calc(36px + clamp(32px, 3vw, 48px));
+    bottom: calc(clamp(28px, 5vh, 56px) - clamp(80px, 12vh, 140px));
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(32px, 3.4vw, 56px);
+    margin: 0;
+  }
+
+  .page--contact .contact-social {
+    position: absolute;
+    right: 0;
+    bottom: calc(clamp(28px, 5vh, 56px) - clamp(80px, 12vh, 140px) + 6px);
+    margin: 0;
+  }
+}
+@media (max-width: 1023px) {
+
+  .soon-scene__photo {
+    background-image: url("../image-assets/others/background-1920.webp");
+    background-position: 63% 50%;
+  }
+
+  .soon-scene::before {
+    background:
+      linear-gradient(180deg, rgba(5, 13, 25, 0.92) 0%, rgba(8, 17, 31, 0.84) 30%, rgba(38, 32, 38, 0.66) 50%, rgba(92, 44, 32, 0.6) 70%, rgba(40, 18, 14, 0.72) 100%),
+      radial-gradient(720px 520px at 4% 64%, rgba(130, 61, 42, 0.3), rgba(76, 35, 27, 0.2) 50%, transparent 76%),
+      radial-gradient(560px 360px at 80% 30%, rgba(9, 18, 33, 0.58), transparent 78%),
+      linear-gradient(90deg, rgba(8, 11, 19, 0.7), rgba(8, 11, 19, 0.28) 58%, transparent 100%);
+  }
+}
+
+/* the ways to reach the firm stand in the sun's reach on a phone or
+   tablet: it breathes there at the depth it rests at, so the small type
+   keeps 4.5:1 and more at its brightest */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .soon-scene__sun {
+    animation-name: soon-sun-soft;
+  }
+}
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  .soon-scene__photo {
+    filter: saturate(1.04) contrast(1.08) brightness(0.66);
+  }
+}

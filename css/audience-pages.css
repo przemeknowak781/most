@@ -1,0 +1,1557 @@
+/* styles shared by Founders, Companies and Investors (23 Dec 2026) */
+
+/* ---------- AUDIENCE PAGES (founders / companies / investors) ---------- */
+
+.audience-page {
+  background: var(--light);
+  color: #1c1419;
+}
+
+/* ---------- FOUNDERS HERO (homepage scene, orange edition) ---------- */
+
+/* The audience main paints a light background; isolating the hero keeps
+   its negative-z scene layers visible inside the section. */
+.page--audience .hero {
+  isolation: isolate;
+  background: #f2ab80;
+}
+
+/* Soft drop glow behind the hero copy: lifts the black type off the
+   facade texture without boxing it in. */
+.page--audience .hero-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14% -22% -16% -24%;
+  background:
+    radial-gradient(54% 52% at 36% 44%, rgba(255, 247, 241, 0.55), rgba(255, 240, 231, 0.28) 55%, transparent 76%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Black hero type on the washed ground; dark nav to match. */
+.page--audience .hero-content .eyebrow {
+  color: rgba(125, 48, 18, 0.85);
+}
+
+.page--audience .hero-title {
+  color: #1d1310;
+  text-shadow: none;
+}
+
+.page--audience .hero-tagline {
+  color: rgba(29, 19, 16, 0.78);
+  text-shadow: none;
+}
+
+/* the work rail replaces a boxed grid - give the section room to breathe */
+.page--audience .aud-work__head {
+  margin-bottom: clamp(28px, 4vh, 48px);
+}
+
+/* ============ AUDIENCE SCENES ============
+   The three audience heroes are built the same way: a full-bleed scene whose
+   artwork cuts a horizon across the hero, and an intro block that rides up
+   onto the ground below that cut instead of sitting in a floating panel.
+   Founders gets the Figma ridge; Companies and Investors get the Figma torn
+   horizon over an architecture pattern. What they share lives here.
+
+   --scene-cross is the whole trick: it says where the artwork's left-hand
+   crossing point lands, measured from the top of the hero. Each page derives
+   its own value from the constants baked into its Figma path, and the intro
+   below reads the same variable - that is what keeps the copy sitting just
+   under the horizon at every window size instead of after a slab of dead
+   colour. It is declared on the page, not the hero, so both can see it. */
+
+/* One hairline down the left gutter, carried across the hero/intro seam by
+   two segments that meet at the section boundary. */
+.scene-spine {
+  position: absolute;
+  left: calc(var(--container-x) - var(--scene-gutter, clamp(14px, 2.6vw, 42px)));
+  z-index: 9;
+  width: var(--rail-width);
+  border-radius: var(--rail-width);
+  pointer-events: none;
+}
+
+/* the dot that starts a spine is the same end-of-rail marker the expertise
+   rail puts at its first and last row */
+.scene-spine::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: var(--rail-dot-end);
+  height: var(--rail-dot-end);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.scene-spine--hero {
+  /* the eyebrow's first line, which is where the Figma dot sits */
+  top: calc(var(--nav-height) + clamp(64px, 10vh, 120px) + 7px);
+  bottom: 0;
+  /* the line leaves the open start ring from its lower edge instead of
+     showing as a stub inside it */
+  background: linear-gradient(180deg, var(--spine-line), var(--spine-line-fade, var(--spine-line))) 0 100% / 100% calc(100% - var(--rail-dot-end) / 2) no-repeat;
+}
+
+.page--horizon .scene-spine--hero {
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+}
+
+.scene-spine--hero::before {
+  top: 0;
+  background: var(--spine-dot);
+  box-shadow: var(--spine-dot-ring, none);
+}
+
+.scene-spine--intro {
+  top: 0;
+  bottom: clamp(36px, 6vh, 80px);
+  background: linear-gradient(180deg, var(--spine-line-2, rgba(244, 236, 231, 0.24)), transparent);
+}
+
+.scene-spine--intro::before {
+  top: clamp(13px, 1.2vw, 18px);
+  background: var(--spine-dot-2, rgba(244, 236, 231, 0.88));
+  box-shadow: 0 0 0 5px rgba(244, 236, 231, 0.1);
+}
+
+/* Whatever is left between the bottom of the artwork and the bottom of the
+   hero. On desktop the art overshoots and this collapses to nothing; on a
+   short, narrow window it is what keeps the ground solid. */
+.scene-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -2;
+  background: var(--scene-ground);
+}
+
+/* The intro copy sits on the ground the artwork cuts - no panel, no card. */
+.scene-intro {
+  position: relative;
+  padding: 0 var(--container-x) clamp(90px, 14vh, 168px);
+  color: var(--scene-cream);
+  background: var(--scene-ground);
+}
+
+/* Desktop: the hero is --scene-h tall and the artwork crosses at
+   --scene-cross, so the intro is pulled up onto that ground by --scene-pull
+   and the lead drops exactly --scene-gap below the crossing.
+
+   --scene-h is a screen, or more where a screen cannot hold the valley. The
+   route's lowest point lies 0.06341 of the art's width below the crossing
+   (the valley floor 0.0554), and the crossing cannot rise to make room: its
+   px + vw floor keeps the left peak clear of the button. So on a wide or
+   short window - 32:9, ultrawide, a 1366 x 768 laptop - the hero's clip cut
+   the valley flat, the route left its bottom edge and came back on the far
+   slope, and the pull, measured from 100svh, turned into a push that let a
+   band of the page show between hero and intro (29.09). The hero now
+   reaches at least 36px under the route, the margin the crossing's own cap
+   keeps from the foot, and every overlap below is measured from that
+   height; a window that holds the valley keeps its one-screen hero.
+
+   The strip of the intro that overlaps the hero stays clear: the hero's own
+   ground is under it, and so is the route where it walks down into the
+   valley. The intro's ground starts where the hero ends (1px early, so the
+   two edges never open a hairline of the page between them), and the hero's
+   spine ends where the intro starts, handing over to the intro's own
+   segment and ring instead of running through them. (Queried as "not the
+   compact tier", so a zoomed window between 1023 and 1024px is desktop.) */
+@media not all and (max-width: 1023px) {
+  :is(.page--founders, .page--horizon) {
+    --scene-gap: clamp(70px, 8.5vh, 116px);
+    --scene-h: max(100svh, calc(var(--scene-cross) + 0.06341 * 100vw + 36px));
+    --scene-pull: max(0px, calc(var(--scene-h) - var(--scene-cross) - var(--scene-gap)));
+  }
+
+  :is(.page--founders, .page--horizon) .hero {
+    min-height: var(--scene-h);
+  }
+
+  .scene-intro {
+    margin-top: calc(-1 * var(--scene-pull));
+    background: linear-gradient(180deg, transparent calc(var(--scene-pull) - 1px), var(--scene-ground) 0);
+  }
+
+  .scene-spine--hero {
+    bottom: var(--scene-pull);
+  }
+}
+
+/* the laptop hero's 780px floor (HERO) holds here too, inside --scene-h so
+   the pull still lands the lead on its gap */
+@media (min-width: 1024px) and (max-width: 1120px) {
+  :is(.page--founders, .page--horizon) {
+    --scene-h: max(780px, 100svh, calc(var(--scene-cross) + 0.06341 * 100vw + 36px));
+  }
+}
+
+.scene-intro__lead {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--scene-cream);
+  font: 500 clamp(19px, 1.75vw, 28px) / 1.32 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.scene-intro__body {
+  max-width: 62ch;
+  margin: clamp(18px, 2.4vh, 30px) 0 0;
+  /* 0.66 was 3.6:1 on the Companies taupe ground */
+  color: rgba(244, 236, 231, 0.84);
+  font: 400 clamp(14px, 1.05vw, 17px) / 1.62 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* ============ HORIZON SCENE (Figma 2795:1083 and 2795:945) ============
+   Companies and Investors share one construction: an architecture pattern
+   filling the hero, a ridge cutting a flat field across it, and the orange
+   route climbing that ridge. Only two colours and the photograph change
+   between the two pages.
+
+   The ridge is the founders' one, minus the wanderer, at the founders'
+   viewBox, anchor and mirror - so the same mountain lands in the same place
+   on all three audience pages and they read as one setup. Which means this
+   scene borrows the founders' crossing too. */
+.page--horizon {
+  --hz-accent: #ff612c;
+  --scene-cream: #f4ece7;
+  --scene-ground: var(--hz-field);
+  /* Shared with .page--founders: the ridge scales by width, so the crossing
+     has to carry a vw term or the copy and the skyline collide on wide,
+     short windows. */
+  --scene-cross: max(calc(var(--scene-copy-foot, 0px) + 0.035 * 100vw + 16px), min(calc(100svh - 36px), max(67svh, 560px + 7.74vw)));
+  /* the orange spine is the trail's warm line (with its glow, below) */
+  --spine-line: var(--trail-line);
+  --spine-line-fade: rgba(255, 168, 110, 0.5);
+  --spine-dot: transparent;
+  --spine-dot-ring: inset 0 0 0 2px var(--hz-accent), 0 0 0 5px rgba(255, 97, 44, 0.14);
+  --spine-line-2: rgba(244, 236, 231, 0.34);
+  --spine-dot-2: rgba(244, 236, 231, 0.72);
+}
+
+.page--horizon .hz-scene {
+  position: relative;
+}
+
+/* The architecture is the sky (29.10): a relief lit in the picture itself
+   (docs/tools/hz-relief.py) - Companies' fins rising overhead at the old
+   towers' angles, their edges catching a low copper evening, Investors'
+   fluted glass in its slate blue, catching a cool silver light - the
+   light low on the right, over the ridge, and none behind the copy. So
+   nothing is laid over it but a shade of the night behind the copy
+   column and along the top, as behind Home's headline; the --hz-grade-*
+   colours are kept for How We Work's facade (?hww=columns). */
+.page--horizon .hz-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  overflow: hidden;
+  isolation: isolate;
+  background: #10131d;
+}
+
+.page--horizon .hz-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+
+/* The shade behind the copy is one soft veil centred on the copy column
+   (the team, 10.12: "a black ugly gradient" on the hero). It used to be
+   three gradients - an ellipse, a band along the top and one down the
+   left - which pooled to some 60% black in the top left corner; on the
+   lighter mist of 1.12 that read as fog, on the clear architecture of 6.12
+   as a black smear. The veil keeps every line of hero type at AA (small
+   type 4.5:1, the headline 3:1) from 360 to 2560px. */
+.page--horizon .hz-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 72% 78% at 18% 34%, rgba(var(--hz-shade), 0.5), rgba(var(--hz-shade), 0.42) 38%, rgba(var(--hz-shade), 0.2) 66%, transparent 90%);
+}
+
+/* Below a laptop the copy runs the full width of the screen, down to
+   halfway: the veil is wider and reaches a little lower */
+@media (max-width: 1023px) {
+  .page--horizon .hz-photo::after {
+    background: radial-gradient(ellipse 130% 62% at 30% 30%, rgba(var(--hz-shade), 0.56), rgba(var(--hz-shade), 0.46) 42%, rgba(var(--hz-shade), 0.2) 70%, transparent 92%);
+  }
+}
+
+/* No massif behind the ridge on the night sky (proposals C and E). */
+.page--horizon .hz-massif {
+  display: none;
+}
+
+/* The three artwork layers share one box - the founders ridge box - so the
+   massif, the ridge and the route are all in the same coordinate space and
+   stay registered to each other at every width. */
+.page--horizon .hz-massif,
+.page--horizon .hz-ridge,
+.page--horizon .hz-trail {
+  position: absolute;
+  left: 0;
+  top: calc(var(--scene-cross) - 0.24047 * var(--hz-art-w));
+  width: var(--hz-art-w);
+  height: auto;
+  aspect-ratio: 1443 / 658;
+  pointer-events: none;
+}
+
+/* Mirrored exactly as on the founders page: the mass sits right, the copy
+   column falls on open sky. */
+.page--horizon .hz-ridge {
+  z-index: -2;
+  transform: scaleX(-1);
+  color: var(--hz-field);
+}
+
+.page--horizon .hz-ridge__land {
+  fill: currentColor;
+}
+
+/* The client asked for depth behind the ridge rather than a second mountain, so
+   this is a lit face and a shaded face meeting on one crease, blurred and
+   hazed out towards its base. It carries no outline of its own: at these
+   opacities it is atmosphere, and it disappears entirely under the ridge
+   below the skyline. */
+.page--horizon .hz-massif {
+  z-index: -3;
+}
+
+/* The trail is the home page's: same warm hairline, same glow, same lit
+   checkpoints, all from the shared trail and marker tokens - the audience
+   heroes differ from the home hero in where the trail runs, never in how it
+   is drawn. It is not mirrored; it is authored in screen coordinates on the
+   mirrored skyline. */
+.page--horizon .hz-trail {
+  z-index: -1;
+}
+
+:is(.page--horizon, .page--founders) .hz-trail__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+:is(.page--horizon, .page--founders) .hz-trail__path {
+  fill: none;
+  stroke: var(--trail-line);
+  stroke-width: var(--trail-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  vector-effect: non-scaling-stroke;
+}
+
+:is(.page--horizon, .page--founders) .hz-trail__point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.page--horizon, .page--founders) .hz-trail__point {
+    animation: none;
+  }
+}
+
+.page--horizon .scene-ground {
+  top: calc(var(--scene-cross) + 0.21553 * var(--hz-art-w) - 1px);
+}
+
+/* Hero type: white on the darkened pattern, nav left light. */
+.page--horizon .hero-content::before {
+  display: none;
+}
+
+/* The tagline and Learn more cross the lit steel, where cream on the bare
+   photograph fell to 2.1:1 in its brightest gaps (the 17px tagline and the
+   12px label are body-size text). The tagline takes the home hero's halo
+   and the pill a ground of the night, which hold them over 4.5:1 at every
+   width (--hz-halo, --hz-cta-ground). */
+.page--horizon {
+  --hz-halo: 0 2px 12px rgba(5, 8, 15, 0.55), 0 1px 3px rgba(5, 8, 15, 0.45);
+  --hz-cta-ground: rgba(12, 15, 26, 0.45);
+}
+
+.page--horizon .primary-cta:hover,
+.page--horizon .primary-cta:focus-visible {
+  color: var(--hz-sky);
+  background: rgb(var(--hz-ink));
+  border-color: rgb(var(--hz-ink));
+}
+
+.page--horizon .top-nav .top-nav__lead {
+  color: rgba(var(--hz-ink), 0.88);
+}
+
+/* Below laptop width the headline breaks over more lines than Figma's, so
+   the ridge drops to keep clear of it. */
+@media (max-width: 1180px) {
+  .page--horizon {
+    --scene-cross: max(calc(var(--scene-copy-foot, 0px) + 0.035 * 100vw + 16px), min(calc(100svh - 36px), max(70svh, 585px + 7.74vw)));
+  }
+}
+
+/* === fb-audience: the sections under the scene (For founders / companies / investors) ===
+   One system for the three pages, only the palette changes. Below the scene
+   (hero and intro, above) the page alternates cream and ground:
+
+     What We Help You Achieve   cream - the Figma list: a rule beside each
+                                point, three to a row, no card chrome
+     How We Work                the scene's ground (navy, mauve, slate) with
+                                the page's architecture as the section's
+                                backdrop - the wireframe's "photo in the
+                                section background" instead of a band of
+                                its own - and the points on one trail
+                                (Companies and Investors: see fb-aud2)
+     Our Expertise              cream - the copy beside the rail
+
+   Every section shares one column - the container, from the edge where the
+   hero's copy starts to the one the bar's button ends on, at every width
+   (the site's one grid: nothing below a hero is centred in a box of its
+   own) - one vertical rhythm (--aud-section-y) and the type roles of
+   the design system: H2 titles, a lead under the first, body text in the
+   lists, H4 and small in How We Work. Under 1024px the compact block
+   (AUDIENCE - MOBILE & TABLET) lays the same pieces out in one column.
+
+   Tokens. --aud-accent is what the eye reads as the accent - rules, trail,
+   dots - and on all three pages it is the brand orange, as the Figma frames
+   draw it (#f86028 on the Companies expertise trail). --aud-ground-rgb is
+   the scene's ground, the colour How We Work sits on. */
+:is(.page--founders, .page--companies, .page--investors) {
+  --aud-accent: var(--orange);
+  --aud-accent-rgb: 255, 97, 44;
+  --aud-ink: #1c1419;
+  --aud-ink-soft: rgba(28, 20, 25, 0.72);
+  --aud-section-y: var(--section-y);
+  --aud-section-x: var(--container-x);
+  --aud-head-gap: clamp(44px, 6vh, 72px);
+  --aud-col-gap: clamp(32px, 3.4vw, 56px);
+  /* the rule beside a point and the text's distance from it; the expertise
+     rail stands on the same line */
+  --aud-rule-w: 2px;
+  --aud-rule-pad: clamp(20px, 1.8vw, 28px);
+}
+
+/* the intro under the scene speaks at H3, the scale's step under a section
+   title (it was 1.75vw, off the scale); its spine dot follows the line */
+:is(.page--founders, .page--companies, .page--investors) .scene-intro__lead {
+  max-width: 24em;
+  font-size: var(--fs-h3);
+  line-height: 1.26;
+}
+
+@media (min-width: 1024px) {
+  :is(.page--founders, .page--companies, .page--investors) .scene-spine--intro::before {
+    top: calc(var(--fs-h3) * 0.63);
+  }
+}
+
+/* ---------- shared: the three sections' frame and titles ---------- */
+:is(.page--founders, .page--companies, .page--investors) :is(.aud-help, .aud-work, .aud-expertise) {
+  position: relative;
+  display: block;
+  padding: var(--aud-section-y) var(--aud-section-x);
+}
+
+:is(.page--founders, .page--companies, .page--investors) :is(.aud-help, .aud-expertise) {
+  color: var(--aud-ink);
+  background: var(--light);
+}
+
+:is(.page--founders, .page--companies, .page--investors) :is(.aud-help, .aud-work, .aud-expertise)::before,
+:is(.page--companies, .page--investors) :is(.aud-work, .aud-work__head)::after {
+  content: none;
+}
+
+:is(.page--founders, .page--companies, .page--investors) :is(.aud-help__head, .aud-work__head) {
+  display: block;
+  max-width: none;
+  margin: 0 0 var(--aud-head-gap);
+  padding: 0;
+  border: 0;
+}
+
+:is(.page--founders, .page--companies, .page--investors) :is(.aud-help__title, .aud-work__title, .aud-expertise__title) {
+  max-width: var(--hero-measure);
+  margin: 0;
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+:is(.page--founders, .page--companies, .page--investors) :is(.aud-help__title, .aud-expertise__title) {
+  color: var(--aud-ink);
+}
+
+/* ---------- What We Help You Achieve ---------- */
+:is(.page--founders, .page--companies, .page--investors) .aud-help__lede {
+  max-width: var(--lead-measure);
+  margin: var(--head-lede-gap) 0 0;
+  color: var(--aud-ink-soft);
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* three to a row, as the Figma frames set the list: seven points close on
+   one, nine on a full row. The rows are even: each point stretches to its
+   row's height, so the rules beside them are the same length. */
+:is(.page--founders, .page--companies, .page--investors) .aud-help__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(16px, 2.4vh, 28px) var(--aud-col-gap);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  list-style: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+:is(.page--founders, .page--companies, .page--investors) .aud-help__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  grid-column: auto;
+  min-height: 0;
+  padding: clamp(18px, 2.4vh, 26px) 0 clamp(18px, 2.4vh, 26px) var(--aud-rule-pad);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--aud-ink);
+}
+
+:is(.page--founders, .page--companies, .page--investors) .aud-help__rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--aud-rule-w);
+  height: auto;
+  margin: 0;
+  border-radius: var(--aud-rule-w);
+  background: rgba(var(--aud-accent-rgb), 0.5);
+}
+
+/* The points are statements, not controls: no link inside, nothing to
+   press, so they have no hover state (the Figma list has none either) -
+   any answer to the pointer promised a click that did nothing. */
+:is(.page--founders, .page--companies, .page--investors) .aud-help__item::after {
+  content: none;
+}
+
+:is(.page--founders, .page--companies, .page--investors) .aud-help__item p {
+  position: relative;
+  z-index: 1;
+  max-width: 34ch;
+  margin: 0;
+  color: rgba(28, 20, 25, 0.84);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* ---------- How We Work ---------- */
+:is(.page--companies, .page--investors) .aud-work {
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--scene-cream);
+  background: rgb(var(--aud-ground-rgb));
+}
+
+:is(.page--companies, .page--investors) .aud-work__title {
+  color: var(--scene-cream);
+}
+
+/* The page's architecture behind the section, read as pattern: the photo
+   covers the section and drifts with the scroll (setupParallax), and a veil
+   of the ground over it deepens towards the points, so the title stands on
+   the structure and the points on the ground. */
+:is(.page--companies, .page--investors) .aud-work__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  margin: 0;
+  pointer-events: none;
+}
+
+:is(.page--companies, .page--investors) .aud-work__photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: 124%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  /* the Companies concrete and the Investors glass are lighter than the
+     Founders diagrid: a step down keeps every line of copy at 4.5:1 */
+  filter: brightness(0.8);
+}
+
+:is(.page--companies, .page--investors) .aud-work__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--aud-ground-rgb), 0.5) 0%, rgba(var(--aud-ground-rgb), 0) 62%),
+    linear-gradient(180deg, rgba(var(--aud-ground-rgb), 0.5) 0%, rgba(var(--aud-ground-rgb), 0.74) 42%, rgba(var(--aud-ground-rgb), 0.92) 78%, rgb(var(--aud-ground-rgb)) 100%);
+}
+
+/* The points on one trail: a marker for each at the top of its column,
+   level with the others and on the line, the line running from the first
+   marker through each one and fading out past the last. Every marker stands
+   on its column's left edge, where the title under it starts, so the rhythm
+   is the columns' own. Always one row: the four or five columns share the
+   width (grid-auto-flow: column). */
+:is(.page--companies, .page--investors) .hww {
+  --hww-dot: var(--marker-size);
+  --hww-gap: clamp(28px, 2.8vw, 44px);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none;
+  gap: 0 var(--hww-gap);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:is(.page--companies, .page--investors) .hww__item {
+  position: relative;
+  display: block;
+  padding-top: calc(var(--hww-dot) + clamp(24px, 3.2vh, 32px));
+}
+
+:is(.page--companies, .page--investors) .hww__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--hww-dot);
+  height: var(--hww-dot);
+  margin: 0;
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+}
+
+/* the stretch of trail from this marker to the next one (the column plus
+   the gap), and past the last marker a tail that fades out */
+:is(.page--companies, .page--investors) .hww__item::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--hww-dot) / 2 - 0.5px);
+  left: calc(var(--hww-dot) / 2);
+  width: calc(100% + var(--hww-gap));
+  height: 1px;
+  background: var(--trail-line);
+  box-shadow: 0 0 6px var(--trail-glow);
+  pointer-events: none;
+}
+
+:is(.page--companies, .page--investors) .hww__item:last-child::after {
+  width: calc(100% - var(--hww-dot) / 2);
+  background: linear-gradient(90deg, var(--trail-line), rgba(255, 168, 110, 0));
+  box-shadow: none;
+}
+
+/* On desktop the trail runs across the row, so it is a ridge like every
+   horizontal line on the site: each stretch from one marker to the next is
+   a piece of the How We Work ridge, levelled so that it leaves and meets
+   the markers on their line - the markers stay in one row, the line
+   between them climbs and dips over rock. Four different stretches, then a
+   tail that fades out past the last marker. Under 1024px the trail runs
+   down the page and stays straight. */
+@media (min-width: 1024px) {
+  :is(.page--companies, .page--investors) .hww {
+    --hww-band: 28px;
+  }
+
+  :is(.page--companies, .page--investors) .hww__item::after {
+    top: calc(var(--hww-dot) / 2 - var(--hww-band) / 2);
+    height: var(--hww-band);
+    background: var(--hww-ridge-1) 0 0 / 100% 100% no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(0 0 5px var(--trail-glow));
+  }
+
+  :is(.page--companies, .page--investors) .hww__item:nth-child(4n + 2)::after {
+    background-image: var(--hww-ridge-2);
+  }
+
+  :is(.page--companies, .page--investors) .hww__item:nth-child(4n + 3)::after {
+    background-image: var(--hww-ridge-3);
+  }
+
+  :is(.page--companies, .page--investors) .hww__item:nth-child(4n + 4)::after {
+    background-image: var(--hww-ridge-4);
+  }
+
+  :is(.page--companies, .page--investors) .hww__item:last-child::after {
+    background: var(--hww-ridge-tail) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: linear-gradient(90deg, #000 20%, transparent);
+    mask: linear-gradient(90deg, #000 20%, transparent);
+  }
+}
+
+/* Two lines reserved for every name, so the notes start level across the
+   row when one name wraps and its neighbour does not. The names wrap
+   greedily: balanced, they broke at their own hyphens ("business- / ready",
+   "long- / term"); greedy, each compound fits the first line. Companies'
+   "product-minded" is held together by the word joiner below. */
+:is(.page--companies, .page--investors) .hww__name {
+  min-height: calc(2em * var(--lh-h4));
+  max-width: 18em;
+  margin: 0 0 10px;
+  color: var(--scene-cream);
+  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: wrap;
+}
+
+:is(.page--companies, .page--investors) .hww__copy {
+  max-width: 30ch;
+  margin: 0;
+  color: rgba(244, 236, 231, 0.88);
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* === fb-aud2: How We Work on the page colour (Companies, Investors) ===
+   Client review (29.09): the band's colour did not match the page and the
+   concrete behind it was not pretty. The band is the page's own colour,
+   the land of its hero (Companies #5f545b, Investors #313e59), with the
+   hero's relief continued along its top as it is (29.10: the frame's lower
+   half, docs/tools/hz-relief.py), strongest behind the title and gone
+   before the trail (41-48% down the band at every desktop width), so the
+   markers, the line and the points stand on the plain colour.
+   Founders keeps its dark band: on its terracotta the cream type (2.5:1)
+   and the orange trail (1.6:1) would not hold. */
+
+:is(.page--companies, .page--investors) .aud-work__photo {
+  background: rgb(var(--aud-ground-rgb));
+  -webkit-mask-image: linear-gradient(180deg, #000 12%, transparent 44%);
+  mask-image: linear-gradient(180deg, #000 12%, transparent 44%);
+}
+
+:is(.page--companies, .page--investors) .aud-work__photo img {
+  filter: none;
+}
+
+/* no veil: the fade is the mask's */
+:is(.page--companies, .page--investors) .aud-work__photo::after {
+  content: none;
+}
+
+/* ---------- Our Expertise ---------- */
+/* On the same three columns as What We Help: the copy takes the first, the
+   list the other two, and the rail stands where the second column's rules
+   stand above it. */
+:is(.page--companies, .page--investors) .aud-expertise__inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 var(--aud-col-gap);
+  max-width: none;
+  margin: 0;
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__copy {
+  position: static;
+  grid-column: 1;
+  align-self: start;
+  width: auto;
+  max-width: 34rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__title {
+  margin-bottom: var(--head-lede-gap);
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__copy p {
+  max-width: none;
+  margin: 0;
+  color: var(--aud-ink-soft);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__list-wrap {
+  --exp-rail-gutter: var(--aud-rule-pad);
+  --exp-row-gap: clamp(4px, 0.6vw, 10px);
+  --exp-dot-y: calc(12px + 0.8em);
+  position: relative;
+  grid-column: 2 / -1;
+  min-width: 0;
+  padding-left: var(--exp-rail-gutter);
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--exp-row-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 0;
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__list li {
+  position: relative;
+  display: block;
+  min-height: 0;
+  max-width: 62ch;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: rgba(28, 20, 25, 0.84);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+/* the rail: a dot level with each row's first line and a segment down to
+   the next one, on the list's left edge (the line a rule stands on above) */
+:is(.page--companies, .page--investors) .aud-expertise__list li::before,
+:is(.page--companies, .page--investors) .aud-expertise__list li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--aud-rule-w) / 2 - var(--exp-rail-gutter));
+  pointer-events: none;
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__list li::before {
+  top: var(--exp-dot-y);
+  width: var(--rail-dot);
+  height: var(--rail-dot);
+  border: 0;
+  border-radius: 50%;
+  background: var(--aud-accent);
+  box-shadow: none;
+  transform: translate(-50%, -50%);
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__list li::after {
+  top: var(--exp-dot-y);
+  bottom: calc(-1 * (var(--exp-row-gap) + var(--exp-dot-y)));
+  width: var(--aud-rule-w);
+  border-radius: var(--aud-rule-w);
+  background: rgba(var(--aud-accent-rgb), 0.42);
+  transform: translateX(-50%);
+}
+
+:is(.page--companies, .page--investors) .aud-expertise__list li:last-child::after {
+  content: none;
+}
+
+/* === fb-aud2: the rail keeps only its two ends ===
+   Client review (29.09): too many dots. The rail runs from the marker level with
+   the first point to the one level with the last; the points between stand
+   on it without a dot of their own, in the same places as before. */
+:is(.page--companies, .page--investors) .aud-expertise__list li:not(:first-child):not(:last-child)::before {
+  content: none;
+}
+
+/* With no dot over the joins, the rail's stretches meet in the open: each
+   runs 1px into the next, square-ended (the end markers cap the rail), in
+   the same 42% of the accent on the cream, mixed opaque so that the overlap
+   cannot show as a darker pixel. */
+:is(.page--companies, .page--investors) .aud-expertise__list li::after {
+  bottom: calc(-1 * (var(--exp-row-gap) + var(--exp-dot-y)) - 1px);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--aud-accent) 42%, var(--light));
+}
+
+/* Between the two (client, 10.10: once too many dots, now too few): a
+   preview, ?rail=dots (the switch in script.js), gives the points between
+   a small dot of their own again, three quarters of the rail's dot and
+   without the ends' halo, over the rail, so the ends still read as the
+   start and the finish. */
+:root[data-rail="dots"] :is(.page--companies, .page--investors) .aud-expertise__list li:not(:first-child):not(:last-child)::before {
+  content: "";
+  z-index: 1;
+  width: calc(var(--rail-dot) * 0.75);
+  height: calc(var(--rail-dot) * 0.75);
+}
+
+@media (min-width: 1024px) {
+  /* the head over the chart, the grey words under the title (10.11, as
+     What We Help's; the team kept it, 16.11), so the chart has the
+     section's whole width */
+  :is(.page--companies, .page--investors) .aud-expertise__copy {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  :is(.page--companies, .page--investors) .aud-expertise__copy > p {
+    max-width: 38rem;
+  }
+}
+
+/* ============ HORIZON HEROES: depth on scroll ============
+   The sky and its architecture fall behind the land as the page moves: the
+   photograph drifts down at a third of the scroll, the blurred massif at an
+   eighth, and the ridge, the route and the copy scroll as normal. The shift
+   is capped so a long page never drags the pattern out of its box. */
+@media (prefers-reduced-motion: no-preference) {
+  .page--horizon .hz-photo img {
+    translate: 0 calc(min(var(--scroll-y, 0px), 1100px) * 0.34);
+    will-change: translate;
+  }
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  :root[data-titles] :is(.page--founders, .page--companies, .page--investors) .hero-title {
+    font-size: calc(var(--title-scale) * clamp(34px, 9svh, 36px));
+  }
+}
+@media (max-width: 1023px) {
+
+  .page--horizon .top-nav .icon-button {
+    color: rgb(var(--hz-ink));
+  }
+
+  .page--horizon .top-nav:not(.is-scrolled) :is(.wordmark, .icon-button, .nav-cta):focus-visible {
+    outline-color: rgb(var(--hz-ink));
+  }
+}
+@media (min-width: 1024px) {
+
+  .page--horizon .top-nav:not(.is-scrolled) :is(.wordmark, .top-nav__menu a):focus-visible {
+    outline-color: rgb(var(--hz-ink));
+  }
+}
+@media (max-width: 1023px) {
+
+  .page--audience .aud-expertise__copy {
+    position: static;
+  }
+}
+
+/* ---------- For founders / for companies / for investors ---------- */
+
+/* ===== AUDIENCE (for-founders, for-companies, for-investors) — MOBILE & TABLET (<=1023px) ===== */
+/* The three audience pages under 1024px: the scene heroes (the Founders
+   ridge and wanderer, the Companies and Investors horizon with its
+   architecture, massif and trail), the left scene spine, the intro on the
+   ground, What We Help You Achieve, How We Work on its architecture, Our
+   Expertise and the closing band's details. One system for all three: the
+   same ridge lands in the same place on every page, only the sky, the
+   ground and the photographs change.
+
+   Every rule sits inside a max-width: 1023px query (or a narrower one) and
+   every selector is scoped to the three pages' body classes, so neither the
+   desktop nor another page (Expertise also carries .page--audience) can
+   see it.
+
+   Tiers as in the foundation: compact <=1023 | tablet 768-1023 | phone
+   <=767 | small phone <=374 | short landscape (560px wide and up, <=500px
+   tall).
+
+   ---------- the scene ----------
+   On desktop the hero is a full screen (taller where a screen cannot hold
+   the valley, --scene-h) and the artwork is pinned to a crossing measured
+   from its top (--scene-cross), with the intro pulled up onto it. Below
+   1024px the hero is content-sized instead: the copy in the flow, and the
+   artwork anchored to the hero's foot, so the ridge always starts just
+   under the copy whatever the headline wraps to and whatever the screen's
+   height.
+
+   The artwork is the Figma ridge, 1443 x 658 (0.456 as tall as wide),
+   mirrored so its mass rises on the right. Its constants, measured off the
+   path as fractions of its width W, down from the art's top edge:
+     0.1835W  the wanderer's head (Founders)
+     0.2058W  the plateau, the highest land left of the far slope
+     0.2266W  the highest land in the art's left third (under the button
+              when the art is drawn at the screen's width)
+     0.2959W  the valley floor, the lowest point of the skyline
+     0.2602W  the art's left edge (the ground a plain can carry on)
+   On a phone held upright the art is drawn 145vw wide and right-aligned,
+   so the far peak stands at the screen's edge and the wanderer is a figure
+   rather than a speck (36px tall at 390); on a tablet it is drawn at the
+   screen's width, as on desktop; on a phone on its side it is drawn
+   narrower, right of the button, and the hero is exactly one screen (see
+   the short-landscape tokens).
+
+     --aud-art-w     W
+     --aud-hero-pb   the hero's bottom padding, i.e. how far the art's foot
+                     reaches below the button. The art is 0.456W tall, so
+                     upright on a phone (the wanderer under the button)
+                     0.2725W + 28px leaves 28px of sky over his head
+                     (Companies and Investors keep 0.3174W, see there);
+                     on a tablet 0.2294W + 88px leaves 88px between the
+                     button and the land under it, and the far peak rises
+                     beside the copy.
+     --aud-intro-gap the lead's distance below the valley floor; the intro
+                     is pulled up onto the art's solid foot (0.1601W below
+                     the valley) by the rest, so the scene's ground and the
+                     intro's are one surface.
+
+   The horizon skies are sized to the box they are drawn in, so
+   srcset/sizes pick honestly; see the notes there. */
+
+/* ---------- tokens ---------- */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) {
+    --aud-art-w: 100vw;
+    --aud-hero-pt: var(--m-hero-sky);
+    --aud-hero-pb: calc(0.2294 * var(--aud-art-w) + 88px);
+    --aud-intro-gap: 40px;
+    /* tablet: the spine in the middle of the gutter, as on desktop */
+    --aud-spine-x: calc(var(--m-gutter) / 2 - var(--rail-width) / 2);
+    --aud-indent: 0px;
+    /* the intro lead: H3, as on desktop */
+    --aud-lead-fs: var(--fs-h3);
+  }
+}
+
+/* A phone's 20px gutter has no room for the ring beside the copy (it came
+   within 3px of the eyebrow). The spine takes the gutter's inner edge
+   instead - the line every section below starts on - and the scene's copy
+   hangs 16px to its right. */
+@media (max-width: 767px) {
+  :is(.page--founders, .page--companies, .page--investors) {
+    --aud-spine-x: calc(var(--m-gutter) - var(--rail-width) / 2);
+    --aud-indent: 16px;
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait), (max-width: 559px) {
+  :is(.page--founders, .page--companies, .page--investors) {
+    --aud-art-w: 145vw;
+    /* Companies and Investors keep the ridge where the founders' first,
+       taller wanderer put it (head at 0.1386W): their trail's checkpoints
+       rise beside the button, and any higher they crowd it */
+    --aud-hero-pb: calc(0.3174 * var(--aud-art-w) + 28px);
+    --aud-intro-gap: 32px;
+  }
+}
+@media (max-width: 1023px) {
+
+  /* The architecture covers the sky as on desktop; the element takes the
+     size the photo is drawn at (1920 x 1371), so the file the sizes
+     attribute picks - about 1000px upright, the screen's width on its
+     side - is measured against what is on screen. */
+  :is(.page--companies, .page--investors) .hz-photo {
+    container-type: size;
+  }
+
+  :is(.page--companies, .page--investors) .hz-photo img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 140.04cqh);
+    max-width: none;
+    height: max(100cqh, 71.41cqw);
+    transform: translate(-50%, -50%);
+  }
+
+  /* the art runs to the hero's foot and the intro's ground takes over
+     above it, so the filler under the art has nothing left to fill */
+  :is(.page--founders, .page--companies, .page--investors) .scene-ground {
+    display: none;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 44rem;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-content .eyebrow {
+    margin: 0 0 16px;
+    font-size: var(--m-label);
+    line-height: 1.1;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-title {
+    max-width: 15em;
+    font-size: var(--m-h1);
+    line-height: 1.08;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-tagline {
+    max-width: var(--m-measure);
+    margin-top: 18px;
+    font-size: var(--m-lede);
+    line-height: 1.55;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .primary-cta {
+    min-height: var(--m-pill-h);
+    margin-top: 28px;
+    padding: 0 22px 0 26px;
+  }
+}
+
+/* Upright, a phone cannot hold the desktop's first headline line at the
+   h1 size, so the break goes and the headline balances on its own (the
+   markup keeps a space before each <br> so the words stay apart). */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 559px) {
+  :is(.page--founders, .page--companies, .page--investors) .hero-title br {
+    display: none;
+  }
+}
+
+/* A phone held upright sees the middle half of the architecture photo, so
+   it loads just that part (hero-*-crop and investors-flutes-crop, the
+   <source> in the markup, cut about the middle): the page's largest image
+   at a third fewer bytes. The box is the sky itself here and the crop
+   covers it from the middle, which draws it exactly where the full
+   photo's middle was; should the sky ever show more than the crop holds,
+   it only scales up a little (never a gap at the sides). */
+@media (max-width: 480px) and (max-aspect-ratio: 3/4) {
+  :is(.page--companies, .page--investors) .hz-photo img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-content .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-title {
+    max-width: 18em;
+    font-size: clamp(34px, 9svh, 36px);
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .hero-tagline {
+    max-width: 30em;
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .primary-cta {
+    min-height: 44px;
+    margin-top: 16px;
+  }
+
+  /* the route starts at the art's left edge now, mid-screen: it comes in
+     out of the haze instead of starting on a cut */
+  :is(.page--companies, .page--investors) .hz-trail__svg {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
+    mask-image: linear-gradient(90deg, transparent, #000 12%);
+  }
+}
+
+/* ---------- the scene: spine ----------
+   The hairline starts on its open ring level with the eyebrow and hands
+   over to the intro's segment, whose dot sits on the lead's first line.
+   On a tablet it runs down the middle of the gutter, as on desktop and as
+   the Contact rail does; on a phone it takes the gutter's inner edge and
+   the scene's copy is indented 16px (--aud-indent, set with the tokens). */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) .scene-spine {
+    left: var(--aud-spine-x);
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .scene-spine--hero {
+    top: calc(var(--nav-height) + var(--aud-hero-pt) + 6.6px);
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .scene-spine--intro {
+    bottom: calc(var(--m-section) * 0.6);
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .scene-spine--intro::before {
+    top: calc(var(--aud-lead-fs) * 0.65);
+  }
+}
+
+/* ---------- the scene: intro on the ground ---------- */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) .scene-intro {
+    margin-top: calc(var(--aud-intro-gap) - 0.1601 * var(--aud-art-w));
+    padding: 0 var(--m-gutter) var(--m-section) calc(var(--m-gutter) + var(--aud-indent));
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .scene-intro__lead {
+    max-width: 34ch;
+    font-size: var(--aud-lead-fs);
+    line-height: 1.3;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .scene-intro__body {
+    max-width: var(--m-measure);
+    margin-top: 16px;
+    font-size: var(--m-body);
+    line-height: 1.6;
+  }
+
+  /* With the hero sized to its copy the intro stands in the first screen,
+     and on Founders its body is the largest thing painted there. Faded in
+     by script, it waited for the deferred script and then 0.7s more (LCP
+     0.8s after first paint); here it is simply there. */
+  :is(.page--founders, .page--companies, .page--investors) :is(.scene-intro__lead, .scene-intro__body).io-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* On its side the hero ends --aud-valley-m under the valley floor, so the
+   intro starts at the hero's foot and keeps the lead --aud-intro-gap below
+   the valley floor with its own top padding. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  :is(.page--founders, .page--companies, .page--investors) .scene-intro {
+    margin-top: 0;
+    padding-top: calc(var(--aud-intro-gap) - var(--aud-valley-m));
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .scene-spine--intro::before {
+    top: calc(var(--aud-intro-gap) - var(--aud-valley-m) + var(--aud-lead-fs) * 0.65);
+  }
+}
+
+/* ---------- the sections under the scene ----------
+   What We Help, How We Work and Our Expertise keep their desktop pieces
+   (fb-audience) in one column: the compact gutter and section rhythm, the
+   compact type from the same tokens. */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) :is(.aud-help, .aud-work, .aud-expertise) {
+    padding: var(--m-section) var(--m-gutter);
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) :is(.aud-help__head, .aud-work__head) {
+    margin-bottom: 32px;
+  }
+}
+
+/* ---------- What We Help You Achieve ----------
+   The rules beside the points stay; one point to a row on a phone, two on a
+   tablet and on a phone on its side. */
+@media (max-width: 1023px) {
+  /* balanced, the Companies lede breaks near its middle instead of at
+     "cross- / border" */
+  :is(.page--founders, .page--companies, .page--investors) .aud-help__lede {
+    max-width: 46ch;
+    margin-top: var(--head-lede-gap);
+    text-wrap: balance;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .aud-help__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .aud-help__item {
+    padding: 12px 0 12px 20px;
+  }
+
+  :is(.page--founders, .page--companies, .page--investors) .aud-help__item p {
+    max-width: 40ch;
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) .aud-help__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 32px;
+  }
+}
+
+/* ---------- How We Work ----------
+   The architecture stands behind the title, at the top of the section, and
+   fades into the ground above the points; nothing drifts below 1024px, so
+   the photo covers its box exactly. The trail runs down the left: each
+   marker level with its point's name, one line joining them. */
+@media (max-width: 1023px) {
+  :is(.page--companies, .page--investors) .aud-work__photo {
+    bottom: auto;
+    height: clamp(300px, 70vw, 540px);
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent);
+    mask-image: linear-gradient(180deg, #000 45%, transparent);
+  }
+
+  :is(.page--companies, .page--investors) .aud-work__photo img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    will-change: auto;
+  }
+
+  :is(.page--companies, .page--investors) .aud-work__photo::after {
+    background: linear-gradient(180deg, rgba(var(--aud-ground-rgb), 0.5) 0%, rgba(var(--aud-ground-rgb), 0.74) 55%, rgba(var(--aud-ground-rgb), 0.94) 100%);
+  }
+
+  :is(.page--companies, .page--investors) .hww {
+    --hww-gap: 28px;
+    /* the marker's offset from the top of its name's first line */
+    --hww-dot-y: calc((var(--fs-h4) * var(--lh-h4) - var(--hww-dot)) / 2);
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hww-gap) 0;
+  }
+
+  :is(.page--companies, .page--investors) .hww__item {
+    display: grid;
+    grid-template-columns: var(--hww-dot) minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+    padding-top: 0;
+  }
+
+  :is(.page--companies, .page--investors) .hww__dot {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: var(--hww-dot-y);
+  }
+
+  :is(.page--companies, .page--investors) .hww__name {
+    grid-column: 2;
+    min-height: 0;
+    max-width: none;
+    margin-bottom: 6px;
+  }
+
+  :is(.page--companies, .page--investors) .hww__copy {
+    grid-column: 2;
+    max-width: 52ch;
+    font-size: var(--m-body);
+    line-height: 1.55;
+  }
+
+  /* the stretch down to the next marker, and a tail fading out below the
+     last one */
+  :is(.page--companies, .page--investors) .hww__item::after {
+    top: calc(var(--hww-dot-y) + var(--hww-dot) / 2);
+    bottom: calc(-1 * (var(--hww-gap) + var(--hww-dot-y) + var(--hww-dot) / 2));
+    left: calc(var(--hww-dot) / 2 - 0.5px);
+    width: 1px;
+    height: auto;
+  }
+
+  :is(.page--companies, .page--investors) .hww__item:last-child::after {
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--trail-line), rgba(255, 168, 110, 0));
+  }
+
+}
+
+/* === fb-aud2: How We Work on the page colour, compact (Companies, Investors) ===
+   The points follow the title closely here (32px under it), so the texture
+   is the title's alone: full across the top, gone by the first point. The
+   fade is measured from the section's top padding, where the title starts,
+   not from the photo's box, whose height follows the width. */
+@media (max-width: 1023px) {
+  :is(.page--companies, .page--investors) .aud-work__photo {
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--m-section) + 16px), transparent calc(var(--m-section) + 72px));
+    mask-image: linear-gradient(180deg, #000 calc(var(--m-section) + 16px), transparent calc(var(--m-section) + 72px));
+  }
+}
+
+/* a tablet has the width for each point's name and note side by side: the
+   name takes a little more of the row than its note (at 0.8fr the names
+   broke on almost every point; at 1.1fr they sit on one line from 820px,
+   all but the longest, and on two balanced lines at 768px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :is(.page--companies, .page--investors) .hww {
+    --hww-gap: 32px;
+  }
+
+  :is(.page--companies, .page--investors) .hww__item {
+    grid-template-columns: var(--hww-dot) minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 20px;
+  }
+
+  :is(.page--companies, .page--investors) .hww__name {
+    margin-bottom: 0;
+  }
+
+  :is(.page--companies, .page--investors) .hww__copy {
+    grid-column: 3;
+    grid-row: 1;
+    padding-top: calc((var(--fs-h4) * var(--lh-h4) - var(--m-body) * 1.55) / 2);
+  }
+}
+
+/* ---------- Our Expertise ----------
+   The copy, then the list and its rail, in one column of the card's old
+   measure (40rem, about 57ch of list text); the rail keeps the line the
+   rules above stand on. */
+@media (max-width: 1023px) {
+  :is(.page--companies, .page--investors) .aud-expertise__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    max-width: 40rem;
+  }
+
+  :is(.page--companies, .page--investors) .aud-expertise__copy {
+    max-width: none;
+  }
+
+  :is(.page--companies, .page--investors) .aud-expertise__title {
+    margin-bottom: var(--head-lede-gap);
+  }
+
+  :is(.page--companies, .page--investors) .aud-expertise__list-wrap {
+    --exp-rail-gutter: 24px;
+    --exp-row-gap: 4px;
+    grid-column: 1;
+  }
+
+  :is(.page--companies, .page--investors) .aud-expertise__list li {
+    line-height: 1.55;
+  }
+
+  :is(.page--companies, .page--investors) .aud-expertise__list-wrap {
+    --exp-dot-y: calc(12px + 0.775em);
+  }
+}
+@media (max-width: 1023px) and (hover: none) {
+
+  :is(.page--companies, .page--investors) .primary-cta:hover:not(:focus-visible) {
+    color: rgb(var(--hz-ink));
+    background: var(--hz-cta-ground);
+    border-color: rgba(var(--hz-ink), 0.45);
+    transform: none;
+  }
+}
+
+/* ---------- focus ----------
+   The site's ring, in a colour that holds 3:1 where it lands: the hero's
+   own ink on the sunlit skies (the orange all but vanishes there), the
+   deeper terracotta on the cream sections. */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) .primary-cta:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  :is(.page--companies, .page--investors) .primary-cta:focus-visible {
+    outline-color: rgb(var(--hz-ink));
+  }
+}
+
+/* the photograph's navy veil goes with it */
+:is(.page--founders, .page--companies, .page--investors) .aud-grow > .footer-ridge::before {
+  content: none;
+}
+
+:is(.page--companies, .page--investors) .aud-grow {
+  --focus-ring: var(--scene-cream);
+}
+
+/* the pill sits flat on the sky, as in the Figma frames: the drop shadow
+   that lifted it off the photograph only smudges a lit colour */
+:is(.page--founders, .page--companies, .page--investors) .aud-grow__btn,
+:is(.page--founders, .page--companies, .page--investors) .aud-grow__btn:is(:hover, :focus-visible) {
+  box-shadow: none;
+}
+
+/* the compact layer rings the band's links in orange, which these skies
+   swallow (1.0:1 on the terracotta, 2.4:1 on the mauve) */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) .aud-grow a:focus-visible {
+    outline-color: var(--focus-ring);
+  }
+}
+
+.page--horizon .hero .btn,
+.page--horizon .top-nav:not(.is-scrolled) .btn {
+  --focus-ring: rgb(var(--hz-ink));
+}
+
+.page--horizon .top-nav:not(.is-scrolled) .nav-cta:hover,
+.page--horizon .top-nav:not(.is-scrolled) .nav-cta:focus-visible {
+  color: var(--hz-sky);
+  background-color: rgb(var(--hz-ink));
+  border-color: rgb(var(--hz-ink));
+}
+
+/* the picture's width (the ridge art's, which is the window's from 1024px)
+   and how far each picture sinks under the ridge's foot, as a share of
+   that width, so its ranges stand behind the walkers where the team's
+   composition has them: on Founders the team drew the walkers larger than
+   the picture's width allows here, so its picture goes down by as much as
+   that would have lifted the ridge */
+.grow-sky {
+  --grow-sky-w: 100vw;
+}
+
+/* under 1024px the ridge art grows past the screen's edges: the picture
+   takes its width and place, as the drawn ranges do */
+@media (max-width: 1023px) {
+  .grow-sky {
+    --grow-sky-w: max(100vw, min(190vw, 760px));
+  }
+}
+/* from a laptop the picture is held to the right, the architecture clear
+   of the copy; the hero's own shade is all it needs */
+@media (min-width: 1024px) {
+  .page--horizon :is(.hz-photo--art, .hz-photo--mist) img {
+    object-position: 100% 50%;
+  }
+}
+
+/* on a small laptop the tagline reaches the lit architecture: a second,
+   wide and light veil where it ends keeps the small type at 4.5:1 (it was
+   a dark 62% blot in the middle of the hero, 6.12) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .page--horizon :is(.hz-photo--art, .hz-photo--mist)::after {
+    background:
+      radial-gradient(ellipse 64% 46% at 44% 40%, rgba(var(--hz-shade), 0.4), rgba(var(--hz-shade), 0.24) 50%, transparent 88%),
+      radial-gradient(ellipse 72% 78% at 18% 34%, rgba(var(--hz-shade), 0.5), rgba(var(--hz-shade), 0.42) 38%, rgba(var(--hz-shade), 0.2) 66%, transparent 90%);
+  }
+}
+
+/* an upright tablet takes the phone's upright drawing, filling the box */
+@media (min-width: 481px) and (max-width: 1023px) and (max-aspect-ratio: 3/4) {
+  .page--horizon :is(.hz-photo--art, .hz-photo--mist) img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+}
+/* How We Work below a laptop: the title runs the width of the picture, so
+   a light veil of the ground keeps it at 3:1 and more */
+@media (max-width: 1023px) {
+  .page--companies .aud-work__photo::after,
+  .page--investors :is(.aud-work__photo--art, .aud-work__photo--mist)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(var(--aud-ground-rgb), 0.35);
+  }
+}

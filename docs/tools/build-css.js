@@ -5,15 +5,29 @@
 // half of what a reader's browser would otherwise download.
 //   node docs/tools/build-css.js           writes styles.min.css
 //   node docs/tools/build-css.js --check   exits 1 if styles.min.css is stale
+//   node docs/tools/build-css.js --watch   rebuilds on every save (23 Dec 2026)
 const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..', '..');
-const SRC = path.join(root, 'css', 'styles.css');
+// source files in load order, overrides.css stays last (23 Dec 2026)
+const SRC = [
+  'styles.css',
+  'audience-pages.css',
+  'home.css',
+  'founders.css',
+  'companies.css',
+  'investors.css',
+  'contact.css',
+  'about-us.css',
+  'expertise.css',
+  'our-team.css',
+  'overrides.css',
+].map((name) => path.join(root, 'css', name));
 const OUT = path.join(root, 'css', 'styles.min.css');
 const OPEN = '/' + '*';
 const CLOSE = '*' + '/';
-const HEADER = OPEN + ' Built from styles.css by docs/tools/build-css.js: edit styles.css, then run the tool. ' + CLOSE;
+const HEADER = OPEN + ' Built by docs/tools/build-css.js from the files in css/: edit those, then run the tool. ' + CLOSE;
 
 // Drop comments, stepping over strings and unquoted url(...) so a slash and
 // star inside either stays. A comment wedged between two characters that
@@ -64,7 +78,7 @@ function stripComments(css) {
 }
 
 function build() {
-  let css = fs.readFileSync(SRC, 'utf8');
+  let css = SRC.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
   const bom = css.charCodeAt(0) === 0xfeff ? '﻿' : '';
   if (bom) css = css.slice(1);
   const body = stripComments(css)
@@ -89,5 +103,17 @@ if (require.main === module) {
   } else {
     fs.writeFileSync(OUT, css);
     console.log('wrote styles.min.css', css.length, 'bytes');
+  }
+  // rebuild whenever a source file is saved (23 Dec 2026)
+  if (process.argv.includes('--watch')) {
+    console.log('watching css/, press Ctrl+C to stop');
+    SRC.forEach((file) => fs.watchFile(file, { interval: 300 }, () => {
+      try {
+        fs.writeFileSync(OUT, build());
+        console.log(new Date().toLocaleTimeString(), path.basename(file), 'saved, styles.min.css rebuilt');
+      } catch (error) {
+        console.log('not rebuilt:', error.message);
+      }
+    }));
   }
 }

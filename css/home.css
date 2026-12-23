@@ -1,0 +1,3710 @@
+/* styles only Home uses (23 Dec 2026) */
+
+.hero-media {
+  z-index: -4;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+
+/* Mirrored so the sunlit peaks from the
+   photo's far side land on the open left half of the hero instead of
+   hiding behind the foreground silhouette, and lifted so they ride
+   higher above the ridge line. */
+.hero-bg {
+  inset: -32vh 0 auto 0;
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  object-position: 56% 78%;
+  filter: saturate(1) contrast(1.08) brightness(0.96);
+  transform: scaleX(-1)
+    translate3d(
+      0,
+      calc(var(--scroll-y, 0px) * 0.2),
+      0
+    )
+    scale(calc(1.06 + var(--hero-progress, 0) * 0.025));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* The client's review (10.10): the headline stands on the navy sky. On a
+   screen 1024px and up the photo is cut 6.5% further on the left - where
+   its big lit peak stood behind the headline - and set 9vh lower, so only
+   the last line meets the far ridges; the zoom grows to 1.14 so the picture
+   still covers the hero's right edge (it may move by half the growth, 7%).
+   Narrower screens keep their framing: there the mountains already sit low
+   under the copy, and higher the bright sky would come behind the button. */
+@media (min-width: 1024px) {
+  .hero-bg {
+    transform: scaleX(-1)
+      translate3d(
+        6.5%,
+        calc(var(--scroll-y, 0px) * 0.2 + var(--hero-drop, 9vh)),
+        0
+      )
+      scale(calc(1.14 + var(--hero-progress, 0) * 0.025));
+  }
+
+  /* Lower, the photo's lit horizon came up behind the headline's last
+     line and the tagline; a soft navy deepens the sky behind the copy
+     only, so the lines keep the contrast they had over the rock (and the
+     copy stands on more of the navy, as asked). */
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse 46% 36% at 27% 44%, rgba(8, 12, 22, 0.5), rgba(8, 12, 22, 0.3) 50%, rgba(8, 12, 22, 0.1) 78%, transparent 100%);
+  }
+}
+
+/* A low laptop (1280x720, 1366x768; the client, 10.10): 9vh is too little
+   there and the headline's lines still met the peaks, so the photo goes
+   16vh lower; its lit sky then comes up behind the tagline, so the navy
+   behind the copy is deeper and reaches lower (glyphs 5.3:1 and 4.6:1 at
+   1280x720 at worst, against 4.5:1 and 4.9:1 before). */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hero-bg {
+    transform: scaleX(-1)
+      translate3d(
+        6.5%,
+        calc(var(--scroll-y, 0px) * 0.2 + var(--hero-drop-low, 16vh)),
+        0
+      )
+      scale(calc(1.14 + var(--hero-progress, 0) * 0.025));
+  }
+
+  .hero-media::after {
+    background: radial-gradient(ellipse 52% 46% at 27% 50%, rgba(8, 12, 22, 0.66), rgba(8, 12, 22, 0.46) 50%, rgba(8, 12, 22, 0.14) 80%, transparent 100%);
+  }
+}
+
+/* Scrim over the photo: navy up top for nav/headline legibility, warm
+   browns near the horizon. No multiply — warm tones never darken the
+   photo; the vertical mask lets the ridges keep their natural light. */
+.hero-wash {
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(5, 13, 25, 0.88) 0%, rgba(8, 17, 31, 0.64) 26%, rgba(44, 38, 44, 0.46) 48%, rgba(126, 94, 74, 0.4) 74%, rgba(90, 58, 44, 0.4) 100%),
+    radial-gradient(980px 620px at 30% 62%, rgba(178, 118, 88, 0.24), rgba(120, 74, 54, 0.12) 48%, transparent 74%),
+    radial-gradient(820px 460px at 90% 18%, rgba(9, 18, 33, 0.4), rgba(8, 11, 19, 0.1) 58%, transparent 82%),
+    linear-gradient(90deg, rgba(8, 11, 19, 0.6), rgba(8, 11, 19, 0.24) 44%, rgba(8, 11, 19, 0.06) 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.35) 54%, transparent 76%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.35) 54%, transparent 76%);
+}
+
+/* Framing shade, masked away from the sunlit valley so the glow zone and
+   the ridge line stay bright. */
+.hero-vignette {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(6, 12, 23, 0.34) 0%, rgba(6, 12, 23, 0.14) 22%, transparent 44%, rgba(8, 11, 19, 0.32) 100%),
+    radial-gradient(1120px 680px at 48% -8%, rgba(5, 13, 25, 0.48), transparent 70%),
+    linear-gradient(90deg, rgba(8, 11, 19, 0.16), transparent 50%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 54% at 36% 60%, transparent 0%, transparent 36%, rgba(0, 0, 0, 0.42) 56%, #000 78%),
+    linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.28) 60%, transparent 80%);
+  mask-image:
+    radial-gradient(ellipse 72% 54% at 36% 60%, transparent 0%, transparent 36%, rgba(0, 0, 0, 0.42) 56%, #000 78%),
+    linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.28) 60%, transparent 80%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Low warm sun: plus-lighter adds light to the photo instead of painting
+   over it, so the valley haze brightens without muddying the ridges. */
+.hero-glow__sun {
+  position: absolute;
+  left: -2%;
+  bottom: 8%;
+  width: min(104vw, 1680px);
+  height: min(58vh, 700px);
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 48% 44%, rgba(250, 160, 100, 0.92), rgba(204, 96, 52, 0.7) 30%, rgba(139, 66, 39, 0.38) 52%, rgba(86, 38, 26, 0.16) 68%, transparent 84%);
+  filter: blur(26px) saturate(0.72);
+  mix-blend-mode: plus-lighter;
+  opacity: 0.56;
+  transform-origin: 46% 50%;
+  translate: 0 calc(var(--scroll-y, 0px) * 0.14);
+  will-change: transform, opacity;
+  animation: hero-sun-breathe 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+/* Cool navy aurora top-right balances the warm light and keeps the sky fresh. */
+.hero-glow__haze {
+  position: absolute;
+  top: 4vh;
+  right: -20%;
+  width: 54vw;
+  height: 40vh;
+  border-radius: 999px;
+  background: rgba(48, 84, 122, 0.28);
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  translate: 0 calc(var(--scroll-y, 0px) * 0.08);
+  animation: hero-haze-drift 14s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate;
+}
+
+.hero-ridges {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  /* The ridge sat high enough to crowd the third line of the headline. It
+     drops by --hero-ridge-drop. */
+  bottom: calc(-11% - var(--hero-ridge-drop));
+  z-index: 6;
+  isolation: isolate;
+  pointer-events: none;
+  transform: translate3d(
+    0,
+    calc(var(--scroll-y, 0px) * -0.15),
+    0
+  );
+  will-change: transform;
+}
+
+.hero-trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 18;
+  pointer-events: none;
+  overflow: visible;
+  display: block;
+  transform: translate3d(0, calc(var(--trail-scroll-y, 0px) * -0.15), 0);
+  will-change: transform;
+}
+
+.hero-trail__path {
+  fill: none;
+  stroke: var(--trail-line);
+  stroke-width: var(--trail-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-climbers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 160px;
+  aspect-ratio: 1024 / 864;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-climbers-sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 880px;
+  aspect-ratio: 1.9 / 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(closest-side, rgba(255, 226, 190, 0.5) 0%, rgba(255, 165, 90, 0.38) 24%, rgba(255, 97, 44, 0.26) 52%, rgba(255, 97, 44, 0) 80%);
+  filter: blur(32px);
+  mix-blend-mode: screen;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: hero-climbers-sun 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.hero-climbers__img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* The script places the climbers and their glow on the ridge, and again as
+   the ridge image and the webfonts arrive. Until their place has settled
+   (.is-placed) they would paint at their default spot - the ridge's top
+   left corner, 160px wide - or where the unsettled hero put them, and each
+   move counted as a layout shift on every load (0.25 on a desktop). Hidden
+   until then, they simply appear where they stand. Without script they
+   are never placed, and stay hidden. */
+.page--home .hero-climbers:not(.is-placed),
+.page--home .hero-climbers-sun:not(.is-placed) {
+  visibility: hidden;
+}
+
+.hero-trail__leader {
+  stroke: var(--trail-leader);
+  stroke-width: var(--trail-leader-width);
+  stroke-dasharray: var(--trail-leader-dash);
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-trail-points {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 19;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--trail-scroll-y, 0px) * -0.15), 0);
+  will-change: transform;
+}
+
+.hero-trail-point {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+}
+
+.hero-trail-labels {
+  position: relative;
+  z-index: 19;
+  margin: 0 var(--container-x);
+  height: 0;
+  pointer-events: none;
+}
+
+.hero-trail-label {
+  display: none;
+}
+
+.hero-trail-label--last {
+  transform: translateX(-90%);
+  align-items: flex-end;
+  text-align: right;
+}
+
+.hero-trail-label strong {
+  color: var(--light);
+  font: 500 clamp(18px, 1.6vw, 26px) / 1.05 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+.hero-trail-label span {
+  color: var(--light-60);
+  font: 500 clamp(9px, 0.72vw, 11px) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-ridges__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 104%;
+  margin-left: -2%;
+  height: auto;
+  filter: drop-shadow(0 -28px 58px rgba(8, 11, 19, 0.42));
+}
+
+/* The band under the Home hero. It opened a window of steel trusses in
+   the land until the client asked for it to go (29.09); it is now the land
+   itself, the hero's navy, down to Who we are, which starts on the same
+   navy (the first section after the hero since 30.09).
+
+   Its top is tucked up under the hero's ridge (--edge-tuck): on desktop
+   the ridge rises with the scroll, and its foot would otherwise lift off
+   the hero's foot and show a strip of the photo under it (on an upright
+   iPad Pro, up to 100px). The tuck stays below the ridge's lowest dip, so
+   the band's straight top never shows over it.
+
+   Under the hero's foot it holds the stats' notes: on desktop they hang
+   under the foot once the page scrolls, up to 88px (--edge-notes), and
+   the band keeps them off Who we are's own air. */
+.ridge-edge {
+  --edge-tuck: calc(clamp(120px, 20vh, 260px) - var(--ridge-edge-drop) + 2px);
+  --edge-notes: 96px;
+  position: relative;
+  z-index: 6;
+  height: calc(var(--edge-tuck) + var(--edge-notes));
+  margin-top: calc(-1 * var(--edge-tuck));
+  margin-bottom: -1px;
+  pointer-events: none;
+  line-height: 0;
+  background: var(--navy);
+  overflow: hidden;
+}
+
+.ridge-edge::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  z-index: 4;
+  height: 4px;
+  background: #161822;
+  pointer-events: none;
+}
+
+.ridge-edge__leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-title span {
+  display: block;
+}
+
+/* On a laptop the home tagline crosses the lit peaks at its end: at 0.8 it
+   fell to 3.9:1 there at 1024px, so up to 1439px it is set in full cream
+   (5:1); wider, the peaks fall away from it. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .page--home .hero-tagline {
+    color: var(--light);
+  }
+}
+
+/* The stats ride the ridge - the trail's checkpoint dots land just above
+   them - so they drop with it, keeping that clearance untouched. */
+.hero-stats {
+  position: absolute;
+  left: var(--container-x);
+  right: var(--container-x);
+  /* Pinned to the hero's own foot rather than riding the ridge. The ridge
+     now drops far enough that riding it would push the stats past the fold. */
+  bottom: clamp(10px, 1.6vh, 22px);
+  z-index: 8;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 3vw, 36px) clamp(16px, 3vw, 36px);
+  scroll-margin-top: 0;
+}
+
+.hero-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.hero-stat strong {
+  color: var(--light);
+  font: 500 clamp(26px, 2.4vw, 38px) / 1 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.hero-stat span {
+  color: var(--light-80);
+  /* the stat label: the label size at a closer tracking, so a label runs
+     on one line under its figure (About's figures take the same) */
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-stat);
+  text-transform: uppercase;
+}
+
+.hero-stat__copy {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  right: 0;
+  max-width: 200px;
+  margin: 0 auto;
+  color: var(--light-60);
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  opacity: calc((var(--hero-progress, 0) - 0.5) * 5);
+  transform: translate3d(0, calc((1 - var(--hero-progress, 0)) * 14px), 0);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+/* ============================================================
+   DISTINCT NARRATIVE SECTIONS
+   Each chapter has its own layout personality.
+   ============================================================ */
+
+/* ---------- 1. BRAND INTRO â€” editorial split with monogram ---------- */
+
+/* ---------- 1a. ABOUT FOLD â€” pinned scrollytelling ---------- */
+
+/* ---------- 1b-5. ABOUT US SECTIONS ----------
+   Perspective, Track record, Approach, Mission and Commitment are styled
+   in one place, "fb-about" after ABOUT (<=1023px). */
+
+/* ---------- 6. EXPERTISE INTRO â€” constellation ---------- */
+
+/* ---------- 7. AUDIENCE INTRO â€” triptych preview ---------- */
+
+.audience-intro {
+  --audience-cut-offset: clamp(-180px, -10vw, -118px);
+  --audience-bottom-lift: clamp(54px, 6vh, 86px);
+  /* the top edge (the Home route), smooth until script.js draws its rock;
+     it ends 10 units under the box's top so the rock never climbs out of
+     the box and gets cut off at the screen's right edge */
+  --audience-edge-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 94 C36.8 94.7 149 97.7 221 98 C293 98.3 370.7 100.3 432 96 C493.3 91.7 536.7 79.5 589 72 C641.3 64.5 691.3 58.3 746 51 C800.7 43.7 865 32.5 917 28 C969 23.5 1016.8 26.7 1058 24 C1099.2 21.3 1140.3 14.3 1164 12 C1187.7 9.7 1194 10.3 1200 10 L1200 160 L0 160 Z' fill='%23fff'/%3E%3C/svg%3E");
+  --audience-edge-top-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 94 C36.8 94.7 149 97.7 221 98 C293 98.3 370.7 100.3 432 96 C493.3 91.7 536.7 79.5 589 72 C641.3 64.5 691.3 58.3 746 51 C800.7 43.7 865 32.5 917 28 C969 23.5 1016.8 26.7 1058 24 C1099.2 21.3 1140.3 14.3 1164 12 C1187.7 9.7 1194 10.3 1200 10' stroke='%23FFA86E' stroke-opacity='.95' stroke-width='1.1' fill='none' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  /* the bottom edge: a ridge climbing to the right - the torn edge's rise
+     with the How We Work ridge's small steps along it. The fill cuts the
+     section, the line draws the same path over the cut. */
+  --audience-edge-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V34.2l-4-.7-4 .6-4 2-4 2.3-4-1.1-4 3.2-4 2-4 .6-4-.2-4-.2-4 .6-4-.8-4 1.3-4-.6-4-.7-4 .1-4 1.4-4 2.4-4 1.8-4 1.1-4-.3-4 .7-4-.1-4-.6-4-.5-4 .4-4 2.4-4 2.1-4 2-4 1.8-4 1.3-4 .2-4 2.2-4 1.9-4 1-4-.1-4-.8-4-1.1-4 0-4 .9-4 .1-4 .3-4 1.1-4 .9-4 1-4 1.2-4 1.5-4 .8-4 0-4 1.3-4 1.2-4 .7-4 .7-4 .4-4 .5-4 .6-4-.9-4-.7-4-.6-4 .3-4 .6-4 .1-4-.3-4 .7-4 .8-4 .2-4 2.1-4 2.1-4 3.3-4 .9-4 1-4 .9-4 1-4 .9-4 .5-4 .3-4 1.4-4 3.6-4 1.6-4 2.2-4 1.9-4 2.6-4 3.1-4 2.5-4 2.3-4 .4-4 .3-4-.8-4 0-4-.6-4-2-4-.4-4-.3-4-1.2-4-2.4-4-.7-4-5.4-4-1.9-4-1.1-4 .3-4 .3-4 .2-4 1.5-4 3.2-4 2.6-4 2.9-4 2.8-4-2.2-4 .4-4 2.7-4-1.7-4-1.6-4-.8-4 .2-4 0-4 1.6-4 1.5-4-.5-4 1.6-4 .6-4 .1-4 1.2-4-.1-4 .5-4-1.8-4-1.7-4-1.1-4-.4-4-1.3-4 .8-4 .2-4-1.5-4-1.1-4 1.4-4 2.9-4 2.1-4 1.9-4 3.1-4 2.3-4 2.3-4 2.3-4 3-4 4.2-4 1.4-4 1.5-4 1.7-4 2.1-4 .8-4-1-4-.3-4-.4-4 1.4-4 3.1-4 2.4-4 .8-4 .9-4 .8-4 1.8-4 1-4 .2-4 .5-4-.4-4 .6-4-1.2-4 .9-4-.1-4-7-4-1.2-4-.1-4 .5-4 2.7-4 1.4-4-.7-4-.5-4-1.2-4 .8-4 .7-4-.4-4-1.6-4-1.5-4-1.1-4-1.1-4-1.6-4-2.2-4-.1-4 .5-4 1-4 1.1-4 1.2-4 .1-4-1.8-4 .1-4-.1-4-.9-4 .7-4-.2-4 .9-4-.4-4 1.2-4-1.5-4 1.7-4 1.4-4 1-4 .5-4-.1-4-1.8-4-.4-4-.9-4-.3-4 .7-4-1.5-4-2-4-6.5-4-.7-4-.4-4-.1-4 1.3-4-1.2-4-1.4-4-1.1-4 .6-4 .9-4 1.5-4 2.5-4 2-4 0-4-1.1-4 .5-4-.1-4 .2-4 .5-4 1.6-4 1.1-4-1.6-4-1.8-4 .5-4 4-4 3-4 1.3-4 3.5-4 2.4-4-.6-4-1.6-4 .7-4 1.3-4 2.8-4 4.2-4 2.9-4 .5-4 .5-4-2-4-1.6-4-3.2-4-2.8-4-1-4 1.6-4-.1-4 .2-4-.9-4-2.1-4-1.5-4 2.2-4-3.1-4 .8-4-.1-4-1.7-4-1.9-4-.6-4-1.2-4-2.7-4-.6-4 1.3-4-.2-4-.4-4-2.6-4-1.8-4 0-4 .6-4 .6-4 .6-4-.9-4-.4-4 .5-4-.5-4-1.9-4-.4-4-.5-4 .5-4 1.1-4 1-4 .8-4 .3-4 1-4 4.2-4 1.1-4 1.6-4 3.6-4 .1-4 1-4 1.3Z' fill='%23fff'/%3E%3C/svg%3E");
+  --audience-edge-bottom-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 144.1l4-1.3 4-1 4-.1 4-3.6 4-1.6 4-1.1 4-4.2 4-1 4-.3 4-.8 4-1 4-1.1 4-.5 4 .5 4 .4 4 1.9 4 .5 4-.5 4 .4 4 .9 4-.6 4-.6 4-.6 4 0 4 1.8 4 2.6 4 .4 4 .2 4-1.3 4 .6 4 2.7 4 1.2 4 .6 4 1.9 4 1.7 4 .1 4-.8 4 3.1 4-2.2 4 1.5 4 2.1 4 .9 4-.2 4 .1 4-1.6 4 1 4 2.8 4 3.2 4 1.6 4 2 4-.5 4-.5 4-2.9 4-4.2 4-2.8 4-1.3 4-.7 4 1.6 4 .6 4-2.4 4-3.5 4-1.3 4-3 4-4 4-.5 4 1.8 4 1.6 4-1.1 4-1.6 4-.5 4-.2 4 .1 4-.5 4 1.1 4 0 4-2 4-2.5 4-1.5 4-.9 4-.6 4 1.1 4 1.4 4 1.2 4-1.3 4 .1 4 .4 4 .7 4 6.5 4 2 4 1.5 4-.7 4 .3 4 .9 4 .4 4 1.8 4 .1 4-.5 4-1 4-1.4 4-1.7 4 1.5 4-1.2 4 .4 4-.9 4 .2 4-.7 4 .9 4 .1 4-.1 4 1.8 4-.1 4-1.2 4-1.1 4-1 4-.5 4 .1 4 2.2 4 1.6 4 1.1 4 1.1 4 1.5 4 1.6 4 .4 4-.7 4-.8 4 1.2 4 .5 4 .7 4-1.4 4-2.7 4-.5 4 .1 4 1.2 4 7 4 .1 4-.9 4 1.2 4-.6 4 .4 4-.5 4-.2 4-1 4-1.8 4-.8 4-.9 4-.8 4-2.4 4-3.1 4-1.4 4 .4 4 .3 4 1 4-.8 4-2.1 4-1.7 4-1.5 4-1.4 4-4.2 4-3 4-2.3 4-2.3 4-2.3 4-3.1 4-1.9 4-2.1 4-2.9 4-1.4 4 1.1 4 1.5 4-.2 4-.8 4 1.3 4 .4 4 1.1 4 1.7 4 1.8 4-.5 4 .1 4-1.2 4-.1 4-.6 4-1.6 4 .5 4-1.5 4-1.6 4 0 4-.2 4 .8 4 1.6 4 1.7 4-2.7 4-.4 4 2.2 4-2.8 4-2.9 4-2.6 4-3.2 4-1.5 4-.2 4-.3 4-.3 4 1.1 4 1.9 4 5.4 4 .7 4 2.4 4 1.2 4 .3 4 .4 4 2 4 .6 4 0 4 .8 4-.3 4-.4 4-2.3 4-2.5 4-3.1 4-2.6 4-1.9 4-2.2 4-1.6 4-3.6 4-1.4 4-.3 4-.5 4-.9 4-1 4-.9 4-1 4-.9 4-3.3 4-2.1 4-2.1 4-.2 4-.8 4-.7 4 .3 4-.1 4-.6 4-.3 4 .6 4 .7 4 .9 4-.6 4-.5 4-.4 4-.7 4-.7 4-1.2 4-1.3 4 0 4-.8 4-1.5 4-1.2 4-1 4-.9 4-1.1 4-.3 4-.1 4-.9 4 0 4 1.1 4 .8 4 .1 4-1 4-1.9 4-2.2 4-.2 4-1.3 4-1.8 4-2 4-2.1 4-2.4 4-.4 4 .5 4 .6 4 .1 4-.7 4 .3 4-1.1 4-1.8 4-2.4 4-1.4 4-.1 4 .7 4 .6 4-1.3 4 .8 4-.6 4 .2 4 .2 4-.6 4-2 4-3.2 4 1.1 4-2.3 4-2 4-.6 4 .7' stroke='%23FFA86E' stroke-opacity='.95' stroke-width='1.1' fill='none' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  position: relative;
+  z-index: 7;
+  min-height: 100svh;
+  padding: clamp(88px, 11vh, 130px) var(--container-x);
+  /* ::before paints the whole box through its torn-edge masks; a flat fill
+     here showed as a hard-edged strip under the bottom edge where it climbs */
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.audience-intro::before,
+.audience-intro::after {
+  content: "";
+  position: absolute;
+  inset: var(--audience-cut-offset) 0 auto;
+  height: var(--audience-cut-depth);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.audience-intro::before {
+  z-index: 0;
+  inset: var(--audience-cut-offset) 0 calc(var(--audience-cut-offset) + var(--audience-bottom-lift));
+  height: auto;
+  background:
+    radial-gradient(900px 580px at 50% 12%, rgba(255, 97, 44, 0.18), transparent 70%),
+    linear-gradient(180deg, #070912 0%, #161822 100%);
+  -webkit-mask:
+    var(--audience-edge-top) top / 100% var(--audience-cut-depth) no-repeat,
+    linear-gradient(#fff, #fff) 0 calc(var(--audience-cut-depth) - 1px) / 100% calc(100% - var(--audience-cut-depth) * 2 + 2px) no-repeat,
+    var(--audience-edge-bottom) bottom / 100% var(--audience-cut-depth) no-repeat;
+  mask:
+    var(--audience-edge-top) top / 100% var(--audience-cut-depth) no-repeat,
+    linear-gradient(#fff, #fff) 0 calc(var(--audience-cut-depth) - 1px) / 100% calc(100% - var(--audience-cut-depth) * 2 + 2px) no-repeat,
+    var(--audience-edge-bottom) bottom / 100% var(--audience-cut-depth) no-repeat;
+}
+
+.audience-intro::after {
+  z-index: 1;
+  /* the top edge is the Home route: the hero trail's warm line and glow, and
+     like every line across the site it carries the How We Work ridge's
+     rock - script.js draws it at its size on screen (the two custom
+     properties) and sets the connector dots on the same points. Without
+     script it is the smooth route. */
+  background-image: var(--audience-edge-top-line);
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+}
+
+.audience-intro__trail-edge--bottom {
+  position: absolute;
+  inset: auto 0 calc(var(--audience-cut-offset) + var(--audience-bottom-lift)) 0;
+  height: var(--audience-cut-depth);
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: var(--audience-edge-bottom-line);
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+}
+
+/* Like every section trail on the site, the bottom edge carries one
+   checkpoint, on a summit of its line: left = x/1200, top = y/160 of the
+   cut, as .has-trail--a/b place theirs. It shows as it comes on screen
+   (data-reveal) and then pulses like the others. */
+.audience-intro__edge-dot {
+  /* summit at (804, 93.3) */
+  left: 67%;
+  top: 58.3125%;
+}
+
+.audience-intro__edge-dot.is-visible::after {
+  animation: trail-point-pulse 3.4s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .audience-intro__edge-dot {
+    /* the phone's line: summit at (1008, 70) */
+    left: 84%;
+    top: 43.75%;
+  }
+}
+
+@media (min-width: 1800px) {
+  .audience-intro__edge-dot {
+    /* the wide screen's line: summit at (804, 90.9) */
+    top: 56.8125%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audience-intro__edge-dot.is-visible::after {
+    animation: none;
+  }
+}
+
+/* A phone squeezes the whole 1200-unit edge into 390px, which would crowd
+   the ridge's steps into a fuzz: it takes the same rise with the steps of a
+   narrower stretch of the ridge, as broad on screen as How We Work's. */
+@media (max-width: 767px) {
+  .audience-intro {
+    --audience-edge-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V24.8l-4 2.1-4 2-4 2.3-4 2.5-4 4.5-4 2-4 1.8-4 2.8-4 2.7-4 2.1-4 2.2-4 2.1-4 2.1-4 2.4-4 1.6-4 2.9-4 2.1-4 1.8-4 1.9-4 1.6-4 .9-4 .9-4 .8-4 .8-4 .3-4 .3-4 .6-4 .5-4 .5-4 .1-4-.3-4-.4-4-.4-4 1-4 .3-4 .3-4 0-4-.2-4-1.2-4 0-4 .6-4-.5-4-2.3-4-1.5-4-1.3-4 .3-4 0-4-.4-4 .6-4 .2-4 .3-4 .5-4 .4-4 .2-4 .7-4 1.1-4 1.4-4 1.7-4 1.3-4 1.4-4 1.8-4 1.1-4 2.1-4 .7-4-1.1-4-.4-4 .1-4 .7-4 1.3-4 1.3-4 0-4-1-4-.4-4-.6-4-.1-4-.1-4-.4-4 .9-4 .4-4 0-4 .8-4 1-4 .6-4 1.1-4 .5-4-.5-4 .9-4 .9-4 .7-4 .3-4 .4-4 .3-4 .7-4 .8-4 .8-4-.4-4 .5-4 .5-4-.8-4-.1-4 0-4-.9-4-.2-4-.2-4 .1-4 .2-4-.4-4 0-4 .8-4 .4-4 .2-4 .6-4 .2-4-.8-4-.1-4-.2-4 .9-4 .9-4 1.9-4 1.3-4 1.1-4 1.2-4 1.2-4 1.1-4 1.1-4 2.2-4 1.3-4 1.3-4 1.3-4 1.3-4 1.3-4 1.3-4 1.4-4 1.8-4 1.9-4 2.2-4 .9-4 .9-4 1-4 .9-4 1-4 1.1-4 1.3-4 1.2-4 1-4 .5-4-.1-4 0-4 .1-4 .4-4-.2-4 .5-4 .7-4 1.2-4 1.6-4 1.5-4 1.2-4 1.2-4 .8-4 .3-4 .6-4 .4-4 .5-4 .5-4 .7-4 1-4 .6-4 .5-4 .4-4-.1-4 .4-4 .3-4-.4-4 .3-4 .3-4 .4-4-.4-4-.5-4 .7-4 .3-4 .1-4-.1-4-4.6-4-1-4 0-4-.8-4-.1-4 .2-4 .3-4 .4-4 1.1-4 1.3-4 1.3-4 0-4-.3-4-.2-4-.2-4-.2-4-.5-4-.7-4 .2-4 .3-4 .3-4 .1-4 .1-4-.6-4-1-4-.6-4-.7-4-.8-4-.5-4-.6-4-.5-4-.6-4-.8-4-.8-4-1.3-4-.8-4-.2-4-.2-4 .1-4 .1-4 .2-4 .4-4 .1-4 .5-4 .5-4 .3-4 .2-4-.4-4-1.9-4 .1-4-1-4 .9-4-.1-4-.2-4-.1-4-.9-4 0-4 .4-4 .3-4-.6-4-.3-4 .8-4 .5-4-.9-4 .7-4 .2-4-.7-4-.7-4 .9-4 .4-4 .4-4 .7-4 0-4 .9-4 .2-4 .1-4-.1-4-.1-4-1.2-4-.3-4-.5-4 .2-4-.3-4-.5-4-.6-4 .3-4 1.1-4-.5-4-.5-4-.6-4-.7-4-1-4-2.6-4-2.8-4-.3-4-.3-4-.3-4 0-4 0-4 0-4 .3-4 .8-4 0-4-1-4-1-4-.1-4-.4-4-.5-4 .2-4 .3-4 .4-4 .4-4 .5-4 .8-4 1.6-4 .5-4 1.5-4 .2Z' fill='%23fff'/%3E%3C/svg%3E");
+    --audience-edge-bottom-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 130.3l4-.2 4-1.5 4-.5 4-1.6 4-.8 4-.5 4-.4 4-.4 4-.3 4-.2 4 .5 4 .4 4 .1 4 1 4 1 4 0 4-.8 4-.3 4 0 4 0 4 0 4 .3 4 .3 4 .3 4 2.8 4 2.6 4 1 4 .7 4 .6 4 .5 4 .5 4-1.1 4-.3 4 .6 4 .5 4 .3 4-.2 4 .5 4 .3 4 1.2 4 .1 4 .1 4-.1 4-.2 4-.9 4 0 4-.7 4-.4 4-.4 4-.9 4 .7 4 .7 4-.2 4-.7 4 .9 4-.5 4-.8 4 .3 4 .6 4-.3 4-.4 4 0 4 .9 4 .1 4 .2 4 .1 4-.9 4 1 4-.1 4 1.9 4 .4 4-.2 4-.3 4-.5 4-.5 4-.1 4-.4 4-.2 4-.1 4-.1 4 .2 4 .2 4 .8 4 1.3 4 .8 4 .8 4 .6 4 .5 4 .6 4 .5 4 .8 4 .7 4 .6 4 1 4 .6 4-.1 4-.1 4-.3 4-.3 4-.2 4 .7 4 .5 4 .2 4 .2 4 .2 4 .3 4 0 4-1.3 4-1.3 4-1.1 4-.4 4-.3 4-.2 4 .1 4 .8 4 0 4 1 4 4.6 4 .1 4-.1 4-.3 4-.7 4 .5 4 .4 4-.4 4-.3 4-.3 4 .4 4-.3 4-.4 4 .1 4-.4 4-.5 4-.6 4-1 4-.7 4-.5 4-.5 4-.4 4-.6 4-.3 4-.8 4-1.2 4-1.2 4-1.5 4-1.6 4-1.2 4-.7 4-.5 4 .2 4-.4 4-.1 4 0 4 .1 4-.5 4-1 4-1.2 4-1.3 4-1.1 4-1 4-.9 4-1 4-.9 4-.9 4-2.2 4-1.9 4-1.8 4-1.4 4-1.3 4-1.3 4-1.3 4-1.3 4-1.3 4-1.3 4-2.2 4-1.1 4-1.1 4-1.2 4-1.2 4-1.1 4-1.3 4-1.9 4-.9 4-.9 4 .2 4 .1 4 .8 4-.2 4-.6 4-.2 4-.4 4-.8 4 0 4 .4 4-.2 4-.1 4 .2 4 .2 4 .9 4 0 4 .1 4 .8 4-.5 4-.5 4 .4 4-.8 4-.8 4-.7 4-.3 4-.4 4-.3 4-.7 4-.9 4-.9 4 .5 4-.5 4-1.1 4-.6 4-1 4-.8 4 0 4-.4 4-.9 4 .4 4 .1 4 .1 4 .6 4 .4 4 1 4 0 4-1.3 4-1.3 4-.7 4-.1 4 .4 4 1.1 4-.7 4-2.1 4-1.1 4-1.8 4-1.4 4-1.3 4-1.7 4-1.4 4-1.1 4-.7 4-.2 4-.4 4-.5 4-.3 4-.2 4-.6 4 .4 4 0 4-.3 4 1.3 4 1.5 4 2.3 4 .5 4-.6 4 0 4 1.2 4 .2 4 0 4-.3 4-.3 4-1 4 .4 4 .4 4 .3 4-.1 4-.5 4-.5 4-.6 4-.3 4-.3 4-.8 4-.8 4-.9 4-.9 4-1.6 4-1.9 4-1.8 4-2.1 4-2.9 4-1.6 4-2.4 4-2.1 4-2.1 4-2.2 4-2.1 4-2.7 4-2.8 4-1.8 4-2 4-4.5 4-2.5 4-2.3 4-2 4-2.1' stroke='%23FFA86E' stroke-opacity='.95' stroke-width='1.1' fill='none' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+}
+
+/* From 1728px the cut stops deepening at 190px while the edge keeps
+   widening: from 1800px its fine steps are 1.6 times as tall, as the section
+   trails' are on a wide screen, and the fill takes the same path. */
+@media (min-width: 1800px) {
+  .audience-intro {
+    --audience-edge-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V33.2l-4-1.2-4 .7-4 2.8-4 3.2-4-2.3-4 4.6-4 2.7-4 .5-4-.6-4-.7-4 .8-4-1.5-4 1.9-4-1.2-4-1.4-4-.2-4 1.8-4 3.5-4 2.4-4 1.4-4-.9-4 .7-4-.5-4-1.3-4-1.3-4 .1-4 3.3-4 2.6-4 2.5-4 2.1-4 1.3-4-.4-4 2.9-4 2.6-4 1.1-4-.4-4-1.6-4-1.9-4-.2-4 1.2-4-.1-4 .2-4 1.4-4 1-4 1.1-4 1.4-4 1.9-4 .7-4-.5-4 1.6-4 1.5-4 .7-4 .8-4 .4-4 .6-4 .9-4-1.5-4-1.2-4-1-4 .4-4 .9-4-.1-4-.8-4 .8-4 .7-4-.2-4 2.6-4 2.6-4 4.5-4 .7-4 .8-4 .7-4 .8-4 .7-4 0-4-.4-4 1.3-4 4.8-4 1.4-4 2.4-4 1.8-4 3.1-4 3.8-4 3.1-4 2.9-4 .1-4 .1-4-1.4-4 .1-4-.7-4-2.8-4-.1-4 .2-4-1.1-4-3-4-.3-4-7.9-4-2.4-4-1.4-4 .7-4 .4-4 0-4 1.9-4 4.5-4 3.4-4 3.9-4 3.9-4-4.1-4 .3-4 4.1-4-2.9-4-2.7-4-1.3-4 .2-4-.2-4 2.4-4 2.1-4-1.1-4 2.3-4 .7-4 0-4 1.9-4-.2-4 1-4-2.7-4-2.4-4-1.5-4-.4-4-1.8-4 1.4-4 .3-4-2.6-4-2.1-4 1.7-4 3.8-4 2.4-4 2-4 3.7-4 2.3-4 2.3-4 2.3-4 3.4-4 5.4-4 1.1-4 1.3-4 1.8-4 2.6-4 .6-4-2.2-4-1.1-4-1.2-4 1.6-4 4.3-4 3.2-4 .6-4 .7-4 .7-4 2.4-4 1.2-4 0-4 .7-4-.7-4 1.1-4-1.7-4 1.8-4 .2-4-10.8-4-1.5-4 .1-4 1-4 4.4-4 2.3-4-1.1-4-.8-4-1.8-4 1.4-4 1.4-4-.3-4-2.2-4-1.9-4-1.3-4-1.3-4-2.1-4-3.2-4 .1-4 .9-4 1.7-4 1.8-4 1.9-4 .1-4-2.9-4 .2-4-.2-4-1.4-4 1-4-.3-4 1.3-4-.8-4 1.7-4-2.6-4 2.5-4 2.1-4 1.5-4 .7-4-.1-4-2.7-4-.3-4-1-4 0-4 1.8-4-1.7-4-2.4-4-9.7-4-.4-4 0-4 .4-4 2.5-4-1.7-4-2.1-4-1.8-4 .8-4 1.2-4 2-4 3.7-4 2.8-4-.4-4-2-4 .5-4-.4-4 0-4 .6-4 2.3-4 1.4-4-2.9-4-3.4-4 .2-4 5.6-4 4-4 1.3-4 4.7-4 3-4-1.8-4-3.3-4 .3-4 1.3-4 3.7-4 6.1-4 4.1-4 .5-4 .7-4-3-4-2.3-4-4.7-4-4-4-1.1-4 3.1-4 .3-4 .7-4-1-4-3-4-2-4 3.9-4-4.5-4 1.8-4 .3-4-2.2-4-2.4-4-.4-4-1.4-4-3.8-4-.4-4 2.5-4 .1-4-.2-4-3.8-4-2.6-4 .3-4 1.1-4 1.2-4 1.1-4-1.3-4-.5-4 .9-4-.6-4-3-4-.6-4-.8-4 .6-4 1.4-4 1.2-4 .7-4-.2-4 .8-4 5.9-4 1-4 1.7-4 5.1-4-.4-4 1.3-4 2Z' fill='%23fff'/%3E%3C/svg%3E");
+    --audience-edge-bottom-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 146.4l4-2 4-1.3 4 .4 4-5.1 4-1.7 4-1 4-5.9 4-.8 4 .2 4-.7 4-1.2 4-1.4 4-.6 4 .8 4 .6 4 3 4 .6 4-.9 4 .5 4 1.3 4-1.1 4-1.2 4-1.1 4-.3 4 2.6 4 3.8 4 .2 4-.1 4-2.5 4 .4 4 3.8 4 1.4 4 .4 4 2.4 4 2.2 4-.3 4-1.8 4 4.5 4-3.9 4 2 4 3 4 1 4-.7 4-.3 4-3.1 4 1.1 4 4 4 4.7 4 2.3 4 3 4-.7 4-.5 4-4.1 4-6.1 4-3.7 4-1.3 4-.3 4 3.3 4 1.8 4-3 4-4.7 4-1.3 4-4 4-5.6 4-.2 4 3.4 4 2.9 4-1.4 4-2.3 4-.6 4 0 4 .4 4-.5 4 2 4 .4 4-2.8 4-3.7 4-2 4-1.2 4-.8 4 1.8 4 2.1 4 1.7 4-2.5 4-.4 4 0 4 .4 4 9.7 4 2.4 4 1.7 4-1.8 4 0 4 1 4 .3 4 2.7 4 .1 4-.7 4-1.5 4-2.1 4-2.5 4 2.6 4-1.7 4 .8 4-1.3 4 .3 4-1 4 1.4 4 .2 4-.2 4 2.9 4-.1 4-1.9 4-1.8 4-1.7 4-.9 4-.1 4 3.2 4 2.1 4 1.3 4 1.3 4 1.9 4 2.2 4 .3 4-1.4 4-1.4 4 1.8 4 .8 4 1.1 4-2.3 4-4.4 4-1 4-.1 4 1.5 4 10.8 4-.2 4-1.8 4 1.7 4-1.1 4 .7 4-.7 4 0 4-1.2 4-2.4 4-.7 4-.7 4-.6 4-3.2 4-4.3 4-1.6 4 1.2 4 1.1 4 2.2 4-.6 4-2.6 4-1.8 4-1.3 4-1.1 4-5.4 4-3.4 4-2.3 4-2.3 4-2.3 4-3.7 4-2 4-2.4 4-3.8 4-1.7 4 2.1 4 2.6 4-.3 4-1.4 4 1.8 4 .4 4 1.5 4 2.4 4 2.7 4-1 4 .2 4-1.9 4 0 4-.7 4-2.3 4 1.1 4-2.1 4-2.4 4 .2 4-.2 4 1.3 4 2.7 4 2.9 4-4.1 4-.3 4 4.1 4-3.9 4-3.9 4-3.4 4-4.5 4-1.9 4 0 4-.4 4-.7 4 1.4 4 2.4 4 7.9 4 .3 4 3 4 1.1 4-.2 4 .1 4 2.8 4 .7 4-.1 4 1.4 4-.1 4-.1 4-2.9 4-3.1 4-3.8 4-3.1 4-1.8 4-2.4 4-1.4 4-4.8 4-1.3 4 .4 4 0 4-.7 4-.8 4-.7 4-.8 4-.7 4-4.5 4-2.6 4-2.6 4 .2 4-.7 4-.8 4 .8 4 .1 4-.9 4-.4 4 1 4 1.2 4 1.5 4-.9 4-.6 4-.4 4-.8 4-.7 4-1.5 4-1.6 4 .5 4-.7 4-1.9 4-1.4 4-1.1 4-1 4-1.4 4-.2 4 .1 4-1.2 4 .2 4 1.9 4 1.6 4 .4 4-1.1 4-2.6 4-2.9 4 .4 4-1.3 4-2.1 4-2.5 4-2.6 4-3.3 4-.1 4 1.3 4 1.3 4 .5 4-.7 4 .9 4-1.4 4-2.4 4-3.5 4-1.8 4 .2 4 1.4 4 1.2 4-1.9 4 1.5 4-.8 4 .7 4 .6 4-.5 4-2.7 4-4.6 4 2.3 4-3.2 4-2.8 4-.7 4 1.2' stroke='%23FFA86E' stroke-opacity='.95' stroke-width='1.1' fill='none' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+}
+
+.audience-intro__grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  transform: translateY(clamp(-96px, -9vh, -56px));
+  display: grid;
+  grid-template-columns: minmax(240px, 0.62fr) repeat(3, minmax(0, 1fr));
+  grid-template-rows: clamp(32px, 4vh, 58px) 1fr;
+  column-gap: clamp(16px, 2vw, 28px);
+  row-gap: 0;
+  align-items: stretch;
+}
+
+.audience-intro__head {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: end;
+  padding: 0 clamp(20px, 2.4vw, 32px) clamp(20px, 3vh, 40px) 0;
+  text-align: left;
+  margin: 0;
+}
+
+.audience-intro__eyebrow {
+  margin: 0 0 22px;
+  color: var(--eyebrow-color);
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+}
+
+.audience-intro__title {
+  margin: 0 0 18px;
+  color: var(--light);
+  font: 500 clamp(28px, 3.6vw, 52px) / 1.02 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.audience-intro__lede {
+  margin: 0;
+  color: rgba(240, 235, 233, 0.72);
+  font: 400 clamp(13.5px, 1vw, 15.5px) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.audience-col {
+  display: contents;
+}
+
+.audience-col--founders {
+  --col-accent: #D17E5F;
+  --connector-top: clamp(-210px, -21vh, -148px);
+}
+
+.audience-col--companies {
+  --col-accent: #AB8E82;
+  --connector-top: clamp(-250px, -25vh, -184px);
+}
+
+.audience-col--investors {
+  --col-accent: #5B7AB0;
+  --connector-top: clamp(-300px, -30vh, -226px);
+}
+
+.audience-col__connector {
+  grid-row: 1;
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  pointer-events: none;
+}
+
+.audience-col--founders .audience-col__connector { grid-column: 2; }
+.audience-col--companies .audience-col__connector { grid-column: 3; }
+.audience-col--investors .audience-col__connector { grid-column: 4; }
+
+.audience-col__connector::before {
+  content: "";
+  position: absolute;
+  top: var(--connector-top);
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  /* the dotted leader again - 2 on, 4 off, same colour */
+  background: repeating-linear-gradient(
+    180deg,
+    var(--trail-leader) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.audience-col__trail-marker,
+.audience-col__card-marker {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+}
+
+.audience-col__trail-marker {
+  top: calc(var(--connector-top) - var(--marker-size) / 2);
+}
+
+.audience-col__card-marker {
+  bottom: calc(var(--marker-size) / -2);
+}
+
+.audience-col > .preview {
+  grid-row: 2;
+}
+
+.audience-col--founders > .preview { grid-column: 2; }
+.audience-col--companies > .preview { grid-column: 3; }
+.audience-col--investors > .preview { grid-column: 4; }
+
+.preview {
+  --accent: rgba(255, 168, 110, 0.85);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.6vh, 30px) clamp(22px, 2.4vw, 32px) clamp(64px, 6vh, 80px);
+  background: linear-gradient(180deg, rgba(240, 235, 233, 0.04), rgba(240, 235, 233, 0.01));
+  border: 1px solid rgba(240, 235, 233, 0.1);
+  /* rounder than --card-radius on purpose, see there */
+  border-radius: 16px;
+  color: var(--light);
+  transition: border-color 320ms ease, background 320ms ease;
+}
+
+.preview--founders { --accent: #D17E5F; }
+.preview--companies { --accent: #AB8E82; }
+.preview--investors { --accent: #7391c4; } /* #5b7ab0 lightened: small text on it and in it reaches 4.5:1 */
+
+/* The 11px number measured 4.2:1 in that blue on the card; small type takes
+   a lighter step of it (5.3:1), the lines and the pill keep the accent. */
+.preview--investors { --accent-text: #8aa4d0; }
+
+.preview:hover,
+.preview.is-expanded {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: linear-gradient(180deg, rgba(240, 235, 233, 0.07), rgba(240, 235, 233, 0.02));
+}
+
+.preview__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview__chart {
+  position: relative;
+  margin: -4px 0 clamp(12px, 1.8vh, 20px);
+  padding-bottom: clamp(10px, 1.3vh, 16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.preview__chart::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
+}
+
+/* route icon colour per card (21 Dec 2026) */
+.preview__chart--founders  { --accent: #d17e5f; }
+.preview__chart--companies { --accent: #ab8e82; }
+.preview__chart--investors { --accent: #7391c4; }
+
+.preview__chart {
+  color: var(--accent);
+}
+
+/* show end dot whole (21 Dec 2026) */
+.preview__route {
+  overflow: visible;
+}
+
+.preview__num {
+  color: var(--accent-text, var(--accent));
+  font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-label);
+}
+
+.preview__route {
+  width: 100%;
+  height: auto;
+  max-height: clamp(82px, 9vh, 112px);
+  margin: 0;
+  display: block;
+}
+
+.preview__name {
+  margin: 0;
+  color: var(--light);
+  font: 500 clamp(22px, 2.2vw, 30px) / 1.05 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+.preview__hint {
+  margin: 0;
+  color: var(--light-60);
+  /* upright: Outfit has no italic, and a slanted copy of the roman was the
+     browser's guess, not a face */
+  font: 400 var(--fs-small) / 1.4 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+.preview__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin: 0;
+  transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, margin 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preview__body > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.preview.is-expanded .preview__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 6px;
+}
+
+.preview__copy {
+  margin: 0 0 14px;
+  color: rgba(240, 235, 233, 0.78);
+  font: 400 13.5px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.preview__list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding-top: 14px;
+}
+
+.preview__list li {
+  position: relative;
+  padding-left: 18px;
+  color: rgba(240, 235, 233, 0.75);
+  font: 400 13px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+.preview__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.preview__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--light);
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: color 240ms ease, border-color 240ms ease, transform 240ms ease;
+  align-self: flex-start;
+}
+
+.preview__cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 240ms ease;
+}
+
+.preview__cta:hover {
+  color: var(--accent-text, var(--accent));
+  border-color: var(--accent);
+}
+
+.preview__cta:hover svg {
+  transform: translateX(4px);
+}
+
+.preview__toggle {
+  position: absolute;
+  left: clamp(22px, 2.4vw, 32px);
+  right: clamp(22px, 2.4vw, 32px);
+  bottom: clamp(20px, 2.4vh, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(240, 235, 233, 0.12);
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  color: var(--light-60);
+  /* the button voice (12px / 0.18em), as every control on the site */
+  font: var(--btn-font);
+  letter-spacing: var(--btn-ls);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 240ms ease, border-color 240ms ease;
+}
+
+.preview__toggle:hover {
+  color: var(--light);
+}
+
+.preview__toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.preview__toggle-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.preview__toggle-icon::before,
+.preview__toggle-icon::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  transition: transform 280ms ease;
+}
+
+.preview__toggle-icon::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.preview__toggle-icon::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.preview.is-expanded .preview__toggle-icon::after {
+  transform: translateX(-50%) scaleY(0);
+}
+
+@media (max-width: 1180px) {
+  .audience-intro__grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    transform: none;
+  }
+  .audience-intro__head {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: 0 0 8px;
+    align-self: start;
+  }
+  .audience-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .audience-col--founders .audience-col__connector,
+  .audience-col--companies .audience-col__connector,
+  .audience-col--investors .audience-col__connector,
+  .audience-col--founders > .preview,
+  .audience-col--companies > .preview,
+  .audience-col--investors > .preview {
+    grid-column: 1;
+  }
+  .audience-col__connector { min-height: 64px; }
+}
+
+@media (max-width: 860px) {
+  .audience-intro__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.audience-intro {
+  --audience-r: 209;
+  --audience-g: 126;
+  --audience-b: 95;
+  --audience-r2: 255;
+  --audience-g2: 97;
+  --audience-b2: 44;
+  --audience-bg-x: 0px;
+  --audience-bg-y: 0px;
+  --audience-bg-sweep: 0px;
+  --audience-title-bg-x: 0px;
+  --audience-title-bg-y: 0px;
+  --audience-title-bg-sweep: 0px;
+  --audience-bg-alpha: 0.18;
+  --audience-title-glow: 0.34;
+  min-height: 270svh;
+  padding: 0 var(--container-x);
+  display: block;
+  overflow-anchor: none;
+  transition:
+    --audience-r 560ms ease,
+    --audience-g 560ms ease,
+    --audience-b 560ms ease,
+    --audience-r2 560ms ease,
+    --audience-g2 560ms ease,
+    --audience-b2 560ms ease;
+}
+
+.audience-intro.is-audience-founders {
+  --audience-r: 209;
+  --audience-g: 126;
+  --audience-b: 95;
+  --audience-r2: 255;
+  --audience-g2: 97;
+  --audience-b2: 44;
+}
+
+.audience-intro.is-audience-companies {
+  --audience-r: 155;
+  --audience-g: 139;
+  --audience-b: 149;
+  --audience-r2: 209;
+  --audience-g2: 126;
+  --audience-b2: 95;
+}
+
+.audience-intro.is-audience-investors {
+  --audience-r: 91;
+  --audience-g: 122;
+  --audience-b: 176;
+  --audience-r2: 155;
+  --audience-g2: 139;
+  --audience-b2: 149;
+}
+
+.audience-intro::before {
+  background:
+    radial-gradient(900px 580px at calc(50% + var(--audience-bg-x)) calc(12% + var(--audience-bg-y)), rgb(var(--audience-r) var(--audience-g) var(--audience-b) / var(--audience-bg-alpha)), transparent 70%),
+    radial-gradient(780px 520px at calc(72% - var(--audience-bg-sweep)) calc(36% + var(--audience-bg-y)), rgb(var(--audience-r2) var(--audience-g2) var(--audience-b2) / 0.12), transparent 72%),
+    linear-gradient(180deg, #070912 0%, #161822 100%);
+  background-attachment: fixed, fixed, fixed;
+}
+
+.audience-intro__grid {
+  --audience-head-gutter: var(--scene-gutter, clamp(14px, 2.6vw, 42px));
+  --title-track: clamp(330px, 29vw, 430px);
+  --closed-track: minmax(clamp(92px, 7vw, 132px), 0.34fr);
+  --open-track: minmax(clamp(430px, 38vw, 650px), 1.55fr);
+  --founders-track: var(--open-track);
+  --companies-track: var(--closed-track);
+  --investors-track: var(--closed-track);
+  position: sticky;
+  top: var(--nav-height);
+  width: 100%;
+  height: calc(100svh - var(--nav-height));
+  min-height: 0;
+  max-width: 1480px;
+  /* on the container edge like every section under a hero, not centred */
+  margin: 0;
+  transform: none;
+  padding: clamp(18px, 3vh, 36px) 0 clamp(44px, 7vh, 78px);
+  grid-template-columns: var(--title-track) var(--founders-track) var(--companies-track) var(--investors-track);
+  grid-template-rows: clamp(20px, 3.4vh, 38px) minmax(0, 1fr);
+  column-gap: clamp(14px, 1.7vw, 26px);
+  overflow-anchor: none;
+  transition: grid-template-columns 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.audience-intro__grid.has-no-active {
+  --founders-track: var(--closed-track);
+  --companies-track: var(--closed-track);
+  --investors-track: var(--closed-track);
+}
+
+.audience-intro__grid.is-active-0 {
+  --founders-track: var(--open-track);
+  --companies-track: var(--closed-track);
+  --investors-track: var(--closed-track);
+}
+
+.audience-intro__grid.is-active-1 {
+  --founders-track: var(--closed-track);
+  --companies-track: var(--open-track);
+  --investors-track: var(--closed-track);
+}
+
+.audience-intro__grid.is-active-2 {
+  --founders-track: var(--closed-track);
+  --companies-track: var(--closed-track);
+  --investors-track: var(--open-track);
+}
+
+.audience-intro__head {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  align-self: stretch;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* The copy starts on the container edge, where the hero's does; the line
+     and its ring stand out in the gutter, as far out as the audience
+     scenes' spines stand (--scene-gutter) */
+  width: calc(min(100%, var(--title-track)) + var(--audience-head-gutter));
+  min-width: 0;
+  margin-left: calc(-1 * var(--audience-head-gutter));
+  padding: clamp(18px, 5vh, 70px) clamp(14px, 1.8vw, 28px) clamp(26px, 4vh, 54px) var(--audience-head-gutter);
+  contain: layout;
+  overflow-anchor: none;
+}
+
+.audience-intro__head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* starts half a ring below the ring's centre, at its lower edge */
+  inset: calc(clamp(110px, 18vh, 180px) + var(--ring-size) / 2) clamp(4px, 1.4vw, 18px) clamp(52px, 9vh, 102px) 0;
+  border-left: 1px solid rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.36);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+  mask-image: linear-gradient(180deg, #000 72%, transparent);
+  opacity: 0.86;
+  pointer-events: none;
+  transform: translate3d(var(--audience-title-bg-x), var(--audience-title-bg-y), 0);
+  transition: border-color 560ms ease, opacity 320ms ease;
+}
+
+/* The line gets a start, as every line on the site does: the open ring the
+   F/C/I spines begin on, riding with the line; it fades out at the foot
+   rather than stopping dead. */
+.audience-intro__head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: clamp(110px, 18vh, 180px);
+  left: 0;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  margin: calc(var(--ring-size) / -2) 0 0 calc(var(--ring-size) / -2 + 0.5px);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 var(--ring-stroke) rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.8),
+    0 0 0 var(--ring-halo) rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.12);
+  pointer-events: none;
+  transform: translate3d(var(--audience-title-bg-x), var(--audience-title-bg-y), 0);
+  transition: box-shadow 560ms ease;
+}
+
+.audience-intro__head > * {
+  position: relative;
+  z-index: 1;
+}
+
+.audience-intro__title {
+  margin: 0 0 clamp(18px, 2.2vh, 28px);
+  font: 500 clamp(46px, 5.4vw, 78px) / 0.94 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.audience-intro__title-one {
+  color: var(--orange-soft);
+  /* Urbanist's own italic (index.html loads ital 500), not a slanted roman */
+  font-style: italic;
+  text-shadow: 0 0 22px rgba(255, 168, 110, 0.26);
+}
+
+.audience-intro__lede {
+  max-width: 54ch;
+  padding: 14px 18px;
+  color: rgba(240, 235, 233, 0.78);
+  border-left: 1px solid rgba(255, 168, 110, 0.28);
+  text-align: left;
+}
+
+.audience-col__connector {
+  z-index: 2;
+}
+
+.preview {
+  z-index: 2;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  padding: clamp(20px, 2.6vh, 30px) clamp(22px, 2.4vw, 34px) clamp(64px, 6vh, 80px);
+  overflow: hidden;
+  overflow-anchor: none;
+  transition:
+    border-color 320ms ease,
+    background 320ms ease,
+    box-shadow 420ms ease,
+    padding 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview.is-expanded {
+  gap: clamp(12px, 1.7vh, 20px);
+  padding-top: clamp(22px, 2.8vh, 34px);
+  padding-bottom: clamp(70px, 7vh, 90px);
+  background:
+    radial-gradient(520px 360px at 72% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(240, 235, 233, 0.075), rgba(240, 235, 233, 0.018));
+  box-shadow: 0 30px 90px rgba(4, 6, 12, 0.34);
+  overflow: hidden;
+}
+
+.preview:not(.is-expanded) {
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.6vh, 28px) clamp(12px, 1.2vw, 18px) clamp(58px, 6vh, 74px);
+}
+
+/* a folded card opens on a click anywhere on it (script.js), so the whole
+   card says so on a desktop */
+@media (min-width: 1024px) {
+  .audience-intro .preview:not(.is-expanded) {
+    cursor: pointer;
+  }
+}
+
+.preview__head {
+  min-width: 0;
+  flex: 0 0 auto;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+}
+
+.preview__chart {
+  flex: 0 0 auto;
+  opacity: 0;
+  transition:
+    opacity 260ms ease,
+    max-height 1ms linear 620ms,
+    margin 1ms linear 620ms,
+    padding 1ms linear 620ms;
+}
+
+.preview.is-expanded .preview__chart {
+  width: 100%;
+  align-self: center;
+  margin: 0 auto clamp(6px, 1vh, 12px);
+  padding-bottom: clamp(10px, 1.3vh, 16px);
+  opacity: 1;
+  transition:
+    opacity 300ms ease 140ms,
+    max-height 1ms linear 0ms,
+    margin 1ms linear 0ms,
+    padding 1ms linear 0ms;
+}
+
+.preview__name {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.preview__hint {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.preview.is-expanded .preview__hint {
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+.preview.is-expanded .preview__route {
+  width: min(62%, 320px);
+  margin-inline: auto;
+}
+
+.preview__body {
+  min-height: 0;
+  overflow: hidden;
+  flex: 0 1 auto;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease,
+    margin 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview__body > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 260ms ease,
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview__body > .preview__cta {
+  transition:
+    color 240ms ease,
+    border-color 240ms ease,
+    opacity 260ms ease,
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview.is-expanded .preview__body {
+  display: grid;
+  /* clip, not hidden, so the CTA's focus ring (4px out) is not cut off */
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(16px, 2vh, 24px);
+  flex: 1 1 auto;
+  margin-top: 0;
+  transition:
+    grid-template-rows 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+    opacity 260ms ease 140ms,
+    margin 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+
+.preview.is-expanded .preview__body > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.preview.is-expanded .preview__copy {
+  max-width: 66ch;
+  margin: 0;
+  color: rgba(240, 235, 233, 0.84);
+  font-size: clamp(13.5px, 0.95vw, 15px);
+  transition-delay: 160ms;
+}
+
+.preview.is-expanded .preview__list {
+  align-self: end;
+  /* The card is a fixed-height stage. If the reader's own text spacing
+     makes the copy taller than the room left, the list keeps to its row and
+     scrolls, instead of printing over the copy (WCAG 1.4.12). At the
+     site's own spacing it fits and nothing changes. */
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding-top: clamp(16px, 2vh, 24px);
+  border-top-color: color-mix(in srgb, var(--accent) 42%, rgba(240, 235, 233, 0.12));
+  transition-delay: 220ms;
+}
+
+/* From a laptop the cards take the height the longest of the three needs
+   open (--route-card-h, measured by the script; never more than the
+   stage), and the list follows the paragraph rather than standing at the
+   card's foot (the team, 3.12). */
+@media (min-width: 1024px) {
+  .audience-intro [data-audience-card] {
+    align-self: start;
+    height: min(100%, var(--route-card-h, 100%));
+  }
+
+  .audience-intro .preview.is-expanded .preview__body {
+    grid-template-rows: auto auto auto;
+    align-content: start;
+  }
+
+  .audience-intro .preview.is-expanded .preview__list {
+    align-self: start;
+  }
+}
+
+/* while it scrolls, script puts the list in the Tab order: the site's ring */
+.preview.is-expanded .preview__list[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--orange));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.preview.is-expanded .preview__cta {
+  width: 100%;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 78%, rgba(255, 255, 255, 0.2));
+  border-radius: 999px;
+  background: var(--accent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #f0ebe9 8%), color-mix(in srgb, var(--accent) 82%, #070912 18%));
+  box-shadow:
+    0 16px 34px -24px var(--accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #070912;
+  letter-spacing: 0.18em;
+  transition:
+    color 240ms ease,
+    background 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    opacity 260ms ease 300ms,
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1) 300ms;
+}
+
+.preview.is-expanded .preview__cta:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 86%, #fff 14%);
+  background: var(--accent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff 18%), color-mix(in srgb, var(--accent) 90%, #070912 10%));
+  box-shadow:
+    0 20px 40px -22px var(--accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  color: #070912;
+  transform: translateY(-2px);
+}
+
+.preview.is-expanded .preview__cta:focus-visible {
+  outline: 2px solid var(--light);
+  outline: 2px solid color-mix(in srgb, var(--accent) 62%, #fff 38%);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview__chart,
+  .preview__hint,
+  .preview__body,
+  .preview__body > *,
+  .preview__body > .preview__cta,
+  .preview.is-expanded .preview__cta {
+    transition: none;
+  }
+
+  .preview__body > * {
+    transform: none;
+  }
+}
+
+/* The open card is the screen's height less the bar, so on a shorter
+   window - a laptop at 125% or 150%, or a zoomed-in page - its list ran out
+   of room and scrolled inside the card. Step by step the window's height
+   takes it back: first the route drawing shrinks, then the spacing
+   tightens, then the drawing goes and the type sets a little closer; the
+   pill keeps the site's size. The list's own scroll stays only for a
+   reader's text spacing (above). */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .preview.is-expanded .preview__route {
+    max-height: 48px;
+  }
+}
+
+/* The drawing stays on a laptop's window too (the team, 5.12: it had gone
+   from 800px down, when the copy of 25.10 ran to two paragraphs and the card
+   stood the screen's height; since 3.12 the card takes its content's height
+   and fits with the drawing down to 560px; below that - a much zoomed-in
+   page - the drawing still makes way for the list). On a laptop narrower
+   than about 1380px the open card takes some of the title's width. */
+@media (min-width: 1024px) and (max-height: 550px) {
+  .preview.is-expanded .preview__chart {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1380px) {
+  .audience-intro__grid {
+    --title-track: clamp(290px, 25vw, 430px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  .preview.is-expanded {
+    gap: 10px;
+    padding-top: 18px;
+    padding-bottom: 62px;
+  }
+
+  .preview.is-expanded .preview__route {
+    max-height: 44px;
+  }
+
+  .preview.is-expanded .preview__chart {
+    margin-bottom: 2px;
+    padding-bottom: 8px;
+  }
+
+  .preview.is-expanded .preview__body {
+    gap: 12px;
+  }
+
+  .preview.is-expanded .preview__list {
+    gap: 6px;
+    padding-top: 12px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 710px) {
+  .preview.is-expanded .preview__copy {
+    line-height: 1.5;
+  }
+
+  .preview.is-expanded .preview__list li {
+    line-height: 1.42;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 620px) {
+  .preview.is-expanded {
+    padding-bottom: 54px;
+  }
+
+  .preview.is-expanded .preview__toggle {
+    bottom: 14px;
+  }
+
+  .preview.is-expanded .preview__name {
+    font-size: 24px;
+  }
+
+  .preview.is-expanded .preview__copy {
+    font-size: 13px;
+  }
+
+  .preview.is-expanded .preview__list li {
+    font-size: 12.5px;
+  }
+}
+
+/* the shortest windows (down to about 540px) give the cards some of the
+   air under them */
+@media (min-width: 1024px) and (max-height: 580px) {
+  .audience-intro__grid {
+    padding-bottom: 20px;
+  }
+
+  .preview.is-expanded .preview__name {
+    font-size: 22px;
+  }
+
+  .preview.is-expanded .preview__copy {
+    line-height: 1.45;
+  }
+
+  .preview.is-expanded .preview__body {
+    gap: 10px;
+  }
+
+  .preview.is-expanded .preview__list {
+    padding-top: 10px;
+  }
+}
+
+/* short windows: the cards close up their spacing before the type gets
+   any smaller, and below 600px the copy steps to 12.5px, as the list */
+@media (min-width: 1024px) and (max-height: 660px) {
+  .preview.is-expanded {
+    gap: 8px;
+    padding-top: 14px;
+  }
+
+  .preview.is-expanded .preview__body {
+    gap: 10px;
+  }
+
+  .preview.is-expanded .preview__list {
+    gap: 4px;
+    padding-top: 10px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 600px) {
+  .preview.is-expanded .preview__copy {
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+
+  .preview.is-expanded .preview__list li {
+    line-height: 1.36;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1380px) and (max-height: 660px) {
+  .audience-intro__grid {
+    --closed-track: minmax(80px, 0.3fr);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 560px) {
+  .preview.is-expanded .preview__list {
+    padding-top: 6px;
+  }
+}
+
+.preview:not(.is-expanded) .preview__chart {
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  opacity: 0;
+}
+
+.preview:not(.is-expanded) .preview__chart::after {
+  opacity: 0;
+}
+
+.preview:not(.is-expanded) .preview__head {
+  align-items: center;
+  margin: auto 0;
+  text-align: center;
+  transform: none;
+}
+
+.preview:not(.is-expanded) .preview__name {
+  max-width: min(100%, 9ch);
+  font-size: clamp(18px, 1.2vw, 22px);
+  line-height: 1.08;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.audience-intro__grid.has-no-active .preview:not(.is-expanded) .preview__name {
+  max-width: min(100%, 10ch);
+  font-size: clamp(20px, 1.65vw, 28px);
+  line-height: 1.04;
+}
+
+/* A folded column is just wide enough for "Companies" across its padding.
+   With a reader's wider letter spacing (WCAG 1.4.12) the card's edge cut it
+   to "Companie": the name may use the padding and, only where it would
+   still run past the card, break, so every letter stays in view. The
+   names are single words, so the measures above never wrapped them. (Up to
+   1180px the cards stack and have the room.) */
+@media (min-width: 1181px) {
+  .preview:not(.is-expanded) .preview__name,
+  .audience-intro__grid.has-no-active .preview:not(.is-expanded) .preview__name {
+    max-width: none;
+    margin-inline: calc(-1 * clamp(12px, 1.2vw, 18px));
+    overflow-wrap: anywhere;
+  }
+}
+
+.audience-intro__grid.has-no-active .preview:not(.is-expanded) .preview__num {
+  font-size: 12px;
+}
+
+.preview:not(.is-expanded) .preview__hint {
+  display: none;
+}
+
+.preview:not(.is-expanded) .preview__toggle {
+  left: 50%;
+  right: auto;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  padding: 0;
+  border-top: 1px solid var(--accent);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent);
+  transform: translateX(-50%);
+}
+
+/* the folded card's "+" answers a pointer too: it lights up, its rule
+   takes the route's full colour */
+.preview:not(.is-expanded) .preview__toggle:hover {
+  color: var(--light);
+  border-top-color: var(--accent);
+}
+
+.preview:not(.is-expanded) .preview__toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .audience-intro {
+    min-height: auto;
+    padding: clamp(88px, 11vh, 130px) var(--container-x);
+  }
+  .audience-intro__grid {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: auto;
+    padding: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .audience-intro__head {
+    width: calc(100% + var(--audience-head-gutter));
+    contain: none;
+  }
+  .audience-intro__head::before {
+    inset: calc(clamp(72px, 11vh, 120px) + var(--ring-size) / 2) 0 clamp(32px, 7vh, 72px);
+  }
+  .audience-intro__head::after {
+    top: clamp(72px, 11vh, 120px);
+  }
+  .audience-intro__lede {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    max-width: 640px;
+    margin: 0;
+  }
+  .preview {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+  }
+  .preview:not(.is-expanded) {
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: clamp(20px, 2.6vh, 30px) clamp(22px, 2.4vw, 34px) clamp(64px, 6vh, 80px);
+  }
+  .preview:not(.is-expanded) .preview__head {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .preview:not(.is-expanded) .preview__name {
+    max-width: none;
+    font-size: clamp(22px, 2.2vw, 30px);
+    white-space: nowrap;
+  }
+  .preview:not(.is-expanded) .preview__hint {
+    display: block;
+  }
+}
+
+@media (max-width: 1120px) {
+
+  .hero-bg {
+    object-position: 59% 88%;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-trail-points,
+  .hero-trail-labels,
+  .hero-trail__leader,
+  .ridge-edge__leaders {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+
+  .hero-bg {
+    width: 145%;
+    max-width: none;
+    object-position: 62% 88%;
+    transform: scaleX(-1) translate3d(14%, calc(var(--scroll-y, 0px) * 0.06), 0) scale(1.02);
+  }
+
+  .hero-wash {
+    background:
+      radial-gradient(420px 320px at 14% 62%, rgba(164, 84, 52, 0.3), transparent 68%),
+      linear-gradient(90deg, rgba(7, 10, 18, 0.9), rgba(11, 14, 24, 0.62) 68%, rgba(8, 10, 17, 0.24)),
+      linear-gradient(180deg, rgba(11, 18, 31, 0.2), transparent 38%, rgba(6, 8, 14, 0.76));
+  }
+
+  .hero-glow__sun {
+    width: 540px;
+    height: 540px;
+    left: -22%;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+    bottom: 22px;
+  }
+
+  .hero-stat strong {
+    font-size: 22px;
+  }
+
+  .hero-stat span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-trail-point {
+    animation: none !important;
+  }
+
+  /* the glow follows the scroll through `translate`, which the transform
+     reset above leaves alone: it drifted with the page on desktop Home */
+  .hero-glow__sun,
+  .hero-glow__haze {
+    translate: none !important;
+  }
+}
+/* === end fb-expertise === */
+
+/* Figma one-line teaser icons: Our Expertise's six drawings on Home, 64px
+   tall in the 1440 frame (home-icon-1..6) */
+.ex-icon {
+  display: block;
+  width: auto;
+  height: clamp(52px, 4.5vw, 72px);
+  overflow: visible;
+}
+
+/* ============ HOME RAIL ============
+   Who we are's rows threaded on a vertical trail - the same journey motif
+   as the hero, at editorial scale. Text only since the drawings went back
+   to Our Expertise (client, 30.09): the rows take turns either side of the
+   spine, each starting part way down the one before (--rail-overlap), the
+   classic timeline - a row's empty half is where its neighbours stand, so
+   the rail is as short as its text allows. A row's marker sits on the
+   spine level with its number, the checkpoint the text hangs from. */
+.ex-rail {
+  --rail-overlap: clamp(56px, 8vh, 96px);
+  position: relative;
+  list-style: none;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 4vh, 58px);
+}
+
+/* the rail's spine - a pseudo-element, as an <ol> may only hold <li> - from
+   the first marker, fading out under the last row */
+.ex-rail::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--fs-label) / 2);
+  bottom: 0;
+  left: 50%;
+  width: var(--rail-width);
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(240, 235, 233, 0.16),
+    rgba(240, 235, 233, 0.16) 82%,
+    transparent
+  );
+}
+
+.ex-rail__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(36px, 6vw, 96px);
+}
+
+.ex-rail__step + .ex-rail__step {
+  margin-top: calc(-1 * var(--rail-overlap));
+}
+
+/* the step itself only carries the .is-in hook - its children animate */
+.ex-rail__step.io-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.ex-rail__step.is-in .ex-rail__node {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-rail__step:nth-of-type(even) .ex-rail__body {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+  padding-left: 0;
+  padding-right: clamp(8px, 2.4vw, 34px);
+  transform: translateX(-38px);
+}
+
+.ex-rail__step.is-in .ex-rail__body,
+.ex-rail__step:nth-of-type(even).is-in .ex-rail__body {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-rail__num {
+  margin: 0 0 12px;
+  color: var(--eyebrow-color);
+  font: 500 var(--fs-label) / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-label);
+}
+
+.ex-rail__name {
+  margin: 0 0 16px;
+  color: var(--light);
+  font: 500 clamp(25px, 2.7vw, 40px) / 1.12 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.ex-rail__copy {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--light-80);
+  font: 400 clamp(15px, 1.15vw, 17.5px) / 1.65 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.ex-rail__step:nth-of-type(even) .ex-rail__copy {
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-rail__body,
+  .ex-rail__node {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* === WHO WE ARE - the intro and the rail ===
+   The first section after the hero (client, 30.09: first who we are, then
+   what we do and for whom). The intro on the container edge, then five
+   rows - perspective, experience, approach, mission, commitment - on the
+   rail's spine down the middle (29.09), and the one link to About Us where
+   the spine ends. The rows are text only: the drawings were Our
+   Expertise's and went back to it (30.09).
+   One scene: the hero's navy land runs on into the section's top, the
+   facade photo the client chose for this band (9.09 and 14.09) fades in
+   behind the intro and out into the rail's near-black before the first
+   row, and the ground deepens under the rows to navy-deep, where Three
+   routes' torn edge and route line come in over it. */
+
+.whoweare {
+  /* from the band's navy to the eyebrow */
+  --whoweare-air: clamp(64px, 9vh, 112px);
+  --whoweare-top: var(--whoweare-air);
+  /* Three routes' top edge reaches up into the section's foot by the cut's
+     offset (--audience-cut-offset, 118-180px); the link to About Us stands
+     that much, and some air, above the section's end */
+  --whoweare-foot: calc(clamp(118px, 10vw, 180px) + clamp(56px, 8vh, 96px));
+  /* from the intro to the rail */
+  --whoweare-gap: clamp(48px, 7vh, 80px);
+  /* the photo's layer runs on this far under the rail's top, so its fade
+     out has room to be slow: it starts behind the lede's last lines and
+     has ended by the first row's text */
+  --whoweare-tail: 72px;
+  --whoweare-fade: calc(var(--whoweare-gap) + var(--whoweare-tail) + 120px);
+  /* The photo keeps the size and crop it had when it filled the whole band
+     with the three notes under the intro: that band was about 1.45 times
+     the intro's height on a desktop (1.85 on a phone, see compact). Blown
+     down to the intro alone it would show its light building edges at
+     the sides of the page. */
+  --whoweare-photo-k: 1.45;
+  position: relative;
+  /* over the hero's ridge, as the band is: on desktop the ridge hangs
+     below the band's foot, and its drop shadow laid a soft dark line
+     across the section's top */
+  z-index: 6;
+  padding: var(--whoweare-top) var(--container-x) var(--whoweare-foot);
+  /* the band's navy at the top, so the hero's land runs on into it; the
+     rail's ground under it, its glow on the right where the rows run,
+     deepening to navy-deep */
+  background:
+    radial-gradient(900px 540px at 78% 60%, rgba(255, 97, 44, 0.08), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, #0a0d18 30%, var(--navy-deep) 100%);
+  color: var(--light);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.whoweare__intro {
+  position: relative;
+  margin-bottom: var(--whoweare-gap);
+}
+
+/* The photo layer runs from the section's top edge to the rail, full
+   width, and on a little under it (--whoweare-tail). It rises out of the
+   hero's navy land slowly, from nothing at the section's top to full 240px
+   under the eyebrow's line (a quicker fade drew a line under the stats, a
+   window again), and fades out into the ground on one eased curve, no
+   corner in it: slowly from behind the lede's last lines, quickest in the
+   gap, slowly again to nothing under the rail's top. (The client, 19.10:
+   the two fades used to overlap on a desktop, and where they met the
+   photo stepped down at once from full to 82% - a straight edge across
+   the section above the rail.) The fade out starts where the fade in has
+   reached full, or lower. */
+.whoweare__bg {
+  --who-in: transparent 0, rgba(0, 0, 0, 0.1) calc(var(--whoweare-top) * 0.6), rgba(0, 0, 0, 0.4) calc(var(--whoweare-top) + 60px), rgba(0, 0, 0, 0.78) calc(var(--whoweare-top) + 150px), #000 calc(var(--whoweare-top) + 240px);
+  --who-out: max(var(--whoweare-top) + 240px, 100% - var(--whoweare-fade));
+  /* 1 - smoothstep, in eighths of the way from --who-out to the foot */
+  --who-fade-out:
+    #000 var(--who-out),
+    rgba(0, 0, 0, 0.957) calc(var(--who-out) + (100% - var(--who-out)) * 0.125),
+    rgba(0, 0, 0, 0.844) calc(var(--who-out) + (100% - var(--who-out)) * 0.25),
+    rgba(0, 0, 0, 0.684) calc(var(--who-out) + (100% - var(--who-out)) * 0.375),
+    rgba(0, 0, 0, 0.5) calc(var(--who-out) + (100% - var(--who-out)) * 0.5),
+    rgba(0, 0, 0, 0.316) calc(var(--who-out) + (100% - var(--who-out)) * 0.625),
+    rgba(0, 0, 0, 0.156) calc(var(--who-out) + (100% - var(--who-out)) * 0.75),
+    rgba(0, 0, 0, 0.043) calc(var(--who-out) + (100% - var(--who-out)) * 0.875),
+    transparent 100%;
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * var(--whoweare-top));
+  right: calc(-1 * var(--container-x));
+  bottom: calc(-1 * (var(--whoweare-gap) + var(--whoweare-tail)));
+  left: calc(-1 * var(--container-x));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, var(--who-in), var(--who-fade-out));
+  mask-image: linear-gradient(180deg, var(--who-in), var(--who-fade-out));
+}
+
+/* the photo and its wash as they were, at the band's old size (the
+   layer less its tail) */
+.whoweare__bg img,
+.whoweare__wash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc((100% - var(--whoweare-tail)) * var(--whoweare-photo-k));
+}
+
+/* A close-up of facade mullions, pre-toned to the navy ramp - no tower
+   silhouette or sky edge (client, 9.09 and 14.09). */
+.whoweare__bg img {
+  object-fit: cover;
+  opacity: 1;
+}
+
+/* The client's review (10.10): the facade a touch lighter and warmer on
+   the navy - the wash a little thinner, the orange light on the left a
+   little stronger, a violet glow on the right where the mullions show.
+   The lede keeps over 5:1 against the brightest of it. */
+.whoweare__wash {
+  background:
+    radial-gradient(900px 560px at 18% 8%, rgba(255, 97, 44, 0.17), transparent 70%),
+    radial-gradient(1100px 640px at 84% 28%, rgba(128, 135, 173, 0.12), transparent 72%),
+    linear-gradient(180deg, rgba(22, 24, 34, 0.84) 0%, rgba(22, 24, 34, 0.74) 46%, rgba(10, 13, 24, 0.97) 90%, #0a0d18 100%);
+}
+
+/* on the container edge, where the hero and every section start; the
+   measure is capped, the edge is not moved. The rail under it keeps its
+   own centred column, spine on the page's axis. */
+.whoweare__head {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0;
+}
+
+.whoweare__eyebrow {
+  margin: 0 0 18px;
+  color: var(--eyebrow-color);
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.whoweare__title {
+  margin: 0 0 var(--head-lede-gap);
+  color: var(--light);
+  font: 500 clamp(30px, 3.8vw, 50px) / 1.08 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.whoweare__lede {
+  margin: 0;
+  color: var(--light-80);
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.62 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* Without script nothing reveals: the intro, the rows, their markers and
+   the link would stay invisible, and Our Expertise's drawings undrawn.
+   They are simply shown, as reduced motion shows them - and with its
+   !important, as the rows' start offsets are set per row and per width
+   (the even rows' compact rise outranks a plain selector here). */
+@media (scripting: none) {
+  .page--home .whoweare [data-reveal],
+  .page--home .whoweare .io-reveal,
+  .page--home .whoweare .ex-rail__body,
+  .page--home .whoweare .ex-rail__node {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* === end WHO WE ARE === */
+
+/* concrete fins behind the expertise cards (21 Dec 2026) */
+.home-expertise__bg {
+  --hx-bg-h: 1290px;
+  position: absolute;
+  inset: var(--hx-under) 0 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-expertise__bg img {
+  display: block;
+  width: 100%;
+  /* fixed height, so the fins do not grow when a card opens (21 Dec 2026) */
+  height: var(--hx-bg-h);
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: saturate(0.6);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 36%, transparent 56%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 36%, transparent 56%);
+}
+
+.home-expertise__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hx-bg-h);
+  background:
+    radial-gradient(55% 46% at 84% 34%, rgba(255, 97, 44, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(22, 24, 34, 0.95) 0%, rgba(20, 22, 32, 0.86) 26%, rgba(16, 19, 28, 0.84) 50%, rgba(10, 13, 22, 0.92) 78%, transparent 100%);
+}
+
+@media (max-width: 1279px) {
+  .home-expertise__bg {
+    --hx-bg-h: 1490px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-expertise__bg {
+    --hx-bg-h: 1380px;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-expertise__bg {
+    --hx-bg-h: 2020px;
+  }
+}
+
+/* === CLIENT MARKS on Home ===
+   About Us' carousel (CLIENT MARKS, above) closes Home as well: with
+   About Us set aside for now, the client asked for the clients at the
+   foot of Home (6.10). The component is About's as it is; About keeps it
+   unchanged. Home gives it its ground and restates the pieces About
+   scopes to its own page: the compact sizes and the still row (see
+   "Client marks (<=1023px)").
+   The ground is navy-deep from edge to edge, where About gives the row a
+   band of navy of its own: Our Expertise ends on navy-deep and the closing
+   band starts on it, so the three run on as one ground, with no seam. */
+.page--home .clients {
+  background: var(--navy-deep);
+}
+
+/* Who We Work With heading centred, ?clients=left or right moves it (21 Dec 2026) */
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__head {
+  margin-inline: auto;
+  text-align: center;
+}
+
+:root[data-clients="right"] .page--home .clients__head {
+  margin-left: auto;
+  text-align: right;
+}
+
+:root:not([data-clients="left"]):not([data-clients="right"]) .page--home .clients__lede {
+  margin-inline: auto;
+}
+
+:root[data-clients="right"] .page--home .clients__lede {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+:root:not([data-clients="left"]) .page--home .clients__lede {
+  text-wrap: balance;
+}
+
+/* the counterweight is a wide screen's: on a phone the right-set head
+   reads as ragged, so it stays on the left there */
+@media (max-width: 767px) {
+  :root[data-clients="right"] .page--home .clients__head {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  :root[data-clients="right"] .page--home .clients__lede {
+    margin-left: 0;
+  }
+}
+
+/* without script the head would never reveal: it is shown, as reduced
+   motion shows it */
+@media (scripting: none) {
+  .page--home .clients [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  :root[data-titles] .audience-intro__title {
+    font-size: calc(var(--title-scale) * var(--fs-display));
+  }
+}
+
+@media (max-width: 1023px) {
+
+  :root[data-titles] .audience-intro__title {
+    font-size: calc(var(--title-scale) * clamp(40px, 30px + 2.6vw, 56px));
+  }
+}
+
+/* phones on their side: each hero's headline is fitted to the one short
+   screen */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  :root[data-titles] .page--home .hero-title {
+    font-size: calc(var(--title-scale) * min(var(--m-h1), 36px));
+  }
+
+  :root[data-titles] .page--home .audience-intro__title {
+    font-size: calc(var(--title-scale) * 36px);
+  }
+}
+@media (min-width: 1024px) and (any-pointer: coarse) {
+
+  .page--home .preview__toggle::after {
+    inset: -4px;
+  }
+}
+@media (max-width: 1023px) {
+
+  /* The hero glows are gradients that are already soft: a blur on top is
+     an offscreen pass over a large area of the first screen - about 1.1M
+     device pixels for the sun on a 3x phone - for nothing you can see.
+     Each fades out inside its own box instead (closest-side), in the
+     colours saturate(0.72) used to give it. */
+  .hero-glow__sun {
+    filter: none;
+    background: radial-gradient(closest-side at 48% 44%, rgba(231, 164, 121, 0.92), rgba(181, 102, 70, 0.7) 50%, rgba(123, 70, 50, 0.38) 76%, rgba(76, 41, 32, 0.16) 90%, transparent);
+  }
+
+  .hero-glow__haze {
+    filter: none;
+    background: radial-gradient(closest-side, rgba(48, 84, 122, 0.28), rgba(48, 84, 122, 0.2) 55%, transparent);
+  }
+
+  /* nothing pins: the pieces that are sticky on desktop go back in flow */
+  .audience-intro__grid {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* ---------- compact: the home hero ----------
+   On desktop the stats stand at the hero's foot on the photo and their
+   notes surface on the navy land once the scroll has carried the scene up.
+   Nothing scrolls the scene here, so the hero is laid out in that scrolled
+   order, in the flow: the copy on the sky, the ridge with its climbers and
+   trail under it, and the stats on the land the ridge's navy runs into -
+   figures, labels and notes on solid ground, never on the sunset.
+
+   Three grid rows: the copy (tall enough on a tall screen that the land
+   starts at the fold), the ridge, the stats. The photo and its glow are
+   placed on rows 1-2 only (grid lines, not measurements) and the ridge
+   sinks its solid foot into row 3, so the photo always ends behind the
+   silhouette: no straight cut, no flat strip between photo and crest. The
+   band under the hero starts on the same navy, low enough that its truss
+   window stays clear of the notes.
+
+   The ridge art is drawn at the hero's full width - 2000x850, so it is
+   42.5vw tall - rather than 104% of a box that bleeds 2% past each side:
+   the bleed was for the parallax, which is off, and the trail overlay is
+   sized to the art, so it no longer reaches past the screen either. */
+@media (max-width: 1023px) {
+  .page--home .hero {
+    --hero-pad-top: var(--m-hero-top);
+    --hero-pad-bottom: clamp(32px, 8vw, 64px);
+    --ridge-art-h: 42.5vw;
+    --ridge-gap: clamp(16px, 6vw, 48px);
+    /* how deep the land reaches into the ridge's solid foot: the trail is
+       at most 61.4% down the art (its left end), and the figures keep 28px
+       clear of it */
+    --ridge-sink: max(0px, 16.5vw - 28px);
+    grid-template-rows:
+      minmax(calc(100svh - var(--hero-pad-top) - var(--ridge-gap) - var(--ridge-art-h) + var(--ridge-sink)), auto)
+      auto
+      auto;
+    min-height: 0;
+    padding: var(--hero-pad-top) var(--container-x) var(--hero-pad-bottom);
+  }
+
+  .page--home .hero-media,
+  .page--home .hero-glow {
+    grid-row: auto / 3;
+  }
+
+  /* the photo's lit valley sits behind the crest, not at the foot of the
+     box, where the picture is dark foreground rock */
+  .page--home .hero-bg {
+    top: -10%;
+    height: 150%;
+  }
+
+  .page--home .hero-content {
+    grid-row: 1;
+  }
+
+  /* one tracked line of capitals: balanced, so the last word never sits
+     alone on a narrow phone; 16px over the headline, as on every hero.
+     On a phone it breaks in two ("let's make the most / at every stage"),
+     and the two lines get room between them (the team, 10.12): at the
+     shared 1.1 they read as one cramped block. The extra half-leading
+     over the first line and under the last is taken back from the
+     margins, so only the gap between the lines grows. */
+  .page--home .hero-content .eyebrow {
+    margin-top: -0.35em;
+    margin-bottom: calc(var(--eyebrow-gap) - 0.35em);
+    font-size: var(--m-label);
+    line-height: 1.8;
+    text-wrap: balance;
+  }
+
+  /* the headline is on the shared scale like every other page's h1: the
+     old <=720px clamp (9.6vw) made it jump from 46px to 30px at 721px, so
+     a tablet showed a smaller headline than a phone */
+  .page--home .hero-title {
+    font-size: var(--m-h1);
+    line-height: 1.08;
+  }
+
+  .page--home .hero-ridges {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    grid-row: 2;
+    margin: var(--ridge-gap) calc(-1 * var(--container-x)) calc(-1 * var(--ridge-sink));
+    transform: none;
+  }
+
+  .page--home .hero-ridges__img {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* the glow behind the climbers is sized from them (5.6x) and centred just
+     right of them, which put its right edge past the screen */
+  .page--home .hero-climbers-sun {
+    max-width: 50vw;
+  }
+
+  .page--home .hero-stats {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    grid-row: 3;
+    align-self: start;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px clamp(16px, 2.6vw, 28px);
+    margin: 0;
+  }
+
+  /* the land: the ridge's own navy, from its foot to the band below */
+  .page--home .hero-stats::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: calc(-1 * var(--container-x));
+    bottom: calc(-1 * var(--hero-pad-bottom));
+    left: calc(-1 * var(--container-x));
+    background: var(--navy);
+  }
+
+  .page--home .hero-stat strong {
+    font-size: clamp(30px, 3.9vw, 34px);
+    white-space: nowrap;
+  }
+
+  .page--home .hero-stat span {
+    font-size: var(--m-label);
+  }
+
+  .page--home .hero-stat__copy {
+    position: static;
+    max-width: 30ch;
+    margin: 4px auto 0;
+    color: rgba(240, 235, 233, 0.7);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* the notes stand in the stats' own flow here, above the hero's foot,
+     and the ridge holds still with the stats' land run down to the foot:
+     the band is only the 2px seam cover, Who we are's air does the rest */
+  .page--home .ridge-edge {
+    --edge-tuck: 2px;
+    --edge-notes: 0px;
+  }
+}
+
+/* figures, labels and notes line up across a row whatever each label's
+   wrap: each stat's three parts share the row's tracks */
+@supports (grid-template-rows: subgrid) {
+  @media (max-width: 1023px) {
+    .page--home .hero-stat {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 10px;
+      justify-items: center;
+      align-items: start;
+      align-content: start;
+    }
+  }
+}
+
+/* A phone, or any screen on its side: the photo is anchored to the ridge
+   rather than to the top of the hero, and sized by the width, so its sky
+   runs dark behind the copy and its lit valley sits just above the crest,
+   with the climbers against it - however tall the copy wraps. The copy
+   ends at least 0.4 of the picture above the crest (where the sky turns
+   bright), so the ridge comes down further on short screens; above the
+   picture's faded top edge is the hero's own navy. (A landscape tablet
+   anchored at the top put the tagline and the button on the bright band
+   of sky once the headline grew to the h1 size: 3.1:1.) */
+@media (max-width: 767px), (max-width: 1023px) and (orientation: landscape) {
+  .page--home .hero {
+    --photo-h: min(210vw, 800px);
+    --ridge-gap: max(clamp(16px, 6vw, 48px), 0.4 * var(--photo-h) + 16px - 21.25vw);
+  }
+
+  .page--home .hero-bg {
+    top: auto;
+    bottom: calc(0.5 * var(--ridge-art-h) - var(--ridge-sink) - 0.38 * var(--photo-h));
+    width: 100%;
+    max-width: none;
+    height: var(--photo-h);
+    /* the middle of the photograph, mirrored as before 3.12: the misty
+       ranges alone (3.12) read as no photograph at all (the team, 10.12),
+       the lit peaks at the right edge drew the eye from the copy */
+    object-position: 50% 50%;
+    transform: scaleX(-1);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%);
+    mask-image: linear-gradient(180deg, transparent, #000 18%);
+  }
+
+  /* No added glow on a phone (the team, 14.12): the low sun laid a
+     yellowish halo over the ranges and the pulse behind the climbers
+     brightened them further; the photograph keeps its own light, in the
+     colours of the desktop hero. */
+  .page--home .hero-glow__sun,
+  .page--home .hero-climbers-sun {
+    display: none;
+  }
+}
+
+/* On its side the picture is drawn at its own proportions rather than up
+   to 800px tall: the copy keeps 0.4 of the picture between it and the
+   crest, so a taller picture pushed the ridge a screen of empty sky down. */
+@media (max-width: 1023px) and (orientation: landscape) {
+  .page--home .hero {
+    --photo-h: calc(100vw * 1696 / 2496);
+  }
+}
+
+/* A phone on its side has one short screen for the copy: the headline is
+   capped and the stack tightens, so "Choose your path" is on the first
+   screen and the ridge arrives just under the fold. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--home .hero {
+    --hero-pad-top: calc(var(--nav-height) + clamp(12px, 8svh - 12px, 20px));
+  }
+
+  .page--home .hero-content .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .page--home .hero-title {
+    font-size: min(var(--m-h1), 36px);
+  }
+
+  .page--home .hero-tagline {
+    margin-top: 14px;
+  }
+
+  .page--home .primary-cta {
+    margin-top: 22px;
+  }
+}
+
+/* From 861px the checkpoints on the ridge drop their dotted leaders to the
+   stats, as on desktop. The checkpoints climb with the route - 0.2, 0.425,
+   0.64 and 0.85 of the art - while four even columns centre on 1/8, 3/8,
+   5/8 and 7/8, so the first two leaders hung in the gaps beside their
+   figures. Starting the columns 6% in puts every leader on its figure,
+   within 20px of its centre. */
+@media (min-width: 861px) and (max-width: 1023px) {
+  .page--home .hero-stats {
+    padding-left: 6%;
+  }
+}
+
+@media (max-width: 767px) {
+  .page--home .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+
+  .page--home .hero-stat strong {
+    font-size: clamp(26px, 16px + 3.2vw, 30px);
+  }
+}
+
+/* two columns under 375px squeeze each note to seven lines: one column
+   reads in three */
+@media (max-width: 374px) {
+  .page--home .hero-stats {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  /* "for Growth, Funding," no longer fits a line: the three set lines give
+     way to one balanced paragraph rather than leave "Funding," alone */
+  .page--home .hero-title span {
+    display: inline;
+  }
+}
+@media (max-width: 1023px) {
+
+  /* the glows hold still and scroll with the section, not the viewport */
+  .audience-intro::before {
+    background:
+      radial-gradient(560px 420px at 50% 6%, rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.18), transparent 70%),
+      radial-gradient(520px 460px at 88% 48%, rgb(var(--audience-r2) var(--audience-g2) var(--audience-b2) / 0.1), transparent 72%),
+      linear-gradient(180deg, #070912 0%, #161822 100%);
+    background-attachment: scroll;
+  }
+
+  .audience-intro__grid {
+    row-gap: 0;
+  }
+
+  .audience-intro__head {
+    width: 100%;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  /* the head's ring and line start the route on desktop; here the route
+     starts under the lede, where the cards begin */
+  .audience-intro__head::before,
+  .audience-intro__head::after {
+    content: none;
+  }
+
+  .audience-intro__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+    font-size: var(--m-label);
+  }
+
+  .audience-intro__title {
+    margin-bottom: 20px;
+    font-size: clamp(40px, 30px + 2.6vw, 56px);
+    line-height: 0.98;
+  }
+
+  /* the lede's rule stood 28px left of the route that starts under it, two
+     verticals that almost met; the lede sits on the title's edge instead
+     and the route starts on its own ring, over the cards' markers */
+  .audience-intro__lede {
+    max-width: 34em;
+    padding: 0;
+    border-left: 0;
+    font-size: var(--m-lede);
+  }
+
+  .audience-col {
+    gap: 0;
+  }
+
+  .audience-col__connector,
+  .audience-col--founders .audience-col__connector,
+  .audience-col--companies .audience-col__connector,
+  .audience-col--investors .audience-col__connector {
+    z-index: 3;
+    min-height: 0;
+    height: 44px;
+  }
+
+  .audience-col--founders .audience-col__connector {
+    height: 64px;
+  }
+
+  .audience-col__connector::before {
+    top: 0;
+    left: var(--route-x);
+  }
+
+  .audience-col__trail-marker {
+    display: none;
+  }
+
+  .audience-col__card-marker {
+    left: var(--route-x);
+  }
+
+  .audience-col--founders .audience-col__connector::before {
+    top: calc(12px + var(--ring-size));
+  }
+
+  .audience-intro .preview[data-audience-card] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head chart"
+      "copy copy"
+      "list list"
+      "cta cta";
+    align-items: start;
+    gap: 0 16px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 26px 22px 24px;
+    overflow: visible;
+    background:
+      radial-gradient(340px 240px at 100% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 72%),
+      linear-gradient(180deg, rgba(240, 235, 233, 0.07), rgba(240, 235, 233, 0.02));
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 26px 60px -34px rgba(4, 6, 12, 0.8);
+    transition: none;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__chart {
+    grid-area: chart;
+    align-self: center;
+    width: clamp(72px, 22vw, 108px);
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 1;
+    transition: none;
+  }
+
+  .audience-intro .preview__chart::after {
+    content: none;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__route {
+    width: 100%;
+    max-height: none;
+    margin: 0;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__head {
+    grid-area: head;
+    gap: 6px;
+    margin: 0;
+    align-items: flex-start;
+    text-align: left;
+    transform: none;
+    transition: none;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__num {
+    font-size: var(--m-label);
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__name {
+    max-width: none;
+    font-size: clamp(27px, 22px + 1.2vw, 32px);
+    line-height: 1.08;
+    white-space: normal;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__hint {
+    display: block;
+    opacity: 1;
+    font-size: 15px;
+    transition: none;
+  }
+
+  .audience-intro .preview__toggle {
+    display: none;
+  }
+
+  /* the body's three parts join the card's own grid */
+  .audience-intro .preview[data-audience-card] .preview__body {
+    display: contents;
+    opacity: 1;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__body > * {
+    min-height: auto;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__copy {
+    grid-area: copy;
+    max-width: var(--m-measure);
+    margin: 20px 0 0;
+    color: rgba(240, 235, 233, 0.84);
+    font-size: var(--m-body);
+    line-height: 1.6;
+    transition: none;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__list {
+    grid-area: list;
+    align-self: start;
+    gap: 10px;
+    max-height: none;
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top-color: color-mix(in srgb, var(--accent) 42%, rgba(240, 235, 233, 0.12));
+    overflow: visible;
+    transition: none;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__list li {
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* the dash sits on the middle of the first line */
+  .audience-intro .preview[data-audience-card] .preview__list li::before {
+    top: 11px;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__cta {
+    grid-area: cta;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 26px;
+    padding: 14px 18px;
+    border: 1px solid var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 78%, rgba(255, 255, 255, 0.2));
+    border-radius: 999px;
+    background: var(--accent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #f0ebe9 8%), color-mix(in srgb, var(--accent) 82%, #070912 18%));
+    box-shadow:
+      0 16px 34px -24px var(--accent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #070912;
+    font-size: var(--m-label);
+    letter-spacing: 0.18em;
+    transition:
+      color 240ms ease,
+      background 240ms ease,
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__cta:hover {
+    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 86%, #fff 14%);
+    background: var(--accent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff 18%), color-mix(in srgb, var(--accent) 90%, #070912 10%));
+    box-shadow:
+      0 20px 40px -22px var(--accent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    color: #070912;
+    transform: translateY(-2px);
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__cta:focus-visible {
+    outline: 2px solid var(--light);
+    outline: 2px solid color-mix(in srgb, var(--accent) 62%, #fff 38%);
+    outline-offset: 4px;
+  }
+}
+@media (max-width: 374px) {
+
+  .audience-intro .preview[data-audience-card] {
+    padding-inline: 16px;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__cta {
+    gap: 8px;
+    padding-inline: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+
+  .audience-col__connector,
+  .audience-col--founders .audience-col__connector,
+  .audience-col--companies .audience-col__connector,
+  .audience-col--investors .audience-col__connector {
+    height: 52px;
+  }
+
+  .audience-col--founders .audience-col__connector {
+    height: 72px;
+  }
+
+  .audience-intro .preview[data-audience-card] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head chart"
+      "copy list"
+      "cta cta";
+    column-gap: clamp(28px, 5vw, 56px);
+    padding: 32px;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__chart {
+    justify-self: end;
+    width: 128px;
+  }
+
+  /* side by side, the copy and the list start on one line: the list's
+     rule stood level with the copy's first line on its left, and its own
+     first item started 20px under it */
+  .audience-intro .preview[data-audience-card] .preview__list {
+    margin-top: 20px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .audience-intro .preview[data-audience-card] .preview__cta {
+    justify-self: start;
+    width: auto;
+    margin-top: 30px;
+    padding-inline: 28px;
+  }
+}
+
+/* === Three routes on a phone or tablet: folded cards (16.11) ===
+   The team's ask: each card folded to its number, name and line, with its
+   drawing and a "+" that opens the copy, the list and the link (script.js
+   folds them and sets .is-folding; without it the three stay open). The
+   "+" is a 44px ring in the route's colour, a minus once open; a tap
+   anywhere on a folded card opens it as well. */
+@media (max-width: 1023px) {
+  .audience-intro .is-folding .preview[data-audience-card] {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "head chart toggle"
+      "copy copy copy"
+      "list list list"
+      "cta cta cta";
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card]:not(.is-expanded) {
+    cursor: pointer;
+  }
+
+  /* a phone: the drawing a little smaller beside the ring, so the line
+     under the name keeps to two lines */
+  .audience-intro .is-folding .preview[data-audience-card] .preview__chart {
+    width: clamp(56px, 17vw, 84px);
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card]:not(.is-expanded) .preview__body {
+    display: none;
+  }
+
+  .audience-intro .is-folding .preview__toggle {
+    position: static;
+    grid-area: toggle;
+    align-self: center;
+    display: grid;
+    place-content: center;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 50%;
+    background: rgba(8, 11, 19, 0.28);
+    color: var(--accent);
+    transform: none;
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card].is-expanded .preview__toggle {
+    border-color: var(--accent);
+    color: var(--light);
+  }
+
+  .audience-intro .is-folding .preview__toggle:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+
+  .audience-intro .is-folding .preview__toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .audience-intro .is-folding .preview[data-audience-card] .preview__chart {
+    width: 128px;
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head chart toggle"
+      "copy list list"
+      "cta cta cta";
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .audience-intro .is-folding .preview[data-audience-card].is-expanded .preview__body > * {
+    animation: route-open 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card].is-expanded .preview__list {
+    animation-delay: 60ms;
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card].is-expanded .preview__cta {
+    animation-delay: 120ms;
+  }
+}
+/* === end Three routes folded cards === */
+
+/* card height slide below 1024px (21 Dec 2026) */
+@media (max-width: 1023px) {
+  .audience-intro .preview[data-audience-card].is-sizing {
+    overflow: clip;
+    transition:
+      height 420ms var(--ease-out),
+      padding 420ms var(--ease-out),
+      border-color 320ms ease,
+      background 320ms ease,
+      box-shadow 420ms ease;
+  }
+
+  .audience-intro .is-folding .preview[data-audience-card].is-closing:not(.is-expanded) .preview__body {
+    display: contents;
+  }
+
+  .audience-intro .preview[data-audience-card].is-closing .preview__body > * {
+    opacity: 0;
+    animation: none;
+    transition: opacity 200ms ease;
+  }
+
+  /* no blue tap flash on mobile (21 Dec 2026) */
+  .audience-intro .is-folding .preview[data-audience-card] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* A laptop under 1181px stacks the three cards full width (the scroll
+   still opens one at a time), so the route runs as it does on a tablet:
+   down the left of the stack on the cards' text edge, from the open ring
+   under the lede, a short dotted leader to the lit marker on each card's
+   top edge. On the stage above 1180px each connector drops from the torn
+   edge into its own column; here that drop ran down the middle of the
+   page, through the lede and the open card's chart, copy, list and link.
+   The head's own line and the lede's rule stand down as on a tablet, so
+   the route is the one vertical on the head's left. */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .audience-intro {
+    /* the cards' padding (their text edge), through the marker centre */
+    --route-x: calc(clamp(22px, 2.4vw, 34px) + var(--marker-size) / 2);
+  }
+
+  .audience-intro__grid {
+    row-gap: 0;
+  }
+
+  /* the head no longer reaches into the gutter for its line */
+  .audience-intro__head {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .audience-intro__head::before,
+  .audience-intro__head::after {
+    content: none;
+  }
+
+  .audience-intro__lede {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .audience-col__connector,
+  .audience-col--founders .audience-col__connector,
+  .audience-col--companies .audience-col__connector,
+  .audience-col--investors .audience-col__connector {
+    z-index: 3;
+    min-height: 0;
+    height: 52px;
+  }
+
+  .audience-col--founders .audience-col__connector {
+    height: 72px;
+  }
+
+  .audience-col__connector::before {
+    top: 0;
+    left: var(--route-x);
+  }
+
+  .audience-col__trail-marker {
+    display: none;
+  }
+
+  .audience-col__card-marker {
+    left: var(--route-x);
+  }
+
+  .audience-col--founders .audience-col__connector::before {
+    top: calc(12px + var(--ring-size));
+  }
+}
+
+/* Desktop with scripting off. The markup no longer folds the Companies and
+   Investors bodies with a static inert (see above); on desktop the script
+   sets inert on whichever cards the scroll folds. With no script at all
+   the folded bodies are hidden instead, so their invisible links stay out
+   of the Tab order as before. With the script this never applies. */
+@media (min-width: 1024px) and (scripting: none) {
+  .preview:not(.is-expanded) .preview__body {
+    visibility: hidden;
+  }
+}
+
+/* ---------- compact: touch and less motion ---------- */
+@media (max-width: 1023px) and (hover: none) {
+  .audience-intro .preview[data-audience-card] .preview__cta:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   MOBILE & TABLET (<=1023px) — PAGES
+   Page-by-page compositions on top of the foundation above. Every rule
+   sits inside a max-width 1023px (or narrower) query and is scoped to its
+   page class, so desktop (1024px and up) is untouched - apart from the
+   home hero in a window that stands upright (portrait, 1024px and up),
+   which a landscape desktop never matches.
+   ============================================================ */
+
+/* ---------- Home (index.html) ---------- */
+
+/* ===== HOME (index) — MOBILE & TABLET (<=1023px) ===== */
+/* The home page's own sections under 1024px: the hero's copy, trail and
+   stats, the truss band under it, Three routes' spacing and charts, Who we
+   are, and the Our Expertise rail. Everything is scoped to .page--home and
+   sits inside a max-width: 1023px query (or a narrower one), so neither
+   another page nor the desktop can see it - except the hero's fix for an
+   upright window 1024px and up, at the end, which only a portrait window
+   matches. The shared pieces - bar, menu,
+   closing band, footer, the compact hero grid and the open route cards -
+   are the foundation's; this only refines them for this page.
+
+   Tiers as in the foundation: compact <=1023 | tablet 768-1023 |
+   phone <=767 | small phone <=374 | short landscape (560px wide and up,
+   <=500px tall). The expertise rail and the route cards switch to two
+   columns at 640px, so a phone on its side reads like a small tablet. */
+
+/* ---------- hero: copy ---------- */
+@media (max-width: 1023px) {
+  /* the tagline is the hero's lede: it follows the shared lede size
+     rather than the desktop's 15px, which read as a caption under an h1
+     of 34-48px */
+  .page--home .hero-tagline {
+    max-width: 30em;
+    margin-top: 18px;
+    font-size: var(--m-lede);
+    line-height: var(--lh-lead);
+    text-wrap: balance;
+  }
+
+  /* the tagline and the button keep every hero's steps (18px, 28px) */
+  .page--home .primary-cta {
+    min-height: var(--m-pill-h);
+    margin-top: 28px;
+    padding: 0 22px 0 26px;
+  }
+}
+
+/* A phone held upright: the picture is sized by the screen's height as
+   well as its width. The foundation draws it min(210vw, 800px) tall and
+   keeps 0.4 of it between the copy and the crest (the sky there is dark
+   enough for the copy); on a 667px screen - an iPhone SE, or any phone in
+   Safari with its bars showing (100svh ~ 660px) - that put the ridge, the
+   climbers and the trail a screen down, under empty sky. Tied to the
+   small viewport it ends at 165vw, so the whole scene - copy, sunset,
+   ridge, climbers and trail - is the first screen from ~660px tall, with
+   the copy still on the dark sky; tall phones keep the foundation's size. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .page--home .hero {
+    --photo-h: min(210vw, 800px, max(165vw, 100svh - 60px));
+  }
+}
+
+/* A phone held upright frames the scene closer (the review, 16.10, after
+   the coming soon page: the climbers were ants, about 40px wide). The
+   ridge art is drawn 1.7 times the width, cut so the climbers (64% across
+   the art) stand 60% across the screen - about 70px wide now, with the
+   trail and three of its four markers in view; the script places the
+   climbers, the trail and the markers on the art wherever it is drawn.
+   The peaks behind come 1.3 times closer, grown from the photo's foot so
+   the crest stays where it was. The gap above the scene is the
+   foundation's, so the copy keeps its dark sky (glyphs 6.7:1 and up,
+   the button's label included). */
+@media (max-width: 767px) and (orientation: portrait) {
+  .page--home .hero {
+    --ridge-art-h: calc(42.5vw * 1.7);
+    --ridge-sink: max(0px, 16.5vw * 1.7 - 28px);
+  }
+
+  .page--home .hero-ridges__img {
+    width: 170%;
+    max-width: none;
+    margin-left: calc(60% - 0.639 * 170%);
+  }
+}
+
+/* The mirror and the closer framing are where the photo stands, not
+   motion, so less motion keeps them (its general rule stills every hero
+   layer with transform: none, which on a phone showed the photo unmirrored
+   and at the old size). */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce),
+  (max-width: 1023px) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
+  .page--home .hero-bg {
+    transform: scaleX(-1) !important;
+  }
+}
+
+/* ---------- hero: trail checkpoints ----------
+   The four checkpoints are the route's markers: they stay on the trail
+   at every width. On a tablet each still drops its dotted leader to its
+   figure (768-860 had lost both). A phone stacks the stats two by two, so
+   the markers ride the trail without leaders. */
+@media (max-width: 1023px) {
+  .page--home .hero-trail-points {
+    display: block;
+  }
+}
+
+/* The checkpoints climb with the route - 0.2, 0.425, 0.64 and 0.85 of the
+   width - so they sit a little right of four even columns. The
+   foundation's 6% left inset (from 861px) put every leader on its figure
+   but pushed the row off-centre, with EU · US · UK against the right
+   gutter. The row is balanced instead, as on desktop: 3.5% in on both
+   sides is the inset where every leader still lands on its figure, 16-38px
+   right of its centre (desktop at 1024 is 13-41px). Where a column is
+   narrower than BUSINESSES SCALED (14em, up to ~860px) a label may reach
+   into the gaps beside it, never past that width: that phrase keeps one
+   line, as on desktop, and two neighbouring labels never both widen into
+   one gap and run together. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page--home .hero-trail__leader {
+    display: inline;
+  }
+
+  .page--home .hero-stats {
+    padding-right: 3.5%;
+    padding-left: 3.5%;
+  }
+
+  .page--home .hero-stat span {
+    max-width: max(100%, 14em);
+    margin-inline: calc(clamp(16px, 2.6vw, 28px) / -2 + 2px);
+  }
+}
+
+/* on a ridge a phone wide the desktop's 11px markers outweigh the climbers
+   they stand beside; the same recipe at 9px */
+@media (max-width: 767px) {
+  .page--home .hero-trail__leader {
+    display: none;
+  }
+
+  .page--home .hero-trail-points {
+    --marker-size: 9px;
+    --marker-shadow:
+      0 0 0 3px var(--marker-ring),
+      0 0 11px var(--marker-halo),
+      0 0 22px var(--marker-aura);
+  }
+}
+
+/* each note is a few centred lines under its figure: balanced, so none
+   ends on a lone word ("UK."). The units the balance must not split are
+   tied in the markup: "Series&nbsp;C", "US&nbsp;law&nbsp;—". */
+@media (max-width: 1023px) {
+  .page--home .hero-stat__copy {
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Home hero figures on a phone: in rows ----------
+   The review (16.10) found the four figures and their notes hard to read
+   on a phone; of the two layouts drawn then, the team kept the rows
+   (16.11, the 2x2 grid and the grid crossed by dotted rules removed):
+   each figure a row - the figure and its label on the left, the note
+   beside them, all set left - under the desktop's dotted leader line
+   (rgba(255, 168, 110, 0.42), 2px dashes 4px apart). */
+@media (max-width: 767px) {
+  .page--home .hero-stats {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  /* the four rows share their two columns, so the notes start on one line
+     down the list whatever each label's longest word */
+  @supports (grid-template-columns: subgrid) {
+    .page--home .hero-stats {
+      grid-template-columns: minmax(min-content, 0.85fr) minmax(0, 1.15fr);
+      column-gap: 20px;
+    }
+
+    .page--home .hero-stats > .hero-stat {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+  }
+
+  .page--home .hero-stat {
+    position: relative;
+    display: grid;
+    grid-row: auto;
+    /* never narrower than its figure: if the web font fails, the wider
+       fallback still leaves "EU · US · UK" clear of its note */
+    grid-template-columns: minmax(min-content, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: start;
+    justify-items: start;
+    gap: 6px 20px;
+    padding: 22px 0;
+    text-align: left;
+  }
+
+  .page--home .hero-stat strong {
+    grid-area: 1 / 1;
+  }
+
+  .page--home .hero-stat span {
+    grid-area: 2 / 1;
+  }
+
+  .page--home .hero-stat__copy {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+    text-wrap: pretty;
+  }
+
+  .page--home .hero-stat + .hero-stat::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, rgba(255, 168, 110, 0.42) 0 2px, transparent 2px 6px);
+  }
+}
+
+@media (max-width: 374px) {
+  /* "EU · US · UK" outgrows the left column: the note goes under its
+     figure, still set left */
+  .page--home .hero-stats,
+  .page--home .hero-stats > .hero-stat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .page--home .hero-stat__copy {
+    grid-area: 3 / 1;
+    margin-top: 6px;
+  }
+}
+
+/* ---------- Three routes: room against the edges ---------- */
+@media (max-width: 1023px) {
+  /* the route edge above falls to its low point at the left, right over
+     the eyebrow; the head starts a clear step under it, and the last card
+     ends well above the torn edge's spike on the right */
+  .page--home .audience-intro {
+    padding-top: min(calc(var(--m-section) + 16px), 100px);
+    padding-bottom: calc(var(--m-section) + 72px);
+  }
+
+  /* the charts are drawn at a third of their viewBox: hairlines stay
+     hairlines (1px) and the route keeps its 2px weight */
+  .page--home .preview__route line,
+  .page--home .preview__route path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* ...and its start, stop and end markers grow with it, or at a third of
+     their size (2.6-3.4px) they barely outweigh the 2px line and the route
+     reads as a line with a blunt end: at 1.75x they are 4-10px across on
+     a phone, 2-5 times the line, a clear point at each end as on desktop */
+  .page--home .preview__route circle,
+  .page--home .preview__route rect {
+    transform: scale(1.75);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+/* the tablet chart is drawn larger (128px): the markers need less help */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page--home .preview__route circle,
+  .page--home .preview__route rect {
+    transform: scale(1.4);
+  }
+}
+
+/* A phone on its side: "Choose your path" lands here with one short
+   screen under the bar. The tablet-tall padding (100px) and the three set
+   lines at 47-54px filled it with the head alone - no lede end, no card.
+   A slimmer step under the edge (its low point is ~145px above the
+   eyebrow at 667px, so there is room), the title at the landscape hero
+   h1's 36px, a tighter head and a shorter first leader put the eyebrow,
+   title, lede, the route's start ring and the top of card 01 on that one
+   screen. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--home .audience-intro {
+    padding-top: 32px;
+  }
+
+  .page--home .audience-intro__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .page--home .audience-intro__title {
+    margin-bottom: 14px;
+    font-size: 36px;
+  }
+
+  .page--home .audience-col--founders .audience-col__connector {
+    height: 48px;
+  }
+}
+
+/* === Who we are - the intro and the rail (<=1023px) ===
+   The intro as it was, on its photo; the rows keep the rail's own compact
+   layout (see "Who we are: the rail" below). The link to About Us closes
+   the section on the spine's axis: centred on a tablet, down the left edge
+   on a phone, where the spine runs; Three routes' torn edge comes in 118px
+   up into the section's foot, under the link. */
+@media (max-width: 1023px) {
+  .page--home .whoweare {
+    --whoweare-air: clamp(56px, 13vw, 88px);
+    --whoweare-gap: 48px;
+    --whoweare-foot: calc(118px + var(--m-section));
+    /* the notes stacked here, so the band the photo filled was taller
+       beside the intro than on a desktop: it keeps that size */
+    --whoweare-photo-k: 1.85;
+  }
+
+  /* a phone on its side: the air follows the screen's height */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .page--home .whoweare {
+      --whoweare-air: 40px;
+    }
+  }
+
+  .page--home .whoweare__head {
+    max-width: 40rem;
+  }
+
+  .page--home .whoweare__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+    font-size: var(--m-label);
+  }
+
+  .page--home .whoweare__title {
+    margin-bottom: var(--head-lede-gap);
+    font-size: var(--m-h2);
+    line-height: 1.12;
+  }
+
+  .page--home .whoweare__lede {
+    max-width: var(--m-measure);
+    font-size: var(--m-lede);
+    line-height: var(--lh-lead);
+  }
+}
+
+/* a tap leaves :hover stuck on a touch screen: the lifts stay on devices
+   that can hover (the foundation's rule for the shared buttons) */
+@media (max-width: 1023px) and (hover: none) {
+  .page--home .primary-cta:hover {
+    transform: none;
+  }
+}
+/* === end Who we are (<=1023px) === */
+
+/* ---------- Who we are: the rail ----------
+   Phone: one column threaded on a spine down the left, each row's marker
+   on the spine level with its number - the checkpoint the text hangs
+   from. From 640px (a tablet, a phone on its side) the desktop's timeline
+   comes back on the centre spine, the rows taking turns either side of it
+   with the same overlap, a little less of it. */
+@media (max-width: 1023px) {
+  .page--home .ex-rail {
+    --rail-overlap: 48px;
+  }
+
+  .page--home .ex-rail__name {
+    margin-bottom: 12px;
+    font-size: clamp(22px, 18.5px + 1vw, 26px);
+    line-height: 1.18;
+  }
+
+  .page--home .ex-rail__copy {
+    font-size: var(--m-body);
+    line-height: 1.6;
+  }
+
+  /* gentle rises, not slides across the narrow screen */
+  .page--home .ex-rail__body,
+  .page--home .ex-rail__step:nth-of-type(even) .ex-rail__body {
+    transform: translateY(16px);
+  }
+
+  .page--home .ex-rail__step.is-in .ex-rail__body {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .page--home .ex-rail {
+    --rail-x: 6px;
+    gap: 48px;
+  }
+
+  .page--home .ex-rail::before {
+    left: var(--rail-x);
+  }
+
+  .page--home .ex-rail__step,
+  .page--home .ex-rail__step:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 34px;
+  }
+
+  /* one column: no row stands beside another, so none overlaps */
+  .page--home .ex-rail__step + .ex-rail__step {
+    margin-top: 0;
+  }
+
+  .page--home .ex-rail__node {
+    left: var(--rail-x);
+  }
+
+  .page--home .ex-rail__body,
+  .page--home .ex-rail__step:nth-of-type(even) .ex-rail__body {
+    grid-column: 1;
+    padding: 0;
+    text-align: left;
+  }
+
+  .page--home .ex-rail__step:nth-of-type(even) .ex-rail__copy {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page--home .ex-rail {
+    gap: 40px;
+  }
+
+  .page--home .ex-rail__step,
+  .page--home .ex-rail__step:nth-of-type(even) {
+    column-gap: clamp(40px, 6vw, 64px);
+  }
+
+  .page--home .ex-rail__body {
+    padding: 0;
+  }
+
+  .page--home .ex-rail__step:nth-of-type(even) .ex-rail__body {
+    padding: 0;
+    text-align: right;
+  }
+}
+
+/* ---------- Client marks (<=1023px) ----------
+   As About Us sets them: the row keeps moving at a phone's scale, the
+   title and lede take the H2 and lead of the other heads here, the
+   logos are drawn at 0.8 of their size. */
+@media (max-width: 1023px) {
+  .page--home .clients {
+    padding: var(--m-section) 0;
+  }
+
+  .page--home .clients__head {
+    margin-bottom: 32px;
+    padding: 0 var(--m-gutter);
+  }
+
+  .page--home .clients__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+    font-size: var(--m-label);
+  }
+
+  .page--home .clients__title {
+    margin-bottom: var(--head-lede-gap);
+    font-size: var(--m-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-heading);
+  }
+
+  .page--home .clients__lede {
+    max-width: var(--m-measure);
+    font-size: var(--m-lede);
+    line-height: var(--lh-lead);
+  }
+
+  .page--home .clients__track {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .page--home .clients__mark {
+    height: 56px;
+  }
+
+  .page--home .clients__mark img {
+    zoom: 0.8;
+  }
+}
+
+/* Less motion, at every width: the row stops and becomes a short
+   horizontal scroller (the base rule). The loop's duplicate set has no job
+   in a still row - it showed every mark twice - so only the real list
+   shows, from the container edge to the container edge, and the fade is
+   the gutter's width at each end: marks passing under an edge soften, and
+   at either end of the scroll the fade falls on the empty gutter. (After
+   the compact rules, whose track padding it replaces.) */
+@media (prefers-reduced-motion: reduce) {
+  .page--home .clients__track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .page--home .clients__track {
+    padding-inline: var(--container-x);
+  }
+
+  .page--home .clients__viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--container-x), #000 calc(100% - var(--container-x)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--container-x), #000 calc(100% - var(--container-x)), transparent);
+  }
+}
+
+/* ---------- hero: an upright window 1024px and up ----------
+   A 12.9" iPad held upright (1024x1366), or a portrait monitor, gets the
+   desktop hero, which is built for a landscape screen: the hero is one
+   screen tall and the ridge hangs 11% of it below the foot, so the taller
+   the screen, the lower the ridge sits against the stats. The first
+   checkpoints landed on 200+ and 300+. Here the desktop's own correction
+   (--hero-ridge-room, the drop capped by what the width leaves) may lift
+   the ridge as well, so the checkpoints keep their 1440x900 clearance
+   over the stats; and the band's tuck follows the ridge art instead of
+   the screen, its top 0.26 of the width under the art's top - just past
+   the silhouette's deepest dip (0.2395 of the art, which is 1.0816 x the
+   width wide and 0.4597 x the width tall). A landscape window never
+   matches: the desktop is as it was. */
+@media (min-width: 1024px) and (orientation: portrait) {
+  .page--home {
+    --hero-ridge-drop: min(var(--hero-ridge-room), clamp(52px, 8vh, 96px));
+  }
+
+  /* the art's top edge, measured from the hero's foot, is 11% of the
+     one-screen hero plus the drop, less the art's height (45.97vw); the
+     band starts 25.97vw under it */
+  .page--home .ridge-edge {
+    --edge-tuck: calc(20vw - 11svh - var(--hero-ridge-drop));
+  }
+}
+@media (min-width: 1024px) {
+
+  /* ---------- display: the one slogan ---------- */
+  .audience-intro__title {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+  }
+}
+
+/* Home's headline was the one hero line at 80% light; every headline is
+   full light (the audience heroes set their ink) */
+.page--home .hero-title {
+  color: var(--light);
+}
+
+/* Three routes (Home): the card's call to action is the solid pill in the
+   route's own colour - same type and size as every pill */
+.preview.is-expanded .preview__cta,
+.audience-intro .preview[data-audience-card] .preview__cta {
+  min-height: var(--btn-h);
+  padding-block: 0;
+  font: var(--btn-font);
+  letter-spacing: var(--btn-ls);
+}
+/* === end ?hero === */
+
+/* === The copy of 25.10 (the client's review of the Home texts) ===
+   Some ledes and descriptions run to two paragraphs now: they keep their
+   element's type and stand a short step apart. */
+:is(.whoweare__lede, .ex-rail__copy, .preview__copy) > p {
+  margin: 0;
+}
+
+/* "Europe · US · UK" is wider than "EU · US · UK" was: under 1024px, where
+   the four stand in two or four narrow columns, the words take a smaller
+   size than the figures so they stay within their column */
+@media (max-width: 1023px) {
+  .page--home .hero-stat strong.hero-stat__word {
+    font-size: 21px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Home's closing band: the title breaks between its two sentences where
+   it has the room, and on a narrow phone its long button wraps inside
+   the pill instead of running past it */
+@media (min-width: 480px) {
+  .aud-grow__line {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 479px) {
+  .page--home .aud-grow__btn {
+    max-width: 100%;
+    min-height: 52px;
+    padding-block: 10px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.45;
+  }
+}
+/* === end hero variants === */
+
+/* mobile hero image (21 Dec 2026) */
+@media (max-width: 767px) and (orientation: portrait) {
+  body.page--home .hero-bg {
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 100%;
+    transform: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* shorter sky gap above the mobile hero mountains (22 Dec 2026) */
+@media (max-width: 767px) and (orientation: portrait) {
+  body.page--home .hero {
+    --ridge-gap: max(clamp(16px, 6vw, 48px), 0.4 * var(--photo-h) + 16px - 21.25vw - 64px);
+    grid-template-rows:
+      minmax(calc(100svh - var(--hero-pad-top) - var(--ridge-gap) - var(--ridge-art-h) + var(--ridge-sink) - 64px), auto)
+      auto
+      auto;
+  }
+}
+
+/* softer footer on mobile (21 Dec 2026) */
+@media (max-width: 767px) {
+  body.page--home .aud-grow > .footer-ridge .footer-ridge__bg {
+    filter: saturate(0.85) contrast(1.06) brightness(0.84);
+  }
+
+  body.page--home .aud-grow > .footer-ridge::before {
+    background: linear-gradient(
+      180deg,
+      var(--navy-deep) 0%,
+      rgba(8, 11, 19, 0.94) 14%,
+      rgba(8, 11, 19, 0.84) 32%,
+      rgba(8, 11, 19, 0.72) 50%,
+      rgba(8, 11, 19, 0.56) 62%,
+      rgba(8, 11, 19, 0.3) 72%,
+      rgba(8, 11, 19, 0.08) 80%,
+      transparent 86%
+    );
+  }
+}

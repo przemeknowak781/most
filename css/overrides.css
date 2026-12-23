@@ -1,0 +1,1918 @@
+/* rules that must load after every other file, in this order (23 Dec 2026) */
+
+/* common (23 Dec 2026) */
+/* Key facts strip pinned to hero foot — mirrors homepage hero-stats */
+/* The meta row is out of flow at the foot of the hero, so a hero that
+   carries one has to reserve the room. Without this the tagline ran
+   straight into the facts on any hero whose content was short. */
+.page-hero:has(.page-hero__meta) {
+  padding-bottom: clamp(150px, 20vh, 220px);
+}
+
+/* ---------- SCROLL REVEAL (shared with setupSectionReveal) ---------- */
+
+/* Uses the standalone `translate` property so it composes with any
+   `transform` the element already has (e.g. philosophy card offsets). */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 760ms var(--ease-out),
+    translate 760ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Pulsing checkpoint dot riding on the line — mirrors .hero-trail-point */
+.has-trail__dot {
+  position: absolute;
+  z-index: 3;
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out) 900ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-trail__dot {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* Expertise hero: the Figma headline runs three lines on the shared
+   912px measure (DESIGN SYSTEM), not five */
+
+/* ============ scroll-in reveals (IntersectionObserver adds .is-in) ============ */
+.io-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease-out, ease), transform 0.7s var(--ease-out, ease);
+}
+
+/* Our Expertise (23 Dec 2026) */
+
+.ex-areas__tab {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 19em;
+  color: rgba(240, 235, 233, 0.66);
+  font: 400 var(--fs-body) / 1.3 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-decoration: none;
+  text-wrap: balance;
+  transition: color 0.25s ease;
+}
+
+/* the lit marker, on the rail beside the open area; script sets --dot-y */
+.ex-areas__dot {
+  position: absolute;
+  top: var(--dot-y, 0px);
+  left: calc(var(--rail-width) / 2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: top 0.5s var(--ease-out), left 0.5s var(--ease-out), opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ex-areas__dot,
+  .ex-areas__tab {
+    transition: none;
+  }
+}
+@media (max-width: 1023px) {
+
+  /* Figma: 120px columns, centred, up to four lines */
+  .ex-areas__tab {
+    width: 124px;
+    max-width: none;
+    min-height: 44px;
+    padding: 2px 0;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .ex-areas__dot {
+    top: calc(4px + var(--dot-ride, 15px));
+    left: var(--dot-x, 0px);
+  }
+}
+
+/* Home (23 Dec 2026) */
+
+.ex-rail__node {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--fs-label) / 2);
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 600ms ease 350ms,
+    transform 600ms cubic-bezier(0.34, 1.4, 0.5, 1) 350ms;
+}
+
+/* odd rows right of the spine, even rows left of it, towards it */
+.ex-rail__body {
+  grid-column: 2;
+  padding-left: clamp(8px, 2.4vw, 34px);
+  opacity: 0;
+  transform: translateX(38px);
+  transition:
+    opacity 800ms ease 120ms,
+    transform 900ms cubic-bezier(0.32, 0.72, 0.3, 1) 120ms;
+}
+
+/* Founders, Companies and Investors (23 Dec 2026) */
+
+.page--horizon .hero {
+  --hz-art-w: 100vw;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--hz-field);
+}
+
+.page--horizon .hero-content .eyebrow {
+  color: var(--eyebrow-color);
+}
+
+/* Figma sets the copy column on 912px, the headline on 912 and the tagline
+   on 700: those are now every hero's measures (--hero-measure,
+   --lead-measure in DESIGN SYSTEM). */
+.page--horizon .hero-title {
+  color: rgb(var(--hz-ink));
+  text-shadow: none;
+}
+
+.page--horizon .hero-tagline {
+  color: rgb(var(--hz-ink));
+  text-shadow: var(--hz-halo);
+}
+
+.page--horizon .primary-cta {
+  color: rgb(var(--hz-ink));
+  background: var(--hz-cta-ground);
+  border-color: rgba(var(--hz-ink), 0.45);
+  box-shadow: none;
+}
+
+/* The nav at rest wears the hero ink, as the headline does: cream on the
+   approved skies measured under 3:1. */
+.page--horizon .top-nav .wordmark {
+  color: rgb(var(--hz-ink));
+}
+
+.page--horizon .top-nav__menu a {
+  color: rgba(var(--hz-ink), 0.86);
+}
+
+.page--horizon .top-nav .top-nav__menu--right a {
+  color: rgba(var(--hz-ink), 0.86);
+}
+
+.page--horizon .top-nav__menu a:hover,
+.page--horizon .top-nav__menu a:focus-visible,
+.page--horizon .top-nav__menu a[aria-current="page"],
+.page--horizon .top-nav .top-nav__menu--right a[aria-current="page"] {
+  color: rgb(var(--hz-ink));
+}
+
+.page--horizon .top-nav .nav-cta {
+  color: rgb(var(--hz-ink));
+  border-color: rgba(var(--hz-ink), 0.45);
+}
+
+/* Investors (23 Dec 2026) */
+
+.aud-curve[data-reveal] {
+  opacity: 1;
+  translate: none;
+}
+
+@media (min-width: 1024px) {
+
+  /* the lit column: the first, or the one under the pointer */
+  .aud-curve__band {
+    fill: rgba(var(--aud-accent-rgb), 0.12);
+    opacity: 0;
+    transition: opacity 360ms ease;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+
+  .page--investors .aud-curve .aud-expertise__list li::before,
+  .page--investors .aud-curve__label {
+    opacity: 0;
+    transition:
+      opacity 500ms ease calc(240ms + var(--i) * 230ms),
+      color 360ms ease,
+      box-shadow 360ms ease;
+  }
+}
+
+/* Companies (23 Dec 2026) */
+
+@media (min-width: 1024px) {
+
+  .aud-hub__link {
+    stroke: rgba(var(--aud-accent-rgb), 0.3);
+    stroke-width: 1.2;
+    transition: stroke 360ms ease;
+  }
+
+  .aud-hub__core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: var(--hub-core);
+    aspect-ratio: 1;
+    padding: 0 clamp(30px, 3vw, 46px);
+    border: 1px solid rgba(var(--aud-accent-rgb), 0.38);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 0 12px rgba(var(--aud-accent-rgb), 0.06),
+      0 28px 70px rgba(28, 20, 25, 0.08);
+    text-align: center;
+    translate: -50% -50%;
+  }
+
+  .aud-hub__node {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--hub-node);
+    aspect-ratio: 1;
+    padding: 0 clamp(14px, 1.3vw, 20px);
+    border: 1px solid rgba(28, 20, 25, 0.12);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    color: rgba(28, 20, 25, 0.7);
+    font: 400 clamp(13px, 0.95vw, 14.5px) / 1.35 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+    text-align: center;
+    text-wrap: balance;
+    cursor: pointer;
+    translate: -50% -50%;
+    transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease, box-shadow 360ms ease;
+  }
+}
+
+/* the arrival: the core, then the circles round the ring, each line
+   drawing in to the core as its circle comes */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .page--companies .aud-hub__core,
+  .page--companies .aud-hub__node {
+    opacity: 0;
+    scale: 0.86;
+    transition:
+      opacity 520ms var(--ease-out) var(--hub-delay, 0ms),
+      scale 620ms var(--ease-out) var(--hub-delay, 0ms),
+      border-color 300ms ease,
+      background-color 300ms ease,
+      color 300ms ease,
+      box-shadow 360ms ease;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  .aud-ridge[data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .aud-ridge__dot {
+    position: absolute;
+    bottom: calc(var(--ridge-h) * var(--y));
+    left: var(--x);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--aud-accent);
+    box-shadow: 0 0 0 4px rgba(var(--aud-accent-rgb), 0.18), 0 0 16px rgba(var(--aud-accent-rgb), 0.6);
+    translate: -50% 50%;
+  }
+}
+
+/* the drawing-in, as the charts': uncovered from the left, each summit's
+   dot as the line reaches it, the run-on at the right last */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .aud-ridge__chart {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1800ms cubic-bezier(0.4, 0, 0.3, 1);
+  }
+
+  .aud-ridge__dot {
+    opacity: 0;
+    scale: 0.4;
+    transition: opacity 500ms ease, scale 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+
+/* common (23 Dec 2026) */
+
+.routes-strip__card {
+  --aud-tint-rgb: 209, 126, 95;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 2.4vw, 38px);
+  border: 1px solid rgba(var(--aud-tint-rgb), 0.24);
+  border-radius: var(--card-radius);
+  background: linear-gradient(155deg, rgba(var(--aud-tint-rgb), 0.11), transparent 62%);
+  transition: border-color 280ms ease, background 280ms ease, transform 280ms var(--ease-out);
+}
+
+/* Companies takes its hero's taupe sky (#ab8e82), not the mauve its own page
+   chrome still uses: the sky is the colour a visitor meets on that page. As
+   the kicker on this navy it reads at 5.4:1; the ridge (#5f5853) at 2.5:1. */
+.routes-strip__card--companies { --aud-tint-rgb: 171, 142, 130; }
+.routes-strip__card--investors { --aud-tint-rgb: 115, 145, 196; }
+
+.routes-strip__link {
+  display: inline-flex;
+  /* as wide as its words, not the card: the focus ring hugs the link */
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  color: var(--light);
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 240ms ease, gap 240ms var(--ease-out);
+}
+
+/* About Us (23 Dec 2026) */
+
+/* The review noticed both closing buttons landing on the same page. The
+   quiet second route sits under the button, not beside it - the band is a
+   centred block, so an inline-block would just share the line. */
+.aud-grow__alt {
+  /* the base inner grid is title | button, so the alt takes the second
+     column's second row and lines up under the button it qualifies */
+  grid-column: 2;
+  justify-self: end;
+  margin-top: -6px;
+  color: rgba(240, 235, 233, 0.62);
+  font: 400 14px / 1.4 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  border-bottom: 1px solid rgba(240, 235, 233, 0.22);
+  padding-bottom: 3px;
+  transition: color 240ms ease, border-color 240ms ease;
+}
+
+@media (max-width: 760px) {
+  .aud-grow__alt {
+    grid-column: 1;
+    justify-self: center;
+  }
+}
+
+/* common (23 Dec 2026) */
+
+.top-nav__menu a[aria-current="page"] {
+  color: var(--light);
+}
+
+.top-nav.is-scrolled .wordmark {
+  color: var(--light);
+}
+
+.top-nav.is-scrolled .top-nav__menu a {
+  color: var(--light-80);
+}
+
+.top-nav.is-scrolled .top-nav__menu--right a {
+  color: var(--light-80);
+}
+
+.top-nav.is-scrolled .top-nav__lead {
+  color: rgba(240, 235, 233, 0.66);
+}
+
+.top-nav.is-scrolled .top-nav__menu a:hover,
+.top-nav.is-scrolled .top-nav__menu a:focus-visible,
+.top-nav.is-scrolled .top-nav__menu a[aria-current="page"] {
+  color: var(--light);
+}
+
+.top-nav.is-scrolled .nav-cta {
+  color: var(--light);
+  border-color: rgba(240, 235, 233, 0.55);
+}
+
+/* Founders, Companies and Investors (23 Dec 2026) */
+@media (prefers-reduced-motion: no-preference) {
+
+  .page--horizon .hz-massif {
+    translate: 0 calc(min(var(--scroll-y, 0px), 1100px) * 0.12);
+  }
+}
+
+/* common (23 Dec 2026) */
+
+/* ============ COPY REVIEW (?copy=draft) ============
+   Outlines the texts that are not the client's own words, coloured by where
+   they come from, with a legend in the corner. Only for review links. */
+[data-copy-review] [data-copy] {
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[data-copy-review] [data-copy="ours"] {
+  outline: 2px dashed #ff3d7f;
+  background-color: rgba(255, 61, 127, 0.08);
+}
+
+[data-copy-review] [data-copy="wireframe"] {
+  outline: 2px dashed #f5b400;
+  background-color: rgba(245, 180, 0, 0.08);
+}
+
+[data-copy-review] [data-copy="g1-edited"] {
+  outline: 2px dotted #36c2b4;
+  background-color: rgba(54, 194, 180, 0.08);
+}
+
+.copy-legend__toggle:focus-visible {
+  outline: 2px solid #ff612c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.variant-panel.is-collapsed {
+  width: auto;
+  border-radius: 999px;
+}
+
+.variant-panel__choice[aria-pressed="true"] {
+  border-color: #ff612c;
+  background: #ff612c;
+  color: #0a0c14;
+}
+
+.variant-panel__toggle:focus-visible,
+.variant-panel__choice:focus-visible {
+  outline: 2px solid #ff612c;
+  outline-offset: 3px;
+}
+
+.variant-panel__toggle:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+.variant-panel__copy:hover {
+  background: rgba(255, 97, 44, 0.16);
+}
+
+.variant-panel__copy:focus-visible {
+  outline: 2px solid #ff612c;
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+
+  /* The menu and close buttons are their icon alone, in a 44px hit area
+     (the review, 16.10: the ring around them was one thing too many in a
+     busy bar); the pointer lights the icon in the trail's orange. */
+  .icon-button,
+  .close-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    color: var(--light);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+
+  .top-nav .wordmark:focus-visible,
+  .mobile-menu a:focus-visible,
+  .icon-button:focus-visible,
+  .close-button:focus-visible,
+  .site-footer a:focus-visible,
+  .aud-grow a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .icon-button:focus-visible,
+  .close-button:focus-visible,
+  .mobile-menu__social:focus-visible,
+  .site-footer__social:focus-visible {
+    border-radius: 50%;
+  }
+
+  .mobile-menu__cta:focus-visible,
+  .aud-grow__btn:focus-visible {
+    border-radius: 999px;
+  }
+
+  .top-nav.is-scrolled .icon-button {
+    color: var(--light);
+  }
+}
+
+/* From 1024px the bar's wordmark and links, and Contact's address and
+   phone links, LinkedIn button and consent box, had no ring of their own:
+   the browser's took over (a thin blue one in Firefox and Safari, about
+   2:1 on the navy bar). They take the site's ring, as they do below
+   1024px and as every other control does - the hero's ink on the sunlit
+   skies while the bar is clear, the form's rust on the cream band. The
+   consent link keeps its tint, as on a phone: a ring around words on a
+   13px line would cross the lines either side. */
+@media (min-width: 1024px) {
+  .top-nav .wordmark:focus-visible,
+  .top-nav__menu a:focus-visible,
+  a.contact-channels__value:focus-visible,
+  .contact-social:focus-visible,
+  .contact-form__consent input:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--orange));
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .contact-social:focus-visible {
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+
+  .contact-form__consent input:focus-visible {
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+@media (max-width: 1023px) {
+
+  .mobile-menu {
+    z-index: 120;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--navy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+  }
+
+  /* the launch pages' menu: the routes alone, no pages list above them
+     (the meeting of 25.10), so no rule or air to part them from it */
+  .mobile-menu__group:first-child {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .mobile-menu__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: var(--m-pill-h);
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--light);
+    color: #1c1419;
+    font: 500 14px / 1 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+    transition: background 200ms ease, color 200ms ease;
+  }
+
+  .mobile-menu__cta:hover,
+  .mobile-menu__cta:active {
+    background: #fff;
+  }
+
+  .mobile-menu__social:hover,
+  .mobile-menu__social:active {
+    color: var(--light);
+    background: rgba(255, 168, 110, 0.16);
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .mobile-menu__primary li,
+  .mobile-menu__group,
+  .mobile-menu__foot {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: opacity 320ms ease, transform 520ms var(--ease-out);
+  }
+}
+@media (max-width: 767px) and (max-height: 600px) and (orientation: portrait),
+  (max-width: 559px) and (orientation: landscape) {
+
+  .mobile-menu__cta {
+    min-height: 48px;
+  }
+}
+@media (max-width: 1023px) {
+
+  .aud-grow__btn,
+  .page--team .aud-grow__btn {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+    justify-content: center;
+    min-height: var(--m-pill-h);
+    max-width: 100%;
+    margin-top: 28px;
+    padding: 0 28px;
+  }
+
+  /* flex drops the space before the arrow span; the gap puts it back */
+  .aud-grow__alt {
+    grid-column: 1;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.28em;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 4px;
+    border-bottom: 0;
+    color: rgba(240, 235, 233, 0.9);
+    font-size: 15px;
+    text-decoration: underline;
+    text-decoration-color: rgba(240, 235, 233, 0.36);
+    text-underline-offset: 5px;
+    text-shadow: 0 1px 12px rgba(7, 10, 18, 0.6);
+  }
+}
+@media (max-width: 1023px) {
+
+  .routes-strip__card {
+    padding: 24px 22px 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .routes-strip__link:focus-visible {
+    outline: none;
+  }
+
+  .routes-strip__card:active {
+    border-color: rgba(var(--aud-tint-rgb), 0.5);
+    background: linear-gradient(155deg, rgba(var(--aud-tint-rgb), 0.2), transparent 64%);
+  }
+}
+
+/* From 600px, and on a phone on its side, the cards are already rows: the
+   name beside its line and the link under the line. Stacked, the three
+   cards took 800px - two screens of a phone on its side. */
+@media (min-width: 600px) and (max-width: 767px),
+  (min-width: 560px) and (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+  .routes-strip__card {
+    display: grid;
+    /* 150px keeps "for companies" on one line */
+    grid-template-columns: minmax(150px, 0.7fr) minmax(0, 1.6fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "kicker copy"
+      "name copy"
+      "name link";
+    column-gap: 24px;
+    padding: 22px 24px 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .routes-strip__card {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.6fr) auto;
+    grid-template-areas:
+      "kicker copy link"
+      "name copy link";
+    align-items: center;
+    column-gap: 32px;
+    padding: 26px 28px;
+  }
+
+  .routes-strip__link {
+    grid-area: link;
+    align-self: center;
+  }
+}
+@media (max-width: 1023px) and (hover: none) {
+
+  .site-footer__social:hover {
+    translate: none;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .mobile-menu {
+    transition: none;
+  }
+}
+
+/* ===== MOBILE & TABLET (<=1023px) — MOTION & INTERACTIVE COMPONENTS ===== */
+/* Below 1024px nothing on the site is driven by the scroll position: the
+   reader scrolls, the page moves, and that is all (SPEC 4 - no pinned
+   stages, no parallax, no card that changes as you pass it). This section
+   holds the compact form of every component that is scroll- or
+   script-driven on desktop. script.js asks the same query (compactQuery),
+   stands those components down while it matches and restores their desktop
+   state when the window grows past 1023px again.
+
+   - Three routes (home): the stage that widened one card at a time is three
+     open cards in reading order, joined by the route - an open start ring,
+     dotted leaders and the lit markers on each card's top edge.
+   - Our Areas (expertise): no pinned column and no stacking. The eight areas
+     follow one another, each under its own drawing, and the tab list is a
+     list of links down to them (the script swaps the tabs for links and
+     takes the tab ARIA off the panels).
+   - Parallax: the script drops --scroll-y, --hero-progress and
+     --ridge-progress instead of writing them, so every rule that reads them
+     rests at its top-of-page value; the band photos sit centred. The
+     compositor layers those effects kept are released below.
+   - Nothing sticks and no background is fixed (fixed is broken on iOS).
+   - Reveals: the section observer fires as an element arrives, whatever its
+     height (setupSectionReveal) - a 0.18 threshold never fires on an
+     element taller than about five screens.
+   - Less motion: the drawings are simply drawn; the rest already honours
+     prefers-reduced-motion. */
+
+/* ---------- compact: a still scene ----------
+   With the parallax off these layers never move, so they give their
+   compositor surfaces back - on a phone each one is memory. */
+@media (max-width: 1023px) {
+  .hero-bg,
+  .hero-ridges,
+  .hero-trail,
+  .hero-trail-points,
+  .hero-content,
+  .hero-stat__copy,
+  .photo-break img,
+  .aud-bleed img {
+    will-change: auto;
+  }
+
+  .page--horizon .hz-photo img,
+  .page--horizon .hz-massif {
+    translate: none;
+    will-change: auto;
+  }
+
+  .hero-climbers-sun,
+  .page--audience .hero-content::before {
+    filter: none;
+  }
+
+  /* On desktop the four stat notes surface under their figures as the hero
+     scrolls away, while the headline fades. The scene is still here, so
+     they would never surface: they are simply shown, on the land the home
+     hero gives them below. */
+  .hero-stat__copy {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Home (23 Dec 2026) */
+
+/* ---------- compact: Three routes (home) ----------
+   Three open cards read in order. The route that drops from the torn edge
+   to each card on desktop becomes one path down the left of the stack: it
+   starts on the open ring under the lede, and a dotted leader runs to the
+   lit marker on each card's top edge, level with the card's text.
+
+   The rules match every card, not .is-expanded: the markup folds the
+   Companies and Investors cards for the desktop stage, and without the
+   script (blocked, failed, or still on its way) they would stay 418px
+   empty boxes. So the open card's look - its border, its pill link, the
+   list's accent rule - is restated here for all three, and the markup
+   leaves the folded bodies out of inert: on desktop the script sets inert
+   on whichever cards the scroll folds, before the section is on screen.
+   The toggles are not needed. */
+@media (max-width: 1023px) {
+  .audience-intro {
+    /* where the route runs: the cards' text edge, through the marker centre */
+    --route-x: calc(22px + var(--marker-size) / 2);
+    transition: none;
+  }
+
+  /* the open ring every line on the site starts on */
+  .audience-col--founders .audience-col__trail-marker {
+    display: block;
+    top: 12px;
+    width: var(--ring-size);
+    height: var(--ring-size);
+    left: var(--route-x);
+    background: transparent;
+    box-shadow:
+      inset 0 0 0 var(--ring-stroke) rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.8),
+      0 0 0 var(--ring-halo) rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.12);
+  }
+}
+
+/* a 320px phone: the card gives its text a little more of the width, so
+   the longest link label still sits on one line */
+@media (max-width: 374px) {
+  .audience-intro {
+    --route-x: calc(16px + var(--marker-size) / 2);
+  }
+}
+
+/* Room for two columns in the card - a tablet, or a phone on its side: the
+   copy on the left, the list beside it, the drawing over the list and the
+   link under both, where its label has the width to stay on one line. One
+   column of copy that wide would run past 80 characters. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .audience-intro {
+    --route-x: calc(32px + var(--marker-size) / 2);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+
+  /* the open ring every line on the site starts on */
+  .audience-col--founders .audience-col__trail-marker {
+    display: block;
+    top: 12px;
+    width: var(--ring-size);
+    height: var(--ring-size);
+    left: var(--route-x);
+    background: transparent;
+    box-shadow:
+      inset 0 0 0 var(--ring-stroke) rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.8),
+      0 0 0 var(--ring-halo) rgb(var(--audience-r) var(--audience-g) var(--audience-b) / 0.12);
+  }
+}
+
+/* Our Expertise (23 Dec 2026) */
+@media (max-width: 1023px) {
+
+  .page--expertise .exwork-terrain__labels {
+    --route-x: calc(var(--m-gutter) + 7px);
+    --step-pad: 44px;
+    --step-mark: calc(var(--fs-h4) * var(--lh-h4) / 2);
+    --lab-pt: 36px;
+    position: relative;
+    z-index: 1;
+    display: block;
+    /* the route shortcuts follow on the same navy with their own section
+       padding: that is the gap, this only rounds it off */
+    padding: var(--lab-pt) var(--m-gutter) clamp(16px, 5vw, 40px);
+    /* the rock's own colour at the crop line, deepening to the band below */
+    background: linear-gradient(180deg, #0c0e17 0%, #0b0d16 28%, #090b14 72%, #080b13 100%);
+  }
+}
+@media (max-width: 1023px) and (orientation: landscape) {
+
+  .page--expertise .exwork-terrain__labels {
+    --lab-pt: 28px;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--expertise .exwork-terrain__labels {
+    padding-bottom: 16px;
+  }
+}
+
+/* common (23 Dec 2026) */
+
+/* ---------- hero ----------
+   Content on the sky, the ridge across the foot. The photo is drawn at
+   its own proportions as tall as the hero, so the <img> box is the
+   picture that shows (sizes names that width) and its 56% point stays
+   where desktop's object-position puts it. The bottom padding keeps the
+   tagline and button above the ridge's crest, which climbs to the full
+   height of the art on the right.
+   The hero is content-sized: the sky over the copy is the shared pause
+   under the bar (--m-hero-sky, 45px at 568 high, 68px at 844, 72px at
+   most), not whatever a min-height left over - on a tall phone that was a
+   third of the screen of empty haze. So the copy starts where every hero's
+   does, and the sun can be placed from it. */
+@media (max-width: 1023px) {
+  .page--about .page-hero,
+  .page--expertise .page-hero {
+    --ab-hero-sky: var(--m-hero-sky);
+    min-height: 0;
+    /* the ridge (42.5vw tall at full width) is sunk by a third, into its
+       solid foot, so what shows is 27.6vw of silhouette; the copy clears
+       the crest where it rises highest behind it */
+    padding: calc(var(--nav-height) + var(--ab-hero-sky)) var(--m-gutter) max(48px, 27.6vw - 60px);
+  }
+
+  .page--about .page-hero__bg {
+    inset: 0 auto 0 56%;
+    width: auto;
+    min-width: 100%;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: 2496 / 1696;
+    translate: -56% 0;
+  }
+
+  /* The light behind the heading, as on desktop (it sat behind the logo
+     in the bar). Its centre is 55% of its radius below the eyebrow's top,
+     on the heading, so the small eyebrow falls in the glow's softer outer
+     half and keeps 4.5:1. A little quieter than desktop's, with no blur:
+     the glow is already soft, and a blur on top is an offscreen pass. */
+  .page--about .page-hero__sun {
+    --ab-sun: clamp(240px, 62vw, 400px);
+    top: calc(var(--nav-height) + var(--ab-hero-sky) - var(--ab-sun) * 0.225);
+    left: -12%;
+    width: var(--ab-sun);
+    height: var(--ab-sun);
+    filter: none;
+    background: radial-gradient(closest-side, rgba(255, 168, 110, 0.4), rgba(255, 97, 44, 0.16) 55%, transparent);
+  }
+}
+
+/* About Us (23 Dec 2026) */
+
+/* From 600px the copy is wider and shorter, and a 62vw sun (up to 400px)
+   spread its bright core from the eyebrow down over the tagline: a
+   smaller sun, about desktop's share of the width, keeps the tagline at
+   4.5:1 with the sun at full strength (as it is with reduced motion). */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .page--about .page-hero__sun {
+    --ab-sun: clamp(240px, 44vw, 360px);
+  }
+}
+
+/* A phone held upright sees the middle of the photo only (under two
+   thirds of its width), so it loads just that part: background-crop-about,
+   the <source> in the markup, cut so that its 56% point is the photo's.
+   The box is the hero itself here and the crop covers it from that 56%
+   point, which draws it exactly where the full photo's part was; should
+   the hero ever show more than the crop holds, it only scales up a little
+   (never a gap at the sides). */
+@media (max-width: 480px) and (max-aspect-ratio: 3/4) {
+  .page--about .page-hero__bg {
+    inset: 0;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    translate: none;
+  }
+}
+
+/* common (23 Dec 2026) */
+
+/* ---------- short landscape: a phone on its side ----------
+   The hero is one screen at most: the copy on the left in two lines of
+   heading, the ridge sunk so only its high right-hand peaks rise beside
+   it. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--about .page-hero,
+  .page--expertise .page-hero {
+    min-height: 0;
+    padding: calc(var(--nav-height) + 20px) var(--m-gutter) 28px;
+  }
+
+  /* a small sun, high in the corner: at full size it filled the height
+     of the hero behind the copy */
+  .page--about .page-hero__sun {
+    top: -40%;
+    left: -8%;
+    width: 280px;
+    height: 280px;
+  }
+
+  /* the copy runs across 72% of a wide, short hero, further into the lit
+     peaks than desktop's; the wash's dark side reaches as far */
+  .page--about .page-hero__wash {
+    background:
+      radial-gradient(60% 70% at 18% 38%, rgba(255, 97, 44, 0.26), transparent 68%),
+      linear-gradient(90deg, rgba(4, 6, 12, 0.86) 0%, rgba(11, 14, 25, 0.72) 50%, rgba(18, 20, 31, 0.5) 76%, rgba(8, 10, 17, 0.34) 100%),
+      linear-gradient(180deg, rgba(8, 11, 19, 0.36) 0%, rgba(8, 11, 19, 0.55) 58%, rgba(8, 11, 19, 0.95) 100%);
+  }
+
+}
+
+/* The shortest phones on their side (568x320, 640x360, 740x360): the
+   hero above still ran to 375px at 320px high, the button under the fold.
+   Tighter padding and type keep the whole hero on one screen. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 360px) and (orientation: landscape) {
+  .page--about .page-hero,
+  .page--expertise .page-hero {
+    padding-top: calc(var(--nav-height) + 12px);
+    padding-bottom: 18px;
+  }
+}
+
+/* Our Team (23 Dec 2026) */
+
+/* === end fb-about === */
+
+/* ---------- Our team ---------- */
+
+/* ===== TEAM (<=1023px) ===== */
+/* The Team page below 1024px: the hero, the ridge cut under it, the TEAM
+   intro, the seven member cards with the trails between them and the
+   portrait proposal (?portraits=a / b). The bar, menu, footer and the
+   closing band are the foundation's - its Team rules (subline, mail button)
+   already hold at every width, so the band needs nothing here; only the
+   sizes of its photo changed, in the markup. Every rule is scoped to
+   .page--team and sits in a compact (or narrower) query; desktop is
+   untouched. team.js gives the proposal's photos width-appropriate files.
+
+   Two compositions:
+   - phones held upright: one column in reading order - the hero copy
+     left-aligned on the sky with the sun above it (up to 767px), each
+     portrait offset to alternate sides with its big number in the space it
+     leaves and the text under it (up to 599px), the trails between them
+     turning towards the next portrait.
+   - tablets and phones on their side: the desktop page, scaled - the hero
+     copy right-aligned on the ridge with the sun on the left, the intro
+     centred, and each portrait beside its text on alternate sides.
+
+   Tiers: compact <=1023 | tablet 768-1023 | phone <=767 | small phone <=374
+   | short landscape: 560-1023px wide, max-height 500px, in landscape. */
+
+/* ---------- hero ----------
+   Content-sized; the copy starts on the sky where every hero's does
+   (--m-hero-top). Standing low in a hero 86svh tall it put 250px of empty
+   sky over the headline, which sat 180px lower than on any other page.
+   The slope under it has a floor of its own (AURORA HEROES). */
+@media (max-width: 1023px) {
+  .page--team .page-hero {
+    min-height: 0;
+    padding: var(--m-hero-top) var(--m-gutter) clamp(112px, 30vw, 168px);
+    align-items: start;
+  }
+}
+
+/* a tablet: less floor under the button, so the button to the intro's
+   eyebrow is about desktop's 180-210px rather than 264px of empty land */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page--team .page-hero {
+    min-height: clamp(520px, 62svh, 700px);
+    padding-bottom: clamp(96px, 13vw, 120px);
+  }
+}
+
+/* a phone on its side: the copy as short as it goes */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--team .page-hero {
+    min-height: 0;
+    padding: calc(var(--nav-height) + 16px) var(--m-gutter) clamp(40px, 7vw, 64px);
+  }
+}
+
+/* ---------- intro ----------
+   On the left edge at every width, as on desktop. The warm glow at the top
+   of the section starts below the ridge cut, so the cut's flat navy does
+   not end on a line. */
+@media (max-width: 1023px) {
+  .page--team .team-editorial {
+    padding: var(--m-section) var(--m-gutter);
+    background:
+      radial-gradient(ellipse 100% 380px at 50% 360px, rgba(255, 97, 44, 0.06) 0%, transparent 70%),
+      #070912;
+  }
+}
+
+/* Contact (23 Dec 2026) */
+
+@media (max-width: 1023px) {
+
+  /* ---------- hero ---------- */
+  .page--contact .page-hero {
+    min-height: 0;
+    padding: var(--m-hero-top) var(--m-gutter) clamp(72px, 18vw, 128px);
+    align-items: start;
+  }
+
+  .page--contact .contact-form__status {
+    margin-top: 6px;
+    padding: 12px 14px;
+    border-left: 2px solid var(--ct-focus);
+    background: rgba(255, 97, 44, 0.07);
+    color: #7a3418;
+    font-size: 15px;
+    line-height: 1.5;
+    scroll-margin-block: calc(var(--nav-height) + 16px) 24px;
+  }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page--contact .page-hero {
+    padding-bottom: clamp(104px, 14vw, 136px);
+  }
+}
+
+/* short: the hero keeps inside the screen */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--contact .page-hero {
+    padding-top: calc(var(--nav-height) + 36px);
+    padding-bottom: 56px;
+  }
+}
+
+/* the narrow ones are also the short ones (320-375px tall), and any
+   phone under 350px tall is short whatever its width: a heading sized to
+   the height and tighter bands keep the hero inside the screen */
+@media (min-width: 560px) and (max-width: 666px) and (max-height: 500px) and (orientation: landscape), (min-width: 560px) and (max-width: 767px) and (max-height: 350px) and (orientation: landscape) {
+  .page--contact .page-hero {
+    padding-top: calc(var(--nav-height) + clamp(20px, 7svh, 32px));
+    padding-bottom: clamp(32px, 11svh, 48px);
+  }
+}
+
+/* common (23 Dec 2026) */
+
+/* ---------- copy review legend (?copy=draft, every page) ----------
+   Not scoped to the contact page: the legend is the review tool's own
+   box, on every page, and only exists in review mode. It is fixed over
+   whatever page is open, so on a small screen it has to earn its room: a
+   44px toggle row; a 44px round button when folded (it starts folded
+   below 1024px, see contact.js - the outlines on the page are what is
+   being reviewed and the key is a tap away); never wider than the space
+   between the gutters; clear of the bar and the home indicator; hidden
+   while the menu dialog is open (it sits above the dialog's z-index).
+   The corner is still copy-review's choice (placeLegend in script.js):
+   whichever covers the fewest lines of the first screen. */
+@media (max-width: 1023px) {
+  [data-copy-review] .copy-legend {
+    top: calc(var(--nav-height) + 8px);
+    right: var(--m-gutter);
+    max-width: min(320px, calc(100vw - 2 * var(--m-gutter)));
+    padding: 0 16px 12px;
+    border: 1px solid rgba(240, 235, 233, 0.12);
+    border-radius: 16px;
+    background: rgba(10, 12, 20, 0.95);
+    font-size: 12.5px;
+  }
+
+  [data-copy-review] .copy-legend--bl,
+  [data-copy-review] .copy-legend--br {
+    top: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  [data-copy-review] .copy-legend--bl {
+    right: auto;
+    left: var(--m-gutter);
+  }
+
+  [data-copy-review] .copy-legend__sign {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(240, 235, 233, 0.28);
+    border-radius: 50%;
+    font-size: 14px;
+  }
+}
+
+/* Founders, Companies and Investors (23 Dec 2026) */
+
+/* A phone on its side: the hero is one screen (100svh), never more. At the
+   screen's width the art alone would be 0.456 x 667 = 304px of a 375px
+   screen, so here it is drawn narrower and right-aligned, starting just
+   right of the button (--aud-cta-w is the button's width), and hangs below
+   the fold: its valley floor sits --aud-valley-m above the hero's foot and
+   the solid foot underneath runs on into the intro. The far peak rises
+   beside the tagline, the valley, the trail and the wanderer stand in the
+   first screen. Left of the art, a flat plain (.scene-ground) continues the
+   art's own left-edge ground (0.2602W down, 0.0357W above the valley floor)
+   to the screen's edge, under the button:
+     --aud-hero-pb   the plain's height plus --aud-land-gap of air between
+                     the button and the plain. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  :is(.page--founders, .page--companies, .page--investors) {
+    --aud-hero-pt: 16px;
+    --aud-cta-w: 190px;
+    --aud-art-w: calc(100vw - var(--m-gutter) - var(--aud-indent) - var(--aud-cta-w) - 12px);
+    --aud-valley-m: 12px;
+    --aud-land-gap: 16px;
+    --aud-plain-h: calc(var(--aud-valley-m) + 0.03569 * var(--aud-art-w));
+    --aud-hero-pb: calc(var(--aud-plain-h) + var(--aud-land-gap));
+  }
+}
+
+/* ---------- the scene: hero ---------- */
+@media (max-width: 1023px) {
+  :is(.page--founders, .page--companies, .page--investors) .hero {
+    --fnd-art-w: var(--aud-art-w);
+    --hz-art-w: var(--aud-art-w);
+    min-height: 0;
+    padding: calc(var(--nav-height) + var(--aud-hero-pt)) var(--m-gutter) var(--aud-hero-pb) calc(var(--m-gutter) + var(--aud-indent));
+  }
+
+  /* the artwork stands on the hero's foot, its right edge on the screen's */
+  .page--founders :is(.fnd-ridge, .fnd-trail),
+  :is(.page--companies, .page--investors) :is(.hz-massif, .hz-ridge, .hz-trail) {
+    top: auto;
+    right: 0;
+    bottom: -1px;
+    left: auto;
+    width: var(--aud-art-w);
+  }
+}
+
+
+/* A phone on its side has one short screen for the copy: the headline is
+   capped (the h1 floor, 34px, on a 375px-tall screen) and the stack
+   tightens, as on the home page, so copy, plain and scene share 100svh. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  :is(.page--founders, .page--companies, .page--investors) .hero {
+    min-height: 100svh;
+  }
+
+  /* the valley floor --aud-valley-m above the hero's foot; the rest of the
+     art's solid foot is clipped by the hero and carried on by the intro */
+  .page--founders :is(.fnd-ridge, .fnd-trail),
+  :is(.page--companies, .page--investors) :is(.hz-massif, .hz-ridge, .hz-trail) {
+    bottom: calc(var(--aud-valley-m) - 0.16009 * var(--aud-art-w));
+  }
+
+  /* the plain: the art's left-edge ground carried flat to the screen's
+     edge (2px under the art, so the seam never opens) */
+  :is(.page--founders, .page--companies, .page--investors) .scene-ground {
+    display: block;
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: calc(100vw - var(--aud-art-w) + 2px);
+    height: var(--aud-plain-h);
+  }
+}
+
+/* common (23 Dec 2026) */
+
+.aud-grow > .footer-ridge {
+  position: static;
+  overflow: visible;
+  background: none;
+  /* the art's top is empty sky (the crest starts 12% down it at its
+     highest), so it tucks under the question instead of leaving a gap */
+  margin-top: clamp(-72px, -5vw, -28px);
+  /* full bleed: the art spans the window, not the band's padded column
+     (width auto, or the base width: 100% keeps it at the column) */
+  width: auto;
+  margin-inline: calc(var(--container-x) * -1);
+}
+
+@media (max-width: 1023px) {
+
+  /* stacked copy is taller; the art starts just under the last line */
+  .aud-grow > .footer-ridge {
+    margin-top: clamp(-24px, -3vw, 0px);
+  }
+}
+
+/* Founders, Companies and Investors (23 Dec 2026) */
+
+/* === fb-aud2: the closing scene in the page colour (For Founders, Companies, Investors) ===
+   Client review (29.09): on Investors the evening photograph under "Want to Grow
+   Together?" did not go with the page and cut hard into it; Companies sat
+   better. As the Figma frames draw it, each audience page now closes on a
+   sky of its own colour - Founders' terracotta, Companies' mauve,
+   Investors' slate - with the navy ridge and its four walkers standing on
+   it and running on into the footer. These pages no longer carry the
+   photograph (no .footer-ridge__bg in their markup, so it is not
+   downloaded); every other page keeps its photographic scene. The type
+   takes each hero's ink - the navy ink on terracotta (5.9:1), cream on the
+   mauve (6.1:1) and the slate (9.1:1) - and the focus ring follows it. */
+:is(.page--founders, .page--companies, .page--investors) .aud-grow {
+  background: linear-gradient(180deg, var(--grow-sky-top) 0%, var(--grow-sky-mid) 46%, var(--grow-sky-low) 100%);
+}
+
+/* common (23 Dec 2026) */
+@media (min-width: 1024px) {
+
+  /* ---------- eyebrow: "— label —" ---------- */
+  .eyebrow,
+  .hero-content .eyebrow,
+  .page-hero__eyebrow,
+  .audience-intro__eyebrow,
+  .whoweare__eyebrow,
+  .clients__eyebrow,
+  .routes-strip__eyebrow,
+  .team-editorial__eyebrow,
+  .ascent__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+    font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+  }
+
+  /* ---------- H2: section titles ---------- */
+  .whoweare__title,
+  .aud-grow__title,
+  .perspective__title,
+  .track-record__title,
+  .ascent__title,
+  .philosophy__title,
+  .manifesto__title,
+  .clients__title,
+  .routes-strip__title,
+  .ex-areas__title,
+  .exwork__title,
+  .contact-band__title,
+  .aud-help__title,
+  .aud-work__title,
+  .aud-expertise__title {
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-heading);
+  }
+
+  /* ---------- H3: titles inside a section ---------- */
+  .ex-rail__name,
+  .ex-areas__panel > h3,
+  .routes-strip__name {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-heading);
+  }
+
+  /* ---------- lead ---------- */
+  .audience-intro__lede,
+  .whoweare__lede,
+  .track-record__lede,
+  .clients__lede,
+  .ex-areas__lede,
+  .exwork__lede,
+  .team-editorial__lead,
+  .aud-help__lede,
+  .aud-grow__sub {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+  }
+
+  /* ---------- body ---------- */
+  .ex-rail__copy,
+  .perspective__pillars > p,
+  .track-record__foot > p,
+  .manifesto__copy,
+  .manifesto__list > li,
+  .ex-areas__panel > p,
+  .member__bio,
+  .scene-intro__body,
+  .aud-help__item > p,
+  .aud-expertise__copy > p,
+  .aud-expertise__list > li {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  /* ---------- small: copy inside cards ---------- */
+  .preview__copy,
+  .preview__list > li,
+  .ascent__copy,
+  .routes-strip__copy,
+  .big-stat__copy,
+  .member__expertise > li,
+  .ex-areas__list > li,
+  .hww__copy {
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+}
+
+/* one heading tracking at every width: the H2 role's letter-spacing above
+   is set from 1024px, and three section titles kept an older -0.01em of
+   their own on a phone and a tablet */
+.whoweare__title,
+.routes-strip__title {
+  letter-spacing: var(--ls-heading);
+}
+
+/* one eyebrow tracking and one colour at every width (the compact layer
+   already sets their 12px size; under 1024px --eyebrow-color is the one
+   lighter peach the photo heroes need, see "compact: heroes"). The
+   audience heroes keep their ink: their per-page rules are more specific. */
+.page-hero__eyebrow,
+.audience-intro__eyebrow,
+.whoweare__eyebrow,
+.clients__eyebrow,
+.routes-strip__eyebrow,
+.team-editorial__eyebrow {
+  letter-spacing: var(--ls-eyebrow);
+}
+
+/* ============================================================
+   DESIGN SYSTEM - buttons and links (all widths)
+   Two pills and one link, one voice: Montserrat 500 12px caps at 0.18em
+   (--btn-font, --btn-ls), fully round, 46px tall on desktop and 52px under
+   1024px (--btn-h), the icon 18px (links 16px) in currentColor, a 2px
+   lift on hover and a 2px ring on keyboard focus (--focus-ring: orange on
+   the dark scenes, the scene's ink on the light ones).
+     .btn            outline pill - a 1px line, clear inside; hover and
+                     focus fill it with the scene's light (--btn-ink) and
+                     turn the label navy (--btn-on-ink). Nav "Contact us",
+                     the hero buttons, section calls to action.
+     .btn--solid     filled pill - the page's closing action: the "Contact
+                     us" band, the menu's Contact, the form's Submit. Light
+                     on the dark scenes, ink on the cream form (--btn-fill,
+                     --btn-on-fill, --btn-fill-hover); hover brightens it.
+     .link-arrow     caps text link with a 16px arrow: ↗ to go somewhere,
+                     → that turns for a disclosure ("Read more"). Hover and
+                     focus underline it and move the arrow on (--link-nudge).
+                     On a cream surface set --link-ink to the ink.
+   A page colours these for its scene; it does not resize or re-letter them.
+   (.aud-grow__btn--mail is the one pill in lower case: it is an address.)
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-pad-x);
+  color: var(--btn-ink, var(--light));
+  background-color: transparent;
+  border: 1px solid var(--btn-line, rgba(240, 235, 233, 0.55));
+  border-radius: var(--btn-radius);
+  box-shadow: none;
+  font: var(--btn-font);
+  letter-spacing: var(--btn-ls);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    translate 240ms var(--ease-out);
+}
+
+/* Montserrat's capitals ride high in their line (the line keeps room for
+   descenders the caps never use): 2px on top brings the label down 1px,
+   onto the pill's optical centre and level with its arrow */
+.btn {
+  padding-top: 2px;
+}
+
+/* the lift is `translate`, not `transform`: the heroes' reveal animation
+   holds `transform` and swallowed the lift on every hero button */
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-on-ink, var(--navy));
+  background-color: var(--btn-ink, var(--light));
+  border-color: var(--btn-ink, var(--light));
+  transform: none;
+  translate: 0 var(--btn-lift);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.btn--solid {
+  color: var(--btn-on-fill, var(--navy));
+  background-color: var(--btn-fill, var(--light));
+  border-color: var(--btn-fill, var(--light));
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+}
+
+.btn--solid:hover,
+.btn--solid:focus-visible {
+  color: var(--btn-on-fill, var(--navy));
+  background-color: var(--btn-fill-hover, #fff);
+  border-color: var(--btn-fill-hover, #fff);
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.7);
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  translate: none;
+}
+
+/* Our Team (23 Dec 2026) */
+
+/* an e-mail address stays in lower case */
+.aud-grow__btn--mail {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* Contact (23 Dec 2026) */
+
+.contact-form__submit.btn--solid {
+  box-shadow: none;
+}
+
+/* common (23 Dec 2026) */
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  color: var(--link-ink, var(--light));
+  background: none;
+  border: 0;
+  font: var(--btn-font);
+  letter-spacing: var(--btn-ls);
+  text-transform: uppercase;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+  transition: color 240ms ease, text-decoration-color 240ms ease;
+}
+
+.link-arrow svg {
+  flex: none;
+  width: var(--link-icon);
+  height: var(--link-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 240ms var(--ease-out), transform 240ms ease;
+}
+
+.link-arrow:hover,
+.link-arrow:focus-visible {
+  gap: 10px;
+  color: var(--link-ink, var(--light));
+  text-decoration-color: currentColor;
+}
+
+.link-arrow:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:focus-visible,
+  .link-arrow:hover svg,
+  .link-arrow:focus-visible svg,
+  .site-footer__social:hover,
+  .contact-social:hover,
+  .contact-social:focus-visible {
+    translate: none;
+  }
+}
+
+.page-hero__film {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+/* Our Team (23 Dec 2026) */
+
+/* ---------- Our Team: orange and navy ---------- */
+.page-hero--team.page-hero--aurora {
+  --aurora-base: #090d18;
+  --aurora-veil:
+    linear-gradient(180deg, rgba(8, 11, 19, 0.6) 0%, rgba(8, 11, 19, 0.22) 15%, transparent 28%),
+    linear-gradient(90deg, rgba(8, 11, 19, 0.5) 0%, rgba(8, 11, 19, 0.24) 32%, transparent 56%);
+  --aurora-scrim: rgba(8, 11, 19, 0.5);
+  background: #0b1122;
+}
+
+/* Our Expertise (23 Dec 2026) */
+
+/* ---------- Our Expertise: beiges and browns ---------- */
+.page-hero--expertise.page-hero--aurora {
+  --aurora-base: #0e0a09;
+  --aurora-veil:
+    linear-gradient(180deg, rgba(18, 12, 9, 0.8) 0%, rgba(18, 12, 9, 0.34) 15%, transparent 30%),
+    linear-gradient(90deg, rgba(18, 12, 9, 0.66) 0%, rgba(18, 12, 9, 0.56) 40%, rgba(18, 12, 9, 0.3) 62%, transparent 80%);
+  --aurora-scrim: rgba(18, 12, 9, 0.6);
+  background: #161822;
+}
+
+/* Our Team (23 Dec 2026) */
+
+/* Under 1024px the copy spans the hero: the light rises from the foot,
+   behind the slope or the peaks, and the upper part where the copy stands
+   stays deep */
+@media (max-width: 1023px) {
+  .page-hero--team.page-hero--aurora {
+    --aurora-veil: linear-gradient(180deg, rgba(8, 11, 19, 0.7) 0%, rgba(8, 11, 19, 0.62) 46%, rgba(8, 11, 19, 0.18) 74%, transparent 92%);
+  }
+
+  .page-hero--expertise.page-hero--aurora {
+    --aurora-veil: linear-gradient(180deg, rgba(18, 12, 9, 0.8) 0%, rgba(18, 12, 9, 0.76) 56%, rgba(18, 12, 9, 0.26) 78%, transparent 94%);
+  }
+}
+
+/* Our Expertise (23 Dec 2026) */
+
+/* Under 1024px Our Expertise is laid out as Our Team: the ridge has a
+   floor of its own under the button, the hero growing by its height, and
+   is drawn to it from the right (the spires, the tower 0.74 of its height
+   up), the foothills running off to the left. The scene behind is drawn
+   from the hero's top 1.12 times its height, so its far peaks come down
+   to about 0.78 of the hero, under the button, over the ridge's foothills. */
+@media (max-width: 1023px) {
+  .page-hero--expertise.page-hero--aurora {
+    --scene-h: clamp(190px, 58vw, 420px);
+    padding-bottom: calc(var(--scene-h) + 20px);
+  }
+}
+
+/* A phone on its side keeps a low strip of the ridge, as Our Team's. The
+   strip is wider than the drawing, so it is drawn to the strip's height
+   from the right and its foothills run on to the left (the drawing's own
+   xMaxYMax meet): covered, it would lose the spires' tops. */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page-hero--expertise.page-hero--aurora {
+    --scene-h: clamp(150px, 26vw, 220px);
+  }
+}
+
+/* Our Team (23 Dec 2026) */
+
+/* The slope is drawn to the window's width (36vw tall, a sliver of sky
+   cut from its top), so the people keep their size against the copy; the
+   hero is a screen tall, or taller where the first walker's head
+   (25.7vw over the hero's foot) would come up beside the copy (about
+   420px under --hero-top). */
+@media (min-width: 1024px) {
+  .page-hero--team.page-hero--aurora {
+    --scene-h: 36vw;
+    --aurora-veil:
+      linear-gradient(180deg, rgba(8, 11, 19, 0.5) 0%, rgba(8, 11, 19, 0.16) 12%, transparent 22%),
+      linear-gradient(90deg, rgba(8, 11, 19, 0.5) 0%, rgba(8, 11, 19, 0.24) 32%, transparent 56%);
+    min-height: max(100svh, calc(var(--hero-top) + 420px + 25.7vw));
+  }
+}
+
+/* Under 1024px the copy takes the width (and on a tablet stands on the
+   right), so the slope has a floor of its own under the button: the hero
+   grows by the scene's height, which shows the right of the drawing - the
+   two climbers at the top and the walkers coming up to them. */
+@media (max-width: 1023px) {
+  .page-hero--team.page-hero--aurora {
+    --scene-h: clamp(190px, 58vw, 420px);
+    padding-bottom: calc(var(--scene-h) + 20px);
+  }
+}
+
+/* A phone on its side keeps a low strip of the slope. Drawn to that
+   width it would lose the climbers' heads off its top, so it takes the
+   right part of the floor only, coming up out of the light on its left. */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page-hero--team.page-hero--aurora {
+    --scene-h: clamp(150px, 26vw, 220px);
+  }
+}
+
+.team-peek__face {
+  display: block;
+  width: var(--peek-w);
+  aspect-ratio: 640 / 747;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: #0b1122;
+  box-shadow:
+    0 0 0 1px rgba(255, 168, 110, 0.16),
+    0 -12px 40px -14px rgba(0, 0, 0, 0.7);
+  -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 52%, transparent 96%);
+  transition: translate 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms ease;
+}
+
+.team-peek__face:hover,
+.team-peek__face:focus-visible {
+  translate: 0 -10px;
+  box-shadow:
+    0 0 0 1px rgba(255, 168, 110, 0.32),
+    0 -12px 40px -14px rgba(0, 0, 0, 0.7);
+}
+
+.team-peek__face:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--orange));
+  outline-offset: 3px;
+}
+
+.team-cue:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--orange));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Founders, Companies and Investors (23 Dec 2026) */
+
+/* The team's own skies (5.11): haze and ranges painted in each page's
+   colour, without the walkers, laid under the band's navy ridge and its
+   walkers as the team composed them - one picture per page, the width of
+   the ridge's art and standing on its foot. Where a narrow screen makes
+   the band taller than the picture, the sky above it carries on in the
+   picture's top colour. The pictures are the team's files as sent. The
+   band's top on Founders comes out at the terracotta the growth curve's
+   area uses (#dc8a67), so the two still meet without a seam. Since 5.11,
+   the only choice since 16.11. */
+:is(.page--founders, .page--companies, .page--investors) .grow-sky {
+  position: absolute;
+  inset: 0 0 calc(var(--grow-sky-drop, 0) * var(--grow-sky-w) * -1);
+  z-index: 0;
+  display: block;
+  background: var(--grow-sky-image) 50% 100% / 100% auto no-repeat, var(--grow-sky-fill);
+  pointer-events: none;
+}
+
+/* where the expertise chart's area runs into the band (Founders,
+   Investors and Companies' ridge, from 1024px), the band opens in that area's colour and eases
+   into the picture over its first 160px, so no edge shows where the two
+   meet */
+@media (min-width: 1024px) {
+  :is(.page--founders, .page--companies, .page--investors) .grow-sky {
+    background:
+      linear-gradient(180deg, var(--curve-sky) 0, transparent 160px),
+      var(--grow-sky-image) 50% 100% / 100% auto no-repeat,
+      var(--grow-sky-fill);
+  }
+}
+@media (max-width: 1023px) {
+
+  :is(.page--founders, .page--companies, .page--investors) .grow-sky {
+    right: auto;
+    left: min(0%, 50% - var(--ridge-art, 100%) * 0.37);
+    width: var(--ridge-art, 100%);
+  }
+}
+
+/* Contact (23 Dec 2026) */
+
+/* === end the copy of 25.10 === */
+
+/* === Contact: the coming-soon hero (10.11) ===
+   The team's wish: the hero of the coming-soon page here - the same dusk
+   photograph (background.webp) and its grade, the low sun breathing on the
+   left, faint stars, the warm overlay and the walker on the outcrop
+   looking out over the ranges (soon-mountains.svg, soon-overlay.svg, from
+   that page as they are). The hero takes the screen's height so the walker
+   has his ground under the copy; the copy keeps its place at the top left,
+   on the night sky and the dark slope. With reduced motion it stands still. */
+.page--contact .page-hero {
+  min-height: clamp(640px, 100svh, 980px);
+  align-items: start;
+  padding-top: clamp(150px, 23vh, 230px);
+  background: #080b13;
+}
+
+.soon-scene__sun {
+  z-index: 3;
+  top: auto;
+  right: auto;
+  bottom: -10%;
+  left: -34vw;
+  width: min(96vw, 1240px);
+  height: min(84%, 860px);
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 43% 40%, rgba(246, 146, 88, 0.94), rgba(204, 96, 52, 0.78) 26%, rgba(139, 66, 39, 0.42) 48%, rgba(86, 38, 26, 0.18) 66%, transparent 84%);
+  filter: blur(26px) saturate(0.78);
+  mix-blend-mode: plus-lighter;
+  opacity: 0.62;
+  transform-origin: 42% 50%;
+}
+
+.soon-scene__aurora {
+  z-index: 4;
+  width: 54vw;
+  height: 38%;
+  border-radius: 999px;
+  filter: blur(34px);
+  opacity: 0.36;
+  mix-blend-mode: screen;
+}
+
+.soon-scene__overlay {
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.2;
+  filter: sepia(0.22) saturate(1.8) hue-rotate(-26deg) brightness(0.92);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48%, rgba(0, 0, 0, 0.5) 64%, transparent 82%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 48%, rgba(0, 0, 0, 0.5) 64%, transparent 82%);
+}
+
+.soon-scene__mountains {
+  z-index: 7;
+  top: auto;
+  right: auto;
+  bottom: clamp(-148px, -13.2vh, -74px);
+  left: 50%;
+  width: max(100vw, 1443px);
+  height: auto;
+  max-width: none;
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0.98;
+  filter: saturate(1.04) contrast(1.08) brightness(1.02) drop-shadow(0 -28px 58px rgba(8, 11, 19, 0.4));
+}
+
+/* a phone or tablet: the page's lighter file, the photograph held a little
+   right, the ranges wider as on the coming-soon page, and room under the
+   copy for the walker and his outcrop */
+@media (max-width: 1023px) {
+  .page--contact .page-hero {
+    min-height: 0;
+    padding-bottom: clamp(300px, 64vw, 470px);
+  }
+
+  .soon-scene__sun {
+    bottom: -18%;
+    left: -48vw;
+    width: 152vw;
+    height: 66%;
+  }
+
+  .soon-scene__mountains {
+    bottom: clamp(-108px, -12vw, -62px);
+    width: max(150vw, 1060px);
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 520px) {
+  .soon-scene__sun {
+    bottom: -14%;
+    left: -68vw;
+    width: 178vw;
+    height: 58%;
+    filter: blur(23px);
+  }
+}
+
+/* a phone on its side: one short screen, the walker's outcrop lower, and
+   the copy across the sunset's middle, so the photograph a step darker
+   and the sun lower */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--contact .page-hero {
+    padding-bottom: clamp(200px, 30vw, 260px);
+  }
+
+  .soon-scene__sun {
+    bottom: -40%;
+    opacity: 0.4;
+  }
+
+  .soon-scene__mountains {
+    width: max(110vw, 900px);
+  }
+}
+
+/* Founders (23 Dec 2026) */
+
+/* place the texts at once, with no transition (22 Dec 2026) */
+.jn,
+.jn__step {
+  transition-property: none;
+}
