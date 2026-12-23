@@ -1,81 +1,18 @@
 /* styles only Companies uses (23 Dec 2026) */
 
-/* --- Companies palette: washed grey-brown taupe (same construction, new hues) --- */
-.page--companies .hero {
-  background: #b1a49c;
-}
-
-.page--companies .hero-content::before {
-  background: radial-gradient(
-    54% 52% at 36% 44%,
-    rgba(250, 246, 243, 0.55),
-    rgba(244, 238, 233, 0.28) 55%,
-    transparent 76%
-  );
-}
-
-.page--companies .hero-content .eyebrow {
-  color: rgba(88, 68, 54, 0.9);
-}
-
-.page--companies .hero-title {
-  color: #1a1512;
-}
-
-.page--companies .hero-tagline {
-  color: rgba(26, 21, 18, 0.78);
-}
-
-.page--companies .primary-cta {
-  color: #1a1512;
-  border-color: rgba(26, 21, 18, 0.4);
-  box-shadow:
-    inset 0 0 0 1px rgba(26, 21, 18, 0.08),
-    0 16px 44px -20px rgba(108, 88, 72, 0.45);
-}
-
-.page--companies .top-nav .wordmark {
-  color: #201a15;
-}
-
-.page--companies .top-nav__menu a {
-  color: rgba(32, 26, 21, 0.78);
-}
-
-.page--companies .top-nav__menu a:hover,
-.page--companies .top-nav__menu a[aria-current="page"] {
-  color: #201a15;
-}
-
-.page--companies .top-nav .nav-cta {
-  color: #201a15;
-  border-color: rgba(32, 26, 21, 0.45);
-}
-
-/* The client's pick (29.09): the architecture of proposal E - the
-   photograph in Design 2.0 colours, night-blue above and the evening light
-   caught low in the glass and steel - over the land of proposal C, which
-   keeps each page its own mountain colour (Figma's #5f545b and #313e59).
-   Type and controls are cream on the night sky. Investors takes a cool
-   light low in the lattice: the warm sunset on its blue read as a yellow
-   cast. --hz-sky is the night the filled pills write their label in. */
-/* Companies' land (10.11): the grey of its closing sky, the team's
-   picture behind the walkers (#585a66), so the hero's mountains, How We
-   Work and the band read as one colour; the mauve of Figma it had before
-   is ?ground=mauve. */
+/* companies colours (23 Dec 2026) */
 .page--companies {
-  --hz-sky: #161822;
-  --hz-field: #585a66;
-  --hz-ink: 240, 235, 233;
-  --hz-grade-top: #3a3452;
-  --hz-grade-low: #d27a58;
-  --hz-shade: 24, 24, 31;
-}
-
-/* fb-aud2: the land of the Companies hero (--hz-field #5f545b), not the
-   taupe #5f5853 it had been - the client saw the band's colour as off the page's */
-.page--companies {
-  --aud-ground-rgb: 88, 90, 102;
+  --co-paper: #f4ece3;
+  --hz-sky: #c7a68a;
+  --hz-field: #514137;
+  --hz-ink: 36, 28, 23;
+  --hz-halo: none;
+  --hz-cta-ground: transparent;
+  --aud-ground-rgb: 81, 65, 55;
+  --spine-line: #ff612c;
+  --spine-line-fade: rgba(255, 97, 44, 0.6);
+  --spine-line-2: rgba(244, 236, 231, 0.34);
+  --spine-dot-2: #f4ece7;
 }
 
 :root[data-ground="mauve"] .page--companies {
@@ -83,260 +20,387 @@
   --aud-ground-rgb: 95, 84, 91;
 }
 
-/* the markup opens a span right after the hyphen of "product-minded"; a
-   zero-width WORD JOINER at its start forbids a break on either side */
+/* hero picture (23 Dec 2026) */
+.page--companies .hz-photo {
+  background: url("../image-assets/companies/companies-waves-latte.webp") 100% 50% / cover no-repeat var(--hz-sky);
+}
+
+.page--companies .hz-photo picture,
+.page--companies .hero-noise {
+  display: none;
+}
+
+.page--companies .hz-photo::after {
+  content: none;
+}
+
+/* latte veil on small screens (23 Dec 2026) */
+@media (max-width: 960px) {
+  .page--companies .hz-photo {
+    background:
+      linear-gradient(180deg,
+        transparent 15%,
+        color-mix(in srgb, var(--hz-sky) 80%, transparent) 35%,
+        color-mix(in srgb, var(--hz-sky) 80%, transparent) 70%,
+        transparent 90%),
+      url("../image-assets/companies/companies-waves-latte.webp") 100% 50% / cover no-repeat var(--hz-sky);
+  }
+}
+
+/* hero text (23 Dec 2026) */
+.page--companies.page--horizon .hero-content .eyebrow {
+  color: #b34d20;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(81, 34, 13, 0.25);
+}
+
+.page--companies.page--horizon .hero-tagline {
+  color: rgb(20, 22, 31);
+}
+
+.page--companies.page--horizon .primary-cta:not(:hover, :focus-visible) {
+  border-color: rgba(20, 22, 31, 0.45);
+}
+
+/* menu over the hero (23 Dec 2026) */
+.page--companies .top-nav:not(.is-scrolled) .top-nav__menu a:not(:hover, :focus-visible, [aria-current="page"]) {
+  color: rgba(20, 22, 31, 0.84);
+}
+
+.page--companies .top-nav:not(.is-scrolled) .top-nav__menu--right a {
+  --route-dot: 110, 84, 76;
+}
+
+.page--companies .top-nav:not(.is-scrolled) .top-nav__menu--right a[href*="for-founders.html"] {
+  --route-dot: 163, 57, 14;
+}
+
+.page--companies .top-nav:not(.is-scrolled) .top-nav__menu--right a[href*="for-investors.html"] {
+  --route-dot: 54, 84, 135;
+}
+
+@media (min-width: 1024px) {
+  .page--companies .top-nav:not(.is-scrolled) {
+    background: linear-gradient(rgba(255, 226, 206, 0.26), rgba(255, 226, 206, 0.15) 55%, rgba(255, 226, 206, 0.05) 85%, transparent) border-box;
+  }
+}
+
+/* warm paper background (23 Dec 2026) */
+.page--companies .audience-page,
+.page--companies .aud-help,
+.page--companies .aud-expertise {
+  background: var(--co-paper);
+}
+
+/* how we work with companies (23 Dec 2026) */
+.page--companies .aud-work {
+  --work-gap: clamp(48px, 7vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  column-gap: var(--work-gap);
+  color: var(--aud-ink);
+  background: var(--co-paper);
+}
+
+/* brown waves background (23 Dec 2026) */
+.page--companies .aud-work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background: #7a5236;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), url("../image-assets/companies/hww-companies-waves-mask.webp");
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), url("../image-assets/companies/hww-companies-waves-mask.webp");
+  -webkit-mask-size: 100% 100%, cover;
+  mask-size: 100% 100%, cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* soft warm glows (23 Dec 2026) */
+.page--companies .aud-work::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 62% at 80% 34%, rgba(199, 160, 124, 0.24), rgba(199, 160, 124, 0) 72%),
+    radial-gradient(ellipse 52% 60% at 14% 72%, rgba(199, 160, 124, 0.135), rgba(199, 160, 124, 0) 70%);
+  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+}
+
+/* hide the old photo and dots (23 Dec 2026) */
+.page--companies .aud-work__photo,
+.page--companies .hww__dot {
+  display: none;
+}
+
+.page--companies .hww__item::after {
+  content: none;
+}
+
+.page--companies .aud-work__head {
+  position: relative;
+  margin: 0;
+}
+
+.page--companies .aud-work__title {
+  max-width: 11em;
+  color: var(--aud-ink);
+}
+
+/* space under the heading (23 Dec 2026) */
+.page--companies .aud-work__head::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 24px;
+}
+
+.page--companies .hww {
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* white glow behind the list (23 Dec 2026) */
+.page--companies .hww::before {
+  content: "";
+  position: absolute;
+  inset: -16% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.252) 55%, transparent);
+}
+
+.page--companies .hww__item {
+  display: block;
+  padding: clamp(20px, 2.5vw, 36px) 0;
+  border-bottom: 1px solid rgba(143, 100, 70, 0.22);
+}
+
+.page--companies .hww__item:first-child {
+  padding-top: 0;
+}
+
+.page--companies .hww__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.page--companies .hww__name {
+  min-height: 0;
+  max-width: none;
+  margin: 0 0 10px;
+  color: var(--aud-ink);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* keeps "product-minded" on one line (23 Dec 2026) */
 .page--companies .hww__name .aud-join::before {
   content: "\2060";
   content: "\2060" / "";
 }
-/* === end Founders and Investors charts === */
 
-/* === Companies: Our Expertise as a hub (5.11, after the team's reference) ===
-   The nine areas as circles on a ring round a core: the business at the
-   centre and the work that keeps it running round it, each with a line in
-   to it. The core tells the chosen area's detail; the hub shows them in
-   turn while it is in view, and pointing at a circle, focusing or clicking
-   it chooses it (script.js, "Expertise hub", which builds the hub from the
-   list). The chosen circle is the lit one: white, ringed in the accent,
-   its line drawn full. On arrival the core comes up first, then the
-   circles round the ring with their lines drawing in to it. The head stands
-   over it, as on Founders and Investors. From 1024px; under it
-   and without script, the list keeps the rail. */
-.aud-hub {
-  display: none;
+.page--companies .hww__copy {
+  max-width: none;
+  padding: 0;
+  color: rgba(28, 20, 25, 0.76);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
-@media (min-width: 1024px) {
-  .page--companies .aud-hub-wrap {
-    --hub-core: clamp(280px, 23vw, 340px);
-    --hub-node: clamp(124px, 10.4vw, 152px);
-    grid-column: 1 / -1;
-    margin-top: clamp(16px, 2vw, 32px);
-    padding-left: 0;
+/* orange line under the heading (23 Dec 2026) */
+.companies-work__line {
+  --line-h: clamp(40px, 4vw, 60px);
+  --line-draw: 1700ms;
+  --line-delay: 350ms;
+  position: absolute;
+  top: calc(100% - 0.5px);
+  left: 0;
+  width: calc(100% + var(--work-gap) - 28px);
+  height: var(--line-h);
+  pointer-events: none;
+}
+
+.companies-work__line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(255, 97, 44, 0.55)) drop-shadow(0 0 6px rgba(255, 97, 44, 0.35));
+}
+
+.companies-work__line path {
+  fill: none;
+  stroke: url(#companies-work-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.companies-work__point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 97, 44, 0.1), 0 0 10px rgba(255, 97, 44, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.companies-work__point::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 140, 90, 0.32), transparent);
+  opacity: 0.6;
+}
+
+/* one column on phones (23 Dec 2026) */
+@media (max-width: 767px) {
+  .page--companies .aud-work {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
   }
 
-  .page--companies .aud-hub-wrap .aud-expertise__list {
-    display: none;
+  .page--companies .aud-work__head::after {
+    margin-top: 18px;
   }
 
-  .page--companies .aud-hub {
-    position: relative;
-    display: block;
-    height: clamp(600px, 50vw, 740px);
+  .page--companies .hww__item {
+    padding: 22px 0;
   }
 
-  .aud-hub__links {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .aud-hub__link.is-active {
-    stroke: var(--aud-accent);
-    stroke-width: 1.6;
-  }
-
-  .aud-hub__arrow path {
-    fill: rgba(var(--aud-accent-rgb), 0.45);
-  }
-
-  .aud-hub__arrow--on path {
-    fill: var(--aud-accent);
-  }
-
-  .aud-hub__core p {
-    margin: 0;
-  }
-
-  .aud-hub__core-name {
-    color: var(--aud-ink);
-    font: 500 clamp(22px, 1.8vw, 27px) / 1.15 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
-    letter-spacing: -0.005em;
-    text-wrap: balance;
-  }
-
-  .aud-hub__core-more {
-    color: var(--aud-ink-soft);
-    font: 400 clamp(13.5px, 0.98vw, 15px) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
-    text-wrap: balance;
-  }
-
-  .aud-hub__core.is-fresh p {
-    animation: aud-hub-fresh 520ms var(--ease-out) both;
-  }
-
-  .aud-hub__core.is-fresh .aud-hub__core-more {
-    animation-delay: 80ms;
-  }
-
-  .aud-hub__node:hover {
-    border-color: rgba(var(--aud-accent-rgb), 0.55);
-    color: var(--aud-ink);
-  }
-
-  .aud-hub__node:focus-visible {
-    outline: 2px solid #b3401a;
-    outline-offset: 4px;
-  }
-
-  .aud-hub__node[aria-pressed="true"] {
-    border: 1.5px solid var(--aud-accent);
-    background: #fff;
-    color: var(--aud-ink);
-    box-shadow: 0 0 0 9px rgba(var(--aud-accent-rgb), 0.1);
+  .companies-work__line {
+    --line-h: 14px;
+    width: min(78%, 300px);
   }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
 
-  .page--companies .aud-hub__node {
-    --hub-delay: calc(260ms + var(--i) * 110ms);
+/* reveal on scroll (23 Dec 2026) */
+@media (prefers-reduced-motion: no-preference) {
+  .aud-work--companies.is-waiting :is(.aud-work__head, .hww__item) {
+    opacity: 0;
+    translate: 0 10px;
   }
 
-  .page--companies .aud-hub__link {
+  .aud-work--companies.is-in .aud-work__head {
+    transition: opacity 600ms ease, translate 600ms ease;
+  }
+
+  .aud-work--companies.is-in .hww__item {
+    transition:
+      opacity 600ms ease calc(200ms + var(--i) * 120ms),
+      translate 600ms ease calc(200ms + var(--i) * 120ms);
+  }
+
+  .companies-work__line path {
     stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 700ms var(--ease-out) calc(420ms + var(--i) * 110ms), stroke 360ms ease;
-  }
-
-  .page--companies .aud-hub-wrap.is-visible .aud-hub__core,
-  .page--companies .aud-hub-wrap.is-visible .aud-hub__node {
-    opacity: 1;
-    scale: 1;
-  }
-
-  .page--companies .aud-hub-wrap.is-visible .aud-hub__link {
     stroke-dashoffset: 0;
   }
-}
-/* === end Companies hub === */
 
-/* === Companies: the route on to the closing band (10.11) ===
-   The team liked how Founders' curve and Investors' ridge run into the
-   band below and missed it here. Under the hub, a ridge in the band's own
-   grey (the land's colour, --hz-field) with the orange route along its
-   crest: it draws in from the left as it comes into view, in the hero's
-   trail's own shape (16.12, the team: as the hero's chart), lit by a dot
-   where the hero has its four checkpoints, and runs on at the edges at
-   its own heights (--ridge-start, --ridge-end), so the section ends at
-   the ridge's foot and the band rises out of it.
-   From 1024px; a phone keeps the list and the plain cream. */
-.page--companies {
-  --curve-sky: var(--hz-field);
+  .is-waiting .companies-work__line path {
+    stroke-dashoffset: 1;
+  }
+
+  .is-in .companies-work__line path {
+    transition: stroke-dashoffset var(--line-draw) cubic-bezier(0.45, 0, 0.25, 1) var(--line-delay);
+  }
+
+  .is-waiting .companies-work__point {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .is-in .companies-work__point {
+    transition:
+      opacity 500ms ease calc(var(--line-delay) + var(--at) * var(--line-draw) - 150ms),
+      scale 600ms cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(var(--line-delay) + var(--at) * var(--line-draw) - 150ms);
+  }
+
+  .is-in .companies-work__point::after {
+    animation: companies-work-glow 5s ease-in-out calc(var(--line-delay) + var(--line-draw)) infinite alternate;
+  }
 }
 
+@keyframes companies-work-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+/* our expertise colours, layout is in founders.css (23 Dec 2026) */
+.xp--companies {
+  --jn-bg: var(--co-paper);
+  --jn-title: #241c17;
+  --jn-text: #241c17;
+  --xc: #987052;
+  --xc-rgb: 152, 112, 82;
+  --xg-rgb: 180, 139, 103;
+  --xg-a: 0.4;
+  --jn-w: min(250px, 17.5vw);
+}
+
+.xp--companies :is(.jn__name, .jn__copy) {
+  display: block;
+}
+
+.jn__name {
+  margin: 0 0 8px;
+  color: var(--jn-text);
+  font: 500 var(--fs-h4) / 1.25 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.jn__name:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jn.is-waiting .jn__name {
+    opacity: 0;
+    translate: 0 var(--jn-rise, 8px);
+  }
+
+  .jn.is-in .jn__name {
+    transition:
+      opacity 700ms ease calc(var(--jn-when) * var(--jn-draw) + 250ms),
+      translate 700ms ease calc(var(--jn-when) * var(--jn-draw) + 250ms);
+  }
+}
+
+/* hide the old line under our expertise (23 Dec 2026) */
 .aud-ridge {
   display: none;
 }
 
-@media (min-width: 1024px) {
-  .page--companies .aud-expertise {
-    z-index: 1;
-    padding-bottom: 0;
-  }
-
-  .page--companies .aud-ridge {
-    --ridge-h: clamp(150px, 12.5vw, 200px);
-    position: relative;
-    display: block;
-    grid-column: 1 / -1;
-    height: var(--ridge-h);
-    margin-top: clamp(8px, 1.4vw, 24px);
-  }
-
-  /* past the column, out to the window's edges, each at the line's height
-     there with the band's sky under it (a little past the edges, which
-     the root clips) */
-  .page--companies .aud-ridge::before,
-  .page--companies .aud-ridge::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-  }
-
-  .page--companies .aud-ridge::before {
-    bottom: -3px;
-    left: calc(100% - 1px);
-    box-sizing: border-box;
-    width: calc(var(--aud-section-x) + 8px);
-    height: calc(var(--ridge-h) * var(--ridge-end) + 4px);
-    border-top: 2px solid var(--aud-accent);
-    background: var(--curve-sky);
-  }
-
-  .page--companies .aud-ridge::after {
-    right: calc(100% - 1px);
-    bottom: -3px;
-    box-sizing: border-box;
-    width: calc(var(--aud-section-x) + 8px);
-    height: calc(var(--ridge-h) * var(--ridge-start, 0) + 4px);
-    border-top: 2px solid var(--aud-accent);
-    background: var(--curve-sky);
-  }
-
-  .aud-ridge__chart {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .aud-ridge__area {
-    fill: var(--curve-sky);
-  }
-
-  .aud-ridge__line {
-    fill: none;
-    stroke: var(--aud-accent);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-  }
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-
-  .aud-ridge.is-visible .aud-ridge__chart {
-    clip-path: inset(-12px -8px -12px 0);
-  }
-
-  .page--companies .aud-ridge::before {
-    clip-path: inset(-2px 100% 0 0);
-    transition: clip-path 400ms linear 1700ms;
-  }
-
-  .page--companies .aud-ridge.is-visible::before {
-    clip-path: inset(-2px 0 0 0);
-  }
-
-  .aud-ridge__dot:nth-of-type(1) { transition-delay: 450ms; }
-  .aud-ridge__dot:nth-of-type(2) { transition-delay: 880ms; }
-  .aud-ridge__dot:nth-of-type(3) { transition-delay: 1420ms; }
-  .aud-ridge__dot:nth-of-type(4) { transition-delay: 1640ms; }
-
-  .aud-ridge.is-visible .aud-ridge__dot {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-/* Companies and Investors: the page colour itself (--hz-field), clearing
-   a little towards the horizon behind the walkers */
+/* closing band colour (23 Dec 2026) */
 .page--companies .aud-grow {
   --grow-sky-top: var(--hz-field);
   --grow-sky-mid: var(--hz-field);
-  --grow-sky-low: #646672;
+  --grow-sky-low: var(--hz-field);
+  --focus-ring: #f0ebe9;
 }
 
-:root[data-ground="mauve"] .page--companies .aud-grow {
-  --grow-sky-low: #6a5e65;
-}
-
-.page--companies .grow-sky {
-  --grow-sky-image: url("../image-assets/companies/grow-sky-companies.jpg");
-  --grow-sky-fill: #575965;
+/* far mountains (23 Dec 2026) */
+.page--companies .aud-grow .grow-sky {
+  --grow-sky-drop: 0.053;
+  background: url("../image-assets/others/footer-mountains.webp") 50% 100% / 100% auto no-repeat;
 }

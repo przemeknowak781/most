@@ -45,6 +45,9 @@ const RIDGE = (() => {
 /* checkpoint positions across the width (22 Dec 2026) */
 const STOPS = [0.12, 0.247, 0.373, 0.5, 0.627, 0.753, 0.88];
 
+/* nine checkpoints for Companies (23 Dec 2026) */
+const STOPS_NINE = Array.from({ length: 9 }, (_, i) => 0.115 + i * 0.09625);
+
 /* height of the ridge at a point across the width (22 Dec 2026) */
 function ridgeAt(t) {
   let k = 0;
@@ -56,7 +59,8 @@ function ridgeAt(t) {
 function setupExpertiseJourney(root) {
   if (!root) return;
   const steps = [...root.querySelectorAll(".jn__step")];
-  const ys = STOPS.map(ridgeAt);
+  const stops = steps.length === 9 ? STOPS_NINE : STOPS;
+  const ys = stops.map(ridgeAt);
   const wide = "M" + RIDGE.map(([x, y]) => `${(x * 1000).toFixed(1)} ${(y * 100).toFixed(2)}`).join("L");
 
   /* hill fill and line (22 Dec 2026) */
@@ -74,9 +78,9 @@ function setupExpertiseJourney(root) {
   /* texts alternate below and above the line (22 Dec 2026) */
   steps.forEach((step, i) => {
     step.classList.add(i % 2 ? "jn__step--above" : "jn__step--below");
-    step.style.setProperty("--jn-x", `${STOPS[i] * 100}%`);
+    step.style.setProperty("--jn-x", `${stops[i] * 100}%`);
     step.style.setProperty("--jn-y", ys[i]);
-    step.style.setProperty("--jn-t", STOPS[i]);
+    step.style.setProperty("--jn-t", stops[i]);
     step.style.setProperty("--jn-i", i);
     step.style.setProperty("--jn-n", steps.length);
     step.insertAdjacentHTML("afterbegin", '<span class="jn__dot" aria-hidden="true"></span>');
@@ -97,7 +101,7 @@ function setupExpertiseJourney(root) {
       const above = step.classList.contains("jn__step--above");
       const half = step.offsetWidth / 2 + 8;
       let reach = 0;
-      for (let px = STOPS[i] * width - half; px <= STOPS[i] * width + half; px += 4) {
+      for (let px = stops[i] * width - half; px <= stops[i] * width + half; px += 4) {
         const rise = (ridgeAt(px / width) - ys[i]) * height;
         reach = Math.max(reach, above ? -rise : rise);
       }

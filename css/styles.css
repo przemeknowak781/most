@@ -1788,17 +1788,6 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   initial-value: 0;
 }
 
-@media (min-width: 1024px) {
-
-  @keyframes aud-hub-fresh {
-    from {
-      opacity: 0;
-      translate: 0 8px;
-    }
-  }
-}
-/* === end Companies route on to the band === */
-
 /* ===================================================================
    ROUTE SHORTCUTS
    The client's review asks for the same three-route shortcut on Our
