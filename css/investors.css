@@ -1,0 +1,470 @@
+/* styles only Investors uses (23 Dec 2026) */
+
+/* --- Investors palette: washed slate blue (same construction, new hues) --- */
+.page--investors .hero {
+  background: #a3adbd;
+}
+
+.page--investors .hero-content::before {
+  background: radial-gradient(
+    54% 52% at 36% 44%,
+    rgba(244, 248, 252, 0.55),
+    rgba(236, 242, 248, 0.28) 55%,
+    transparent 76%
+  );
+}
+
+.page--investors .hero-content .eyebrow {
+  color: rgba(47, 65, 94, 0.9);
+}
+
+.page--investors .hero-title {
+  color: #12161d;
+}
+
+.page--investors .hero-tagline {
+  color: rgba(18, 22, 29, 0.78);
+}
+
+.page--investors .primary-cta {
+  color: #12161d;
+  border-color: rgba(18, 22, 29, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(18, 22, 29, 0.08),
+    0 16px 44px -20px rgba(78, 94, 118, 0.45);
+}
+
+.page--investors .top-nav .wordmark {
+  color: #1a222f;
+}
+
+.page--investors .top-nav__menu a {
+  color: rgba(26, 34, 47, 0.78);
+}
+
+.page--investors .top-nav__menu a:hover,
+.page--investors .top-nav__menu a[aria-current="page"] {
+  color: #1a222f;
+}
+
+.page--investors .top-nav .nav-cta {
+  color: #1a222f;
+  border-color: rgba(26, 34, 47, 0.45);
+}
+
+.page--investors {
+  --hz-sky: #161822;
+  --hz-field: #313e59;
+  --hz-ink: 240, 235, 233;
+  --hz-grade-top: #26395c;
+  --hz-grade-low: #8fa4c6;
+  --hz-shade: 12, 16, 28;
+}
+
+.page--investors {
+  --aud-ground-rgb: 49, 62, 89;
+}
+
+/* Companies and Investors (16.12): the hero's architecture closer, laid
+   the same way on the page's ground - Companies' concrete waves, Investors'
+   concrete fins - held to the right of the title. Before it Companies had
+   the hero's photograph mirrored (10.11), a pencil sketch (24.11) and a
+   portico in mist (1.12), all gone; Investors' mist of 1.12 is ?hww=mist,
+   its fluted glass ?hww=flutes. */
+.page--investors .aud-work__photo--flutes,
+.page--investors .aud-work__photo--mist {
+  display: none;
+}
+
+:root[data-hww="flutes"] .page--investors .aud-work__photo--flutes,
+:root[data-hww="mist"] .page--investors .aud-work__photo--mist {
+  display: block;
+}
+
+.page--investors {
+  --curve-sky: var(--hz-field);
+}
+
+.aud-curve__chart,
+.aud-curve__num {
+  display: none;
+}
+
+/* the words keep no fixed spaces, so that they fit the curve's narrow
+   columns; the last line is kept from standing alone this way instead */
+.page--investors .aud-curve .aud-expertise__list li {
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+
+  /* the section ends at the curve's foot, over the band below so the
+     line's lower half shows on it */
+  .page--investors .aud-expertise {
+    z-index: 1;
+    padding-bottom: 0;
+  }
+
+  .page--investors .aud-curve {
+    --curve-plot: clamp(240px, 21vw, 330px);
+    /* from a point up to its words: clear of the curve where it climbs
+       most steeply across the column (an eighth of the plot) */
+    --curve-lead: calc(var(--curve-plot) * 0.12 + 16px);
+    /* room over the plot for the top points' words */
+    --curve-head: clamp(140px, 10vw, 150px);
+    --curve-cols: 7;
+    /* where the line meets the column's right edge, as a share of the
+       plot's height: the run-on to the window's edge keeps that height;
+       and where it leaves the left one (the foot, unless the line starts
+       higher, as Investors' hero trail does) */
+    --curve-end: 1;
+    --curve-start: 0;
+    grid-column: 1 / -1;
+    margin-top: clamp(24px, 3vw, 48px);
+    padding: var(--curve-head) 0 0;
+  }
+
+  /* past the column, out to the window's edges, each at the line's height
+     there with the band's sky under it: the top at the right, the start
+     at the left (the foot on Founders) */
+  .page--investors .aud-curve::before,
+  .page--investors .aud-curve::after {
+    content: "";
+    position: absolute;
+    width: var(--aud-section-x);
+    pointer-events: none;
+  }
+
+  .page--investors .aud-curve::before {
+    bottom: -3px;
+    left: calc(100% - 1px);
+    /* a little past the window edge (the root clips x): the gutter alone
+       stopped a pixel short and left a cream hairline at the right edge */
+    width: calc(var(--aud-section-x) + 8px);
+    /* the border inside the height, so its 2px sit on the line's own
+       (they stood 2px above it, a step where the line meets the edge) */
+    box-sizing: border-box;
+    height: calc(var(--curve-plot) * var(--curve-end) + 4px);
+    border-top: 2px solid var(--aud-accent);
+    background: var(--curve-sky);
+  }
+
+  /* as the right's, mirrored (16.12: Investors' line starts above the
+     foot, so its run-on keeps that height with the sky under it) */
+  .page--investors .aud-curve::after {
+    right: calc(100% - 1px);
+    bottom: -3px;
+    width: calc(var(--aud-section-x) + 8px);
+    box-sizing: border-box;
+    height: calc(var(--curve-plot) * var(--curve-start) + 4px);
+    border-top: 2px solid var(--aud-accent);
+    background: var(--curve-sky);
+  }
+
+  .page--investors .aud-curve__chart {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: var(--curve-plot);
+    overflow: visible;
+  }
+
+  /* run a few units past the box's right and lower edges, under the
+     run-on and over the band, so that no seam of cream shows */
+  .aud-curve__area {
+    fill: var(--curve-sky);
+  }
+
+  .aud-curve__rules {
+    fill: none;
+    stroke: rgba(28, 20, 25, 0.22);
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .aud-curve:not(:has(li:hover)) .aud-curve__band:nth-of-type(1),
+  .aud-curve:has(li:nth-child(1):hover) .aud-curve__band:nth-of-type(1),
+  .aud-curve:has(li:nth-child(2):hover) .aud-curve__band:nth-of-type(2),
+  .aud-curve:has(li:nth-child(3):hover) .aud-curve__band:nth-of-type(3),
+  .aud-curve:has(li:nth-child(4):hover) .aud-curve__band:nth-of-type(4),
+  .aud-curve:has(li:nth-child(5):hover) .aud-curve__band:nth-of-type(5),
+  .aud-curve:has(li:nth-child(6):hover) .aud-curve__band:nth-of-type(6),
+  .aud-curve:has(li:nth-child(7):hover) .aud-curve__band:nth-of-type(7) {
+    opacity: 1;
+  }
+
+  .aud-curve__line {
+    fill: none;
+    stroke: var(--aud-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .page--investors .aud-curve .aud-expertise__list {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: var(--curve-plot);
+  }
+
+  /* a column: the plot's height under the head's (its band and rule are
+     in the chart) */
+  .page--investors .aud-curve .aud-expertise__list li {
+    --curve-band: 0;
+    position: absolute;
+    top: calc(-1 * var(--curve-head));
+    bottom: 0;
+    left: calc(var(--i) * 100% / var(--curve-cols));
+    width: calc(100% / var(--curve-cols));
+    max-width: none;
+    padding: 0;
+    background: none;
+    transition: --curve-band 360ms ease;
+  }
+
+  .page--investors .aud-curve .aud-expertise__list:not(:hover) li:first-child,
+  .page--investors .aud-curve .aud-expertise__list li:hover {
+    --curve-band: 1;
+  }
+
+  /* the point, on the curve: ringed in the cream so the line passes under
+     it, and haloed in the lit column */
+  .page--investors .aud-curve .aud-expertise__list li::before {
+    content: "";
+    top: auto;
+    bottom: calc(var(--curve-plot) * var(--y));
+    left: 50%;
+    z-index: 2;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--aud-accent);
+    box-shadow:
+      0 0 0 3px var(--light),
+      0 0 0 calc(3px + 6px * var(--curve-band)) rgba(var(--aud-accent-rgb), 0.18);
+    transform: translate(-50%, 50%);
+  }
+
+  .page--investors .aud-curve .aud-expertise__list li::after {
+    content: none;
+  }
+
+  /* the words over the point, the number over the words, and a dotted lead
+     down to the point; --lift (a share of the plot) raises one area's
+     words further where the line climbs steeply across its column
+     (Investors' 06 on the hero's trail, 16.12) */
+  .page--investors .aud-curve__label {
+    position: absolute;
+    right: clamp(6px, 0.7vw, 12px);
+    bottom: calc(var(--curve-plot) * (var(--y) + var(--lift, 0)) + var(--curve-lead));
+    left: clamp(6px, 0.7vw, 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(28, 20, 25, 0.78);
+    font: 400 clamp(13.5px, 1.02vw, 15.5px) / 1.45 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+    text-align: center;
+    text-wrap: balance;
+    transition: color 360ms ease;
+  }
+
+  .page--investors .aud-curve__label::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    width: 1px;
+    height: calc(var(--curve-lead) + var(--curve-plot) * var(--lift, 0) - 18px);
+    background: repeating-linear-gradient(180deg, rgba(var(--aud-accent-rgb), 0.7) 0 2px, transparent 2px 5px);
+  }
+
+  .page--investors .aud-curve__num {
+    display: block;
+    color: var(--aud-ink-soft);
+    font: 500 12px / 1 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+    letter-spacing: 0.2em;
+    transition: color 360ms ease;
+  }
+
+  .page--investors .aud-curve .aud-expertise__list:not(:hover) li:first-child .aud-curve__label,
+  .page--investors .aud-curve .aud-expertise__list li:hover .aud-curve__label {
+    color: var(--aud-ink);
+  }
+
+  .page--investors .aud-curve .aud-expertise__list:not(:hover) li:first-child .aud-curve__num,
+  .page--investors .aud-curve .aud-expertise__list li:hover .aud-curve__num {
+    color: #b3401a;
+  }
+}
+
+/* the drawing-in: the chart uncovered from the left over 1.8s, each point
+   and its words a moment after the line passes their column */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .page--investors .aud-curve__chart {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1800ms cubic-bezier(0.4, 0, 0.3, 1);
+  }
+
+  .page--investors .aud-curve.is-visible .aud-curve__chart {
+    clip-path: inset(-12px -8px -12px 0);
+  }
+
+  .page--investors .aud-curve::before {
+    clip-path: inset(-2px 100% 0 0);
+    transition: clip-path 400ms linear 1700ms;
+  }
+
+  .page--investors .aud-curve.is-visible::before {
+    clip-path: inset(-2px 0 0 0);
+  }
+
+  .page--investors .aud-curve.is-visible .aud-expertise__list li::before,
+  .page--investors .aud-curve.is-visible .aud-curve__label {
+    opacity: 1;
+  }
+}
+
+.page--investors .aud-grow {
+  --grow-sky-top: var(--hz-field);
+  --grow-sky-mid: var(--hz-field);
+  --grow-sky-low: #384766;
+}
+/* === end OUR TEAM: SCROLL CUE === */
+
+/* the glass facade behind How We Work, shown only by ?hww=columns */
+.aud-work__photo--facade {
+  display: none;
+}
+
+/* === ?hww=columns (a preview, the meeting of 25.10) ===
+   How We Work on Investors read too quiet - one slate band after the lit
+   hero. This shows it on the facade with vertical divisions proposed
+   earlier (the glass facade's mullions, band-investors; Companies' concrete
+   fins were set aside on 10.11), with as much presence as the hero has:
+   the photograph greyed and coloured by the hero's own grade (--hz-grade-*), strong
+   behind the title and fading through the points into the page's ground,
+   so neither band reads saturated next to a washed-out one. Founders
+   keeps its own section. */
+:root[data-hww="columns"] .page--investors .aud-work__photo:not(.aud-work__photo--facade) {
+  display: none;
+}
+
+:root[data-hww="columns"] .page--investors .aud-work__photo--facade {
+  display: block;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.6) 52%, rgba(0, 0, 0, 0.28) 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.6) 52%, rgba(0, 0, 0, 0.28) 76%, transparent 100%);
+}
+
+:root[data-hww="columns"] .page--investors .aud-work__photo--facade img {
+  filter: grayscale(1) contrast(1.08) brightness(0.62);
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+:root[data-hww="columns"] .page--investors .aud-work__photo--facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--hz-grade-top) 0%, var(--hz-grade-low) 100%);
+  mix-blend-mode: color;
+  opacity: 0.8;
+}
+
+/* the title's band a touch deeper on the left, where the title stands */
+:root[data-hww="columns"] .page--investors .aud-work__photo--facade picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(var(--aud-ground-rgb), 0.55), rgba(var(--aud-ground-rgb), 0.15) 50%, transparent 80%);
+}
+
+:root[data-hww="columns"] .page--investors .aud-work__photo--facade picture {
+  position: absolute;
+  inset: 0;
+}
+
+.page--investors .grow-sky {
+  --grow-sky-image: url("../image-assets/investors/grow-sky-investors.jpg");
+  --grow-sky-fill: #32405b;
+  --grow-sky-drop: 0.009;
+}
+/* === end Contact coming-soon hero === */
+
+/* === Heroes as Founders' (16.12) ===
+   The team liked Founders' stairs - architecture as light and shade alone,
+   faint over the page's colour - and asked for exactly that on Companies
+   and Investors with other architecture, then sent their own cut-outs for
+   it: Companies' board-formed concrete floors in waves, Investors' tall
+   concrete fins. Each is laid as a relief on a gradient of the page's
+   colour with soft-light, through Founders' fade (strongest at the top
+   right, gone before the copy) and the cut-out's own edge (arch-hero.py in
+   the private repository's docs/tools), at 16:9 as the team drew them,
+   with an upright cut for phones. They replace the portico and tower of
+   6.12 and the mist of 1.12; Investors keeps the mist (?investors=mist)
+   and the fluted glass (?investors=flutes) as previews, loaded only when
+   chosen. */
+.page--investors .hz-photo--flutes,
+.page--investors .hz-photo--mist {
+  display: none;
+}
+
+:root[data-investors="mist"] .page--investors .hz-photo--mist {
+  display: block;
+}
+
+:root[data-investors] .page--investors .hz-photo--art {
+  display: none;
+}
+/* === end Heroes in mist === */
+
+/* === Hero variants (16.11, 24.11; previews) ===
+   The team found the lines in Founders' and Investors' skies too alike and
+   looked at other pictures, keeping today's heroes as they are:
+     ?investors=towers  glass towers seen from below, in slate blue
+   (The arc of fins on all three pages was set aside on 24.11, the
+   staircase became Founders' own hero; Companies' grid, lattice and
+   slabs went on 1.12 with its other options.) Photographs from the project's
+   library graded into each page's palette (docs/tools/hero-grade.py in
+   the private repository); each lies over the hero's own picture with a
+   shade where the copy stands. */
+:root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* the picture under a shade of the night where the copy stands, deeper
+     than the hero's own (these pictures carry more light across) */
+  background:
+    radial-gradient(ellipse 62% 64% at 26% 36%, rgba(var(--hz-shade), 0.62), rgba(var(--hz-shade), 0.34) 58%, transparent 86%),
+    var(--hero-art) var(--hero-art-pos, 50% 50%) / cover no-repeat;
+  transform-origin: 0 100%;
+}
+
+/* below a laptop the copy runs the width of the screen: the shade too */
+@media (max-width: 1023px) {
+  :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
+    background:
+      linear-gradient(180deg, rgba(var(--hz-shade), 0.5) 0%, rgba(var(--hz-shade), 0.42) 45%, rgba(var(--hz-shade), 0.1) 75%, transparent 90%),
+      var(--hero-art) var(--hero-art-pos, 50% 50%) / cover no-repeat;
+  }
+}
+
+:root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
+  --hero-art: url("../image-assets/investors/hero-investors-towers.webp");
+  --hero-art-pos: 50% 30%;
+}
+
+@media (max-width: 1023px) {
+
+  :root[data-investors="towers"] .page--investors .hz-photo--flutes::before {
+    --hero-art: url("../image-assets/investors/hero-investors-towers-1024.webp");
+  }
+}

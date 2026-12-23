@@ -27,6 +27,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # build the stylesheet from the css files (23 Dec 2026)
+      - name: Build stylesheet
+        run: node docs/tools/build-css.js
+
       # Publish the site only: the working notes (*.md, docs/) and the repo
       # plumbing stay out of the public build.
       - name: Stage site files
@@ -48,7 +52,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '_site'
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment

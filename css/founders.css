@@ -1,0 +1,1053 @@
+/* styles only Founders uses (23 Dec 2026) */
+
+.page--founders .top-nav:not(.is-scrolled) .top-nav__menu--right a {
+  --route-dot: 163, 57, 14;
+}
+
+.page--founders .top-nav:not(.is-scrolled) .top-nav__menu--right a[href*="for-companies.html"] {
+  --route-dot: 110, 84, 76;
+}
+
+.page--founders .top-nav:not(.is-scrolled) .top-nav__menu--right a[href*="for-investors.html"] {
+  --route-dot: 54, 84, 135;
+}
+
+/* --- photographic skies ---
+   The Figma scene is untouched: the ridge silhouette, the walker on it and
+   the copy all stay exactly where they are. Only the flat painted sky
+   behind them is swapped for a photograph, so the photo is the backdrop
+   and never the scene. */
+
+/* The client's ask (29.09): the architecture of the Companies and Investors
+   skies in this one, so the three read as a set, with the scene, the ridge
+   and the colours left as they are. Since 24.11 (the team's pick from the
+   previews of 16.11) it is a concrete staircase climbing to the right,
+   as light and shade alone (hero-founders-stairs), laid over the
+   terracotta on the soft-light blend so the steps rise in the sky's own
+   colour - clearest at the top right, fading before the copy. The fins
+   of Companies that stood there from 10.11 are ?founders=fins. */
+.page--founders .fnd-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(118% 76% at 76% 4%, rgba(255, 197, 160, 0.38), transparent 60%),
+    linear-gradient(179deg, var(--fnd-sky-high) 0%, var(--fnd-sky) 46%, var(--fnd-sky-low) 100%);
+}
+
+.page--founders .fnd-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../image-assets/founders/hero-founders-stairs.webp") 60% 40% / cover no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(110% 130% at 88% 4%, #000 26%, rgba(0, 0, 0, 0.55) 56%, transparent 86%);
+  mask-image: radial-gradient(110% 130% at 88% 4%, #000 26%, rgba(0, 0, 0, 0.55) 56%, transparent 86%);
+}
+
+/* a small laptop: the tagline reaches under the stairs, a step fainter */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .page--founders .fnd-photo::after {
+    opacity: 0.72;
+  }
+}
+
+/* below a laptop the copy runs wider: the stairs keep to the top right */
+@media (max-width: 1023px) {
+  .page--founders .fnd-photo::after {
+    background-image: url("../image-assets/founders/hero-founders-stairs-1024.webp");
+    opacity: 0.7;
+    -webkit-mask-image: radial-gradient(90% 70% at 100% 0%, #000 20%, rgba(0, 0, 0, 0.4) 55%, transparent 82%);
+    mask-image: radial-gradient(90% 70% at 100% 0%, #000 20%, rgba(0, 0, 0, 0.4) 55%, transparent 82%);
+  }
+}
+
+/* ?founders=fins: the fins of Companies, faint, as from 10.11 to 24.11 */
+:root[data-founders="fins"] .page--founders .fnd-photo::after {
+  background-image: url("../image-assets/founders/founders-fins.webp");
+  background-position: 50% 40%;
+  opacity: 0.7;
+  -webkit-mask-image: radial-gradient(95% 120% at 88% 0%, #000 22%, rgba(0, 0, 0, 0.5) 52%, transparent 82%);
+  mask-image: radial-gradient(95% 120% at 88% 0%, #000 22%, rgba(0, 0, 0, 0.5) 52%, transparent 82%);
+}
+
+@media (max-width: 1023px) {
+  :root[data-founders="fins"] .page--founders .fnd-photo::after {
+    background-image: url("../image-assets/founders/founders-fins-1024.webp");
+  }
+}
+
+@media (max-width: 767px) {
+  :root[data-founders="fins"] .page--founders .fnd-photo::after {
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(110% 60% at 80% 0%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(110% 60% at 80% 0%, #000 20%, transparent 80%);
+  }
+}
+
+@media (max-width: 480px) and (max-aspect-ratio: 3/4) {
+  :root[data-founders="fins"] .page--founders .fnd-photo::after {
+    background-image: url("../image-assets/founders/founders-fins-crop.webp");
+  }
+}
+
+/* --- the architecture, gently ---
+   Three different ideas rather than three shades of one. All three are
+   held at the same colour intensity as m2, so what separates them is the
+   motif and nothing else. Like the mist, none of them takes a grade. */
+
+/* --- the architecture, read as architecture ---
+   The first set leaned abstract - a curve, a shadow, a stone. These three
+   are unmistakably built: an arcade, a coffered ceiling, the soffit of a
+   stair. Each is still cropped inside the fabric, so no roofline, no
+   corner of a building and no sky ever enters the frame, and the colour
+   paragraph of the prompt is the one from the first set, word for word,
+   so the tonality carries over. */
+
+/* --- contemporary architecture ---
+   Same colour paragraph again, subject moved to the present day. */
+
+/* ============ FOUNDERS SCENE (Figma 2795:1228) ============
+   A flat terracotta sky, the ridge silhouette lifted straight out of the
+   Figma frame, and the single founder walking it. The whole scene runs off
+   five tokens, so repainting it is a token swap, not a rewrite. */
+.page--founders {
+  --fnd-sky-high: #dc8a67;
+  --fnd-sky: #d17e5f;
+  --fnd-sky-low: #c46f51;
+  --fnd-land: #161822;
+  --fnd-ink: #14161f;
+  --scene-cream: #f4ece7;
+  --scene-ground: var(--fnd-land);
+  --spine-line: rgba(244, 236, 231, 0.6);
+  --spine-line-fade: rgba(244, 236, 231, 0.22);
+  /* Every spine starts on the same open ring with a soft halo (Founders,
+     Companies, Investors alike); only its colour follows the spine line,
+     cream here because orange vanishes on terracotta. */
+  --spine-dot: transparent;
+  --spine-dot-ring: inset 0 0 0 2px var(--scene-cream), 0 0 0 5px rgba(244, 236, 231, 0.15);
+  /* 67svh is the Figma ratio; the px+vw floor keeps the small left peak clear
+     of the CTA on short, wide windows, where the art scales by width but the
+     copy still has to fit the height; the cap stops the crossing falling out
+     of the hero entirely on a landscape phone.
+     All of that assumes the copy as set. A reader who widens the text's
+     spacing (WCAG 1.4.12) or enlarges it makes the copy taller, and Learn
+     more landed on the ridge; so script measures the copy's foot
+     (--scene-copy-foot, setupSceneClearance) and the crossing never comes
+     up closer to it than the land's highest rise under the copy column
+     (0.035 of the art's width) plus 16px. As set, the crossing is lower
+     than that at every window size, so nothing moves. Horizon too. */
+  --scene-cross: max(calc(var(--scene-copy-foot, 0px) + 0.035 * 100vw + 16px), min(calc(100svh - 36px), max(67svh, 560px + 7.74vw)));
+}
+
+.page--founders .fnd-scene {
+  position: relative;
+}
+
+/* The ridge is 0.59595 as tall as it is wide, and its crossing sits 0.36532
+   of that width below its own top. Pin those two and the copy is never
+   swallowed, however wide or short the window gets. */
+.page--founders .hero {
+  --fnd-art-w: 100vw;
+  --fnd-art-x: 0px;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--fnd-land);
+}
+
+.page--founders .fnd-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(118% 76% at 76% 4%, rgba(255, 197, 160, 0.38), transparent 60%),
+    linear-gradient(179deg, var(--fnd-sky-high) 0%, var(--fnd-sky) 46%, var(--fnd-sky-low) 100%);
+}
+
+/* The ridge is the one from the Coming Soon page, with its own wanderer cut
+   out of the silhouette - the same figure-free ridge the Companies and
+   Investors pages carry. The wanderer standing on it now is a separate
+   figure, stepping off the outcrop towards the summit, drawn in the land's
+   colour so that where it meets the rock the two are one silhouette. The
+   relationship carries over intact: a dark silhouette against a bright sky,
+   which is what lets a figure that size read at all.
+
+   The artwork's own constants, measured off the path: it is 0.45600 as tall
+   as it is wide (1443 x 658), and the outcrop the wanderer stands on sits
+   0.24047 of that width below its own top. That outcrop is what
+   --scene-cross pins to - the left edge runs to the top corner here, so the
+   crossing the old artwork was anchored by does not exist. */
+.page--founders .fnd-ridge {
+  position: absolute;
+  left: var(--fnd-art-x);
+  top: calc(var(--scene-cross) - 0.24047 * var(--fnd-art-w));
+  z-index: -2;
+  width: var(--fnd-art-w);
+  height: auto;
+  aspect-ratio: 1443 / 658;
+  /* Mirrored. The land runs to its top left corner in the original, which
+     put the steep mass straight under the copy; flipped, that mass sits on
+     the right, the copy column falls on open sky, and the wanderer lands
+     just clear of it. The outcrop keeps its depth, so the anchor above is
+     unaffected. */
+  transform: scaleX(-1);
+  color: var(--fnd-land);
+  pointer-events: none;
+}
+
+.page--founders .fnd-ridge__land {
+  fill: currentColor;
+}
+
+/* The founder's route (the meeting of 25.10) shares the ridge's box, so it
+   stays on the terrain at every width; it is drawn in screen coordinates,
+   so it is not mirrored. Over the land, under the copy. */
+.page--founders .fnd-trail {
+  position: absolute;
+  left: var(--fnd-art-x);
+  top: calc(var(--scene-cross) - 0.24047 * var(--fnd-art-w));
+  z-index: -1;
+  width: var(--fnd-art-w);
+  height: auto;
+  aspect-ratio: 1443 / 658;
+  pointer-events: none;
+}
+
+.page--founders .scene-ground {
+  top: calc(var(--scene-cross) + 0.21553 * var(--fnd-art-w) - 1px);
+}
+
+/* Hero type: near-black on terracotta, the same ink as the ridge. */
+.page--founders .hero-content::before {
+  display: none;
+}
+
+.page--founders .hero-content .eyebrow {
+  color: rgba(26, 18, 16, 0.88);
+}
+
+.page--founders .hero-title {
+  color: var(--fnd-ink);
+  text-shadow: none;
+}
+
+.page--founders .hero-tagline {
+  color: rgb(20, 22, 31);
+  text-shadow: none;
+}
+
+.page--founders .primary-cta {
+  color: var(--fnd-ink);
+  background: transparent;
+  border-color: rgba(20, 22, 31, 0.45);
+  box-shadow: none;
+}
+
+.page--founders .primary-cta:hover,
+.page--founders .primary-cta:focus-visible {
+  color: var(--fnd-sky);
+  background: var(--fnd-ink);
+  border-color: var(--fnd-ink);
+}
+
+/* At rest the nav takes the hero's ink: cream on terracotta fell under 3:1.
+   Once the page scrolls the shared navy bar takes over (end of file). */
+.page--founders .top-nav .wordmark {
+  color: var(--fnd-ink);
+}
+
+.page--founders .top-nav__menu a {
+  color: rgba(20, 22, 31, 0.84);
+}
+
+/* The routes and their label sit over the warm photograph's darker beams
+   (3.1:1 at 0.76), so the routes take the full ink and the label most of
+   it; the sky under the bar is lifted a breath as well (below). */
+.page--founders .top-nav .top-nav__menu--right a {
+  color: var(--fnd-ink);
+}
+
+.page--founders .top-nav .top-nav__lead {
+  color: rgba(20, 22, 31, 0.86);
+}
+
+/* Even the full ink measured 4.1:1 over "Investors" and the Contact pill,
+   where the beams cross the bar: a pale wash under the resting bar lifts
+   the ground there to 4.7:1 and more. The scrolled bar's navy covers it. */
+@media (min-width: 1024px) {
+  .page--founders .top-nav:not(.is-scrolled) {
+    background: linear-gradient(180deg, rgba(255, 226, 206, 0.26), rgba(255, 226, 206, 0.15) 55%, rgba(255, 226, 206, 0.05) 85%, transparent) border-box;
+  }
+}
+
+.page--founders .top-nav__menu a:hover,
+.page--founders .top-nav__menu a:focus-visible,
+.page--founders .top-nav__menu a[aria-current="page"],
+.page--founders .top-nav .top-nav__menu--right a[aria-current="page"] {
+  color: var(--fnd-ink);
+}
+
+.page--founders .top-nav .nav-cta {
+  color: var(--fnd-ink);
+  border-color: rgba(20, 22, 31, 0.45);
+}
+
+/* === Founders and Investors: Our Expertise as a chart (31.10, 5.11) ===
+   Founders' growth curve came first; Investors' ridge (5.11) is the same
+   chart with a range of summits for its line - see for-investors.html.
+   Founders: Our Expertise as a growth curve (the review of 31.10).
+   In place of the rail, the seven areas as points on an S-curve - the road
+   of a company that starts from nothing and grows - after the team's
+   reference: the first point on the base line, the last at the top, and
+   each area's words standing over its point in a column of its own, the
+   columns parted by dotted rules. The curve is drawn in the markup (a
+   cubic smoothstep, stretched to the box), and the points are the list's
+   own items, set at their columns' centres and at their heights on it
+   (--i, --y). One column is lit, its point ringed: the first, or the one
+   under the pointer. The chart draws itself in from the left as it comes
+   into view, each point and its words arriving as the line reaches them.
+   The head stands over it on one row, the title and the words beside it,
+   so the curve has the section's full width. Under the curve the page is
+   the closing band's sky (the review of 1.11): the area under it, and the
+   window's width past the column, are in the band's top colour, and the
+   section ends where the curve's foot does, so the curve is the edge the
+   band rises to and runs on into the footer. The line runs on from window
+   edge to window edge, along the foot at the left and the top at the
+   right. The columns' rules and the lit column's band are drawn in the
+   chart, under a mask of the cream above the curve, so they stop at the
+   line. From 1024px; under it the list keeps the rail. */
+/* the sky under the line: the closing band's, at its top */
+.page--founders {
+  --curve-sky: var(--fnd-sky-high);
+}
+@media (max-width: 1023px) {
+
+  /* at rest the button takes the ink of its hero, like the wordmark:
+     dark on the sunlit founder and horizon skies, light everywhere else */
+  .page--founders .top-nav .icon-button {
+    color: var(--fnd-ink);
+  }
+
+  /* Over the sunlit founder and horizon skies the orange ring all but
+     vanishes (1.0-1.3:1 against the sky beside it; focus needs 3:1), and
+     over the lit glass at the top right of Expertise it is 2:1. While the
+     bar is transparent the ring takes the hero's ink instead, like the
+     controls it circles (5:1 and up). The scrolled navy bar keeps the
+     orange. */
+  .page--founders .top-nav:not(.is-scrolled) :is(.wordmark, .icon-button, .nav-cta):focus-visible {
+    outline-color: var(--fnd-ink);
+  }
+}
+@media (min-width: 1024px) {
+
+  .page--founders .top-nav:not(.is-scrolled) :is(.wordmark, .top-nav__menu a):focus-visible {
+    outline-color: var(--fnd-ink);
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait), (max-width: 559px) {
+
+  /* the wanderer stands under the button: 28px of sky between them */
+  .page--founders {
+    --aud-hero-pb: calc(0.2725 * var(--aud-art-w) + 28px);
+  }
+}
+
+/* ---------- touch ----------
+   (What We Help only lights a point on a real hover, see fb-audience.) */
+@media (max-width: 1023px) and (hover: none) {
+  /* the button keeps its resting look after a tap (it scrolls the page
+     away anyway); a keyboard still gets the filled focus state */
+  .page--founders .primary-cta:hover:not(:focus-visible) {
+    color: var(--fnd-ink);
+    background: transparent;
+    border-color: rgba(20, 22, 31, 0.45);
+    transform: none;
+  }
+}
+@media (max-width: 1023px) {
+
+  .page--founders .primary-cta:focus-visible {
+    outline-color: var(--fnd-ink);
+  }
+}
+
+/* Founders: its hero's sky, light overhead and deepening to the land */
+.page--founders .aud-grow {
+  --grow-sky-top: var(--fnd-sky-high);
+  --grow-sky-mid: var(--fnd-sky);
+  --grow-sky-low: var(--fnd-sky-low);
+  --focus-ring: var(--fnd-ink);
+}
+
+.page--founders .aud-grow__title {
+  color: var(--fnd-ink);
+}
+
+/* the light audience skies: the ring takes the hero's ink */
+.page--founders .hero .btn,
+.page--founders .top-nav:not(.is-scrolled) .btn {
+  --focus-ring: var(--fnd-ink);
+}
+
+/* ...and both outline pills on those skies answer the same way: filled
+   with the hero's ink, the label in the sky's colour - the inverse of the
+   dark scenes' cream fill. The bar's "Contact us" filled cream while
+   "Learn more" under it filled ink. */
+.page--founders .top-nav:not(.is-scrolled) .nav-cta:hover,
+.page--founders .top-nav:not(.is-scrolled) .nav-cta:focus-visible {
+  color: var(--fnd-sky);
+  background-color: var(--fnd-ink);
+  border-color: var(--fnd-ink);
+}
+
+.page--founders .grow-sky {
+  --grow-sky-image: url("../image-assets/founders/grow-sky-founders.jpg");
+  --grow-sky-fill: #e59370;
+  --grow-sky-drop: 0.053;
+}
+
+/* how we work with founders (22 Dec 2026) */
+.founders-work {
+  --work-gap: clamp(48px, 7vw, 120px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  column-gap: var(--work-gap);
+  padding: var(--section-y) var(--container-x);
+  color: var(--aud-ink);
+  background-color: var(--light);
+}
+
+/* ivory fins image, faded at the top and bottom (22 Dec 2026) */
+.founders-work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../image-assets/founders/hww-founders-arch-light.webp") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.founders-work__head {
+  position: relative;
+  margin: 0;
+}
+
+.founders-work__title {
+  max-width: 11em;
+  margin: 0;
+  color: var(--aud-ink);
+  font: 500 calc(var(--title-scale, 1) * var(--fs-h2)) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+/* space between the heading and the orange line (22 Dec 2026) */
+.founders-work__head::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 24px;
+}
+
+.founders-work__list {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* soft white glow behind the list (22 Dec 2026) */
+.founders-work__list::before {
+  content: "";
+  position: absolute;
+  inset: -16% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.25) 55%, transparent);
+}
+
+.founders-work__item {
+  margin: 0;
+  padding: clamp(20px, 2.5vw, 36px) 0;
+  border-bottom: 1px solid rgba(196, 107, 53, 0.22);
+}
+
+.founders-work__item:first-child {
+  padding-top: 0;
+}
+
+.founders-work__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.founders-work__name {
+  margin: 0 0 10px;
+  color: var(--aud-ink);
+  font: 500 var(--fs-h4) / 1.25 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.founders-work__copy {
+  margin: 0;
+  color: rgba(28, 20, 25, 0.76);
+  font: 400 var(--fs-small) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* orange line from under the heading to just before the list (22 Dec 2026) */
+.founders-work__line {
+  --line-h: clamp(40px, 4vw, 60px);
+  --line-draw: 1700ms;
+  --line-delay: 350ms;
+  position: absolute;
+  top: calc(100% - 0.5px);
+  left: 0;
+  width: calc(100% + var(--work-gap) - 28px);
+  height: var(--line-h);
+  pointer-events: none;
+}
+
+.founders-work__line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(255, 97, 44, 0.55)) drop-shadow(0 0 6px rgba(255, 97, 44, 0.35));
+}
+
+.founders-work__line path {
+  fill: none;
+  stroke: url(#founders-work-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.founders-work__point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 97, 44, 0.1), 0 0 10px rgba(255, 97, 44, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.founders-work__point::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 140, 90, 0.32), transparent);
+  opacity: 0.6;
+}
+
+/* one column on phones (22 Dec 2026) */
+@media (max-width: 767px) {
+  .founders-work {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .founders-work__head::after {
+    margin-top: 18px;
+  }
+
+  .founders-work__item {
+    padding: 22px 0;
+  }
+
+  .founders-work__line {
+    --line-h: 14px;
+    width: min(78%, 300px);
+  }
+}
+
+/* reveal on scroll, the text stays visible unless script.js runs (22 Dec 2026) */
+@media (prefers-reduced-motion: no-preference) {
+  .founders-work.is-waiting :is(.founders-work__head, .founders-work__item) {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  .founders-work.is-in .founders-work__head {
+    transition: opacity 600ms ease, translate 600ms ease;
+  }
+
+  .founders-work.is-in .founders-work__item {
+    transition:
+      opacity 600ms ease calc(200ms + var(--i) * 120ms),
+      translate 600ms ease calc(200ms + var(--i) * 120ms);
+  }
+
+  .founders-work__line path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .founders-work.is-waiting .founders-work__line path {
+    stroke-dashoffset: 1;
+  }
+
+  .founders-work.is-in .founders-work__line path {
+    transition: stroke-dashoffset var(--line-draw) cubic-bezier(0.45, 0, 0.25, 1) var(--line-delay);
+  }
+
+  .founders-work.is-waiting .founders-work__point {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .founders-work.is-in .founders-work__point {
+    transition:
+      opacity 500ms ease calc(var(--line-delay) + var(--at) * var(--line-draw) - 150ms),
+      scale 600ms cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(var(--line-delay) + var(--at) * var(--line-draw) - 150ms);
+  }
+
+  .founders-work.is-in .founders-work__point::after {
+    animation: founders-work-glow 5s ease-in-out calc(var(--line-delay) + var(--line-draw)) infinite alternate;
+  }
+}
+
+/* our expertise on the founders page (22 Dec 2026) */
+.xp {
+  --jn-bg: var(--light);
+  --jn-title: #14161f;
+  --jn-lede: rgba(28, 20, 25, 0.72);
+  --jn-num: #ff612c;
+  --jn-text: #14161f;
+  --xc: #c46b35;
+  --xc-rgb: 196, 107, 53;
+  --xg-rgb: 224, 132, 75;
+  --xg-a: 0.36;
+  --xg-soft: 0.16;
+  --jn-line-glow: rgba(var(--xc-rgb), 0.46);
+  --jn-dot-ring: rgba(var(--xc-rgb), 0.18);
+  --jn-dot-glow: rgba(var(--xc-rgb), 0.55);
+  --jn-link: rgba(var(--xc-rgb), 0.42);
+  --sec-y: var(--section-y);
+  --sec-x: var(--container-x);
+  --jn-h: clamp(240px, 22vw, 310px);
+  --jn-gap: calc(var(--jn-h) * 0.2);
+  --jn-w: min(250px, 20vw);
+  --jn-dot-size: 11px;
+  --jn-dot-y: calc(14px * 1.55 / 2);
+  --jn-draw: 2600ms;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--sec-y) var(--sec-x);
+  background-color: var(--jn-bg);
+}
+
+/* soft warm glows (22 Dec 2026) */
+.xp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(min(1100px, 76vw) min(560px, 62vh) at 84% 44%,
+      rgba(var(--xg-rgb), var(--xg-soft)), rgba(var(--xg-rgb), 0) 72%),
+    radial-gradient(ellipse 46% 52% at 80% 42%,
+      rgba(var(--xg-rgb), calc(var(--xg-a) * 0.5)), rgba(var(--xg-rgb), 0) 75%),
+    radial-gradient(ellipse 60% 50% at 28% 30%,
+      rgba(var(--xg-rgb), calc(var(--xg-soft) * 0.6)), rgba(var(--xg-rgb), 0) 70%);
+}
+
+.xp__copy {
+  margin-bottom: clamp(44px, 6vh, 72px);
+}
+
+.xp__title {
+  max-width: 912px;
+  margin: 0 0 20px;
+  color: var(--jn-title);
+  font: 500 calc(var(--title-scale, 1) * var(--fs-h2)) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.xp__copy p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--jn-lede);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* texts above, ridge, texts below (22 Dec 2026) */
+.jn {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto var(--jn-h) auto;
+  margin-inline: calc(-1 * var(--sec-x));
+}
+
+.jn__line {
+  grid-area: 2 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px var(--jn-line-glow));
+  clip-path: inset(-20px 0 -20px 0);
+}
+
+.jn__path {
+  fill: none;
+  stroke: var(--xc);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.jn__path--tall {
+  display: none;
+}
+
+.jn__ground {
+  display: none;
+}
+
+.jn__steps {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jn__step {
+  --jn-when: var(--jn-t);
+  position: relative;
+  grid-column: 1;
+  justify-self: start;
+  width: var(--jn-w);
+  margin: 0 0 0 calc(var(--jn-x) - var(--jn-w) / 2);
+  text-align: center;
+}
+
+.jn__step--above {
+  grid-row: 1 / 3;
+  align-self: end;
+  margin-bottom: calc((1 - var(--jn-y)) * var(--jn-h) + var(--jn-gap));
+}
+
+.jn__step--below {
+  grid-row: 2 / 4;
+  align-self: start;
+  margin-top: calc(var(--jn-y) * var(--jn-h) + var(--jn-gap));
+}
+
+.jn__dot {
+  position: absolute;
+  left: 50%;
+  width: var(--jn-dot-size);
+  height: var(--jn-dot-size);
+  border-radius: 50%;
+  background: var(--xc);
+  box-shadow: 0 0 0 5px var(--jn-dot-ring), 0 0 14px 2px var(--jn-dot-glow);
+  transform: translate(-50%, -50%);
+}
+
+.jn__step--above .jn__dot {
+  top: calc(100% + var(--jn-gap));
+}
+
+.jn__step--below .jn__dot {
+  top: calc(-1 * var(--jn-gap));
+}
+
+/* dotted connector between text and dot (22 Dec 2026) */
+.jn__step::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: calc(var(--jn-gap) - var(--jn-dot-size) / 2 - 14px);
+  background: linear-gradient(var(--jn-link) 50%, transparent 0) 0 0 / 1px 5px repeat-y;
+}
+
+.jn__step--above::after {
+  top: calc(100% + 10px);
+}
+
+.jn__step--below::after {
+  bottom: calc(100% + 10px);
+}
+
+.jn__num {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--jn-num);
+  font: 500 14px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.jn__copy {
+  margin: 0;
+  color: var(--jn-text);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* hill fill and the sun glow behind it on desktop (22 Dec 2026) */
+@media (min-width: 1024px) {
+  .jn__ground {
+    grid-area: 2 / 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .jn__ground path {
+    fill: var(--jn-bg);
+  }
+
+  .jn::before {
+    content: "";
+    position: absolute;
+    grid-area: 2 / 1;
+    top: calc(var(--jn-h) * 0.3 - 150px);
+    right: -10%;
+    z-index: -1;
+    width: min(66vw, 980px);
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,
+      rgba(var(--xc-rgb), var(--xg-a)),
+      rgba(var(--xg-rgb), var(--xg-soft)) 56%,
+      transparent);
+    pointer-events: none;
+    animation: xp-sun-breathe 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+
+  .jn::after {
+    content: "";
+    position: absolute;
+    grid-area: 3 / 1;
+    top: -1px;
+    right: 0;
+    bottom: calc(-1 * var(--sec-y));
+    left: 0;
+    z-index: -1;
+    background: var(--jn-bg);
+    pointer-events: none;
+  }
+
+  .jn__path {
+    stroke-width: 1.1;
+  }
+
+  .jn__dot {
+    box-shadow:
+      0 0 0 3px var(--jn-dot-ring),
+      0 0 10px var(--jn-dot-glow),
+      0 0 20px rgba(var(--xc-rgb), 0.2);
+  }
+
+  .jn__step::after {
+    background: repeating-linear-gradient(180deg, var(--jn-link) 0 2px, transparent 2px 6px);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .jn::before {
+    animation: none;
+    opacity: 0.56;
+  }
+}
+
+/* line, dots and texts appear in turn (22 Dec 2026) */
+@media (prefers-reduced-motion: no-preference) {
+  .jn.is-waiting .jn__line {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+
+  .jn.is-waiting .jn__dot {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .jn.is-waiting .jn__step::after {
+    opacity: 0;
+  }
+
+  .jn.is-waiting .jn__num,
+  .jn.is-waiting .jn__copy {
+    opacity: 0;
+    translate: 0 var(--jn-rise, 8px);
+  }
+
+  .jn__step--above {
+    --jn-rise: -8px;
+  }
+
+  .jn.is-in .jn__line {
+    transition: clip-path var(--jn-draw) linear;
+  }
+
+  .jn.is-in .jn__dot {
+    transition:
+      opacity 420ms ease calc(var(--jn-when) * var(--jn-draw)),
+      scale 520ms cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(var(--jn-when) * var(--jn-draw));
+  }
+
+  .jn.is-in .jn__step::after {
+    transition: opacity 500ms ease calc(var(--jn-when) * var(--jn-draw) + 150ms);
+  }
+
+  .jn.is-in .jn__num,
+  .jn.is-in .jn__copy {
+    transition:
+      opacity 700ms ease calc(var(--jn-when) * var(--jn-draw) + 250ms),
+      translate 700ms ease calc(var(--jn-when) * var(--jn-draw) + 250ms);
+  }
+}
+
+/* vertical line and one column below 1024px (22 Dec 2026) */
+@media (max-width: 1023px) {
+  .xp {
+    --sec-y: var(--m-section);
+    --sec-x: var(--m-gutter);
+    --jn-rail: 30px;
+  }
+
+  .xp__title {
+    margin-bottom: 16px;
+  }
+
+  .xp__copy {
+    margin-bottom: 32px;
+  }
+
+  .xp__copy p {
+    max-width: none;
+  }
+
+  .jn {
+    display: block;
+    margin-inline: 0;
+    padding-left: calc(var(--jn-rail) + 18px);
+  }
+
+  .jn__line {
+    position: absolute;
+    top: var(--jn-dot-y);
+    left: 0;
+    width: var(--jn-rail);
+    height: calc(100% - var(--jn-dot-y));
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .jn__path--wide {
+    display: none;
+  }
+
+  .jn__path--tall {
+    display: inline;
+  }
+
+  .jn__steps {
+    display: grid;
+    gap: 36px;
+  }
+
+  .jn__step,
+  .jn__step--above,
+  .jn__step--below {
+    grid-row: auto;
+    grid-column: auto;
+    align-self: auto;
+    width: auto;
+    max-width: 46ch;
+    margin: 0;
+    text-align: left;
+  }
+
+  .jn__step--above .jn__dot,
+  .jn__step--below .jn__dot {
+    top: var(--jn-dot-y);
+    left: calc(-18px - var(--jn-rail) / 2);
+  }
+
+  .jn__step--above::after,
+  .jn__step--below::after {
+    top: calc(var(--jn-dot-y) - 0.5px);
+    bottom: auto;
+    left: calc(-18px - var(--jn-rail) / 2 + var(--jn-dot-size) / 2 + 6px);
+    width: calc(18px + var(--jn-rail) / 2 - var(--jn-dot-size) / 2 - 10px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--jn-link) 50%, transparent 0) 0 0 / 5px 1px repeat-x;
+  }
+
+  .jn__copy {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .jn__line {
+    clip-path: inset(0 -20px 0 -20px);
+  }
+
+  .jn.is-waiting .jn__line {
+    clip-path: inset(0 -20px 100% -20px);
+  }
+
+  .jn__step {
+    --jn-when: calc(var(--jn-i) / var(--jn-n));
+  }
+
+  .jn__step--above {
+    --jn-rise: 8px;
+  }
+}
+
+/* plain list when the script has not run (22 Dec 2026) */
+.jn:not(.is-ready) {
+  display: block;
+  margin-inline: 0;
+  padding-left: 0;
+}
+
+.jn:not(.is-ready)::before,
+.jn:not(.is-ready)::after,
+.jn:not(.is-ready) .jn__step::after {
+  content: none;
+}
+
+.jn:not(.is-ready) .jn__steps {
+  display: grid;
+  gap: 28px;
+}
+
+.jn:not(.is-ready) .jn__step {
+  width: auto;
+  max-width: 46ch;
+  margin: 0;
+  text-align: left;
+}

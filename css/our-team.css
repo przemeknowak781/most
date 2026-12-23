@@ -1,0 +1,1417 @@
+/* styles only Our Team uses (23 Dec 2026) */
+
+/* ---------- TEAM EDITORIAL (our-team page) ---------- */
+
+/* Dark stage: the whole team page background is navy, matching the rest of the site. */
+.team-page {
+  background: #070912;
+  color: var(--light);
+}
+
+/* The header block is the shared one (left, same size and start as every
+   other hero - see DESIGN SYSTEM); only the hero's height is the page's. */
+.team-page .page-hero {
+  min-height: clamp(340px, 42vh, 430px);
+  padding-bottom: clamp(96px, 12vh, 150px);
+  background: var(--navy-deep);
+  color: var(--light);
+}
+
+/* ---------- Our Team: the hero's edge ----------
+   The client (29.09) found the old cut poor: a polygon of straight
+   segments, and a hard line where its flat navy stopped over the
+   section's warm glow. It is now the site's edge between a hero and the
+   section under it, as on About and Expertise: the section trail's ridge
+   (profile B, its summit near the left, over the first portrait) with its
+   warm line and checkpoint, and below the line the section's own navy,
+   the same ridge filled, over the hero's foot. The box stands four fifths
+   over the hero, so the ridge's lowest point meets the hero's foot; it
+   takes no room in the flow. */
+.team-edge {
+  --team-edge-h: clamp(72px, 9vw, 120px);
+  position: relative;
+  z-index: 3;
+  height: var(--team-edge-h);
+  margin: calc(var(--team-edge-h) * -0.8) 0 calc(var(--team-edge-h) * -0.2);
+  pointer-events: none;
+}
+
+.team-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #070912;
+  -webkit-mask: var(--trail-fill-b) 0 0 / 100% 100% no-repeat;
+  mask: var(--trail-fill-b) 0 0 / 100% 100% no-repeat;
+}
+
+/* ============================================================
+   TEAM EDITORIAL SECTION
+   ============================================================ */
+
+.team-editorial {
+  /* the site's section rhythm on top, as on every band */
+  padding: var(--section-y) var(--container-x) clamp(96px, 13vh, 160px);
+  position: relative;
+  /* the warm glow rises from nothing at the top edge, where the hero's
+     edge lays its navy over the section's first 24px, to its height
+     600px down: starting at full strength it drew a line along the
+     edge's foot */
+  background:
+    radial-gradient(ellipse 80% 1200px at 50% 600px, rgba(255, 97, 44, 0.06) 0%, transparent 50%),
+    #070912;
+}
+
+/* the intro opens on the container edge, under the hero's copy, as every
+   section head below a hero does (Figma "Team" 2795:446 sets it there) */
+.team-editorial__head {
+  max-width: 880px;
+  margin: 0 0 clamp(60px, 9vh, 120px);
+  text-align: left;
+}
+
+.team-editorial__eyebrow {
+  margin: 0 0 22px;
+  color: var(--eyebrow-color);
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/*
+  With the pull-quote gone, the firm's own TEAM paragraph is the only text in
+  the section head, so it takes over the prominence the quote used to have.
+*/
+.team-editorial__lead {
+  max-width: 760px;
+  margin: 0;
+  color: var(--light-80);
+  font: 400 clamp(18px, 1.5vw, 22px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* ── Member list container ──────────────────────────── */
+
+/* The members hang on the container edge like the hero and the closing
+   band (centred on 1280px they started 215px in at 1710 and 320px at
+   1920). The column stops growing at 1440px so a portrait stays under a
+   screen's height; wider screens keep the extra room on the right, as the
+   hero does. At 1440 and below it is the container, as before. */
+.team-editorial__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 1440px;
+  margin: 0;
+}
+
+/* ── Between-member connecting trail ─────────────────── */
+
+/*
+  The site's ridge line (profiles A and B of the section trails) + pulsing
+  waypoint dot connects each member feature.
+*/
+.member-trail {
+  position: relative;
+  height: clamp(64px, 8vw, 108px);
+  margin: clamp(56px, 8vh, 96px) 0;
+  pointer-events: none;
+}
+
+.member-trail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--trail-ridge-a);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s var(--ease-out);
+}
+
+.member-trail.is-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Waypoint dot — on the summit of the ridge path, (968, 21.3) of 1200 x 120 */
+.member-trail__dot {
+  position: absolute;
+  z-index: 2;
+  left: 80.667%;
+  top: 17.75%;
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out) 800ms;
+}
+
+.member-trail.is-visible .member-trail__dot {
+  opacity: 1;
+}
+
+/* The portraits alternate sides, and so do the trails: the one that leads
+   to a portrait on the left (after a reversed member) draws profile B,
+   whose summit (168, 18.1) stands near the left edge. Its checkpoint keeps
+   to the side of the next portrait, and the page does not draw one ridge
+   five times over. */
+.member--reverse + .member-trail::before {
+  background-image: var(--trail-ridge-b);
+}
+
+.member--reverse + .member-trail .member-trail__dot {
+  left: 14%;
+  top: 15.083%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-trail__dot {
+    animation: none;
+    opacity: 1;
+  }
+  .member-trail::before {
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   MEMBER ARTICLE -- spotlight gallery treatment
+   ============================================================ */
+
+/* The portrait has a track of its own and the text its reading width
+   beside it; the pair hangs on the container edge (a reversed card, right
+   to left, on the other edge). The client found the portraits too big
+   (29.09): they took nearly half the row, 545 x 636px at 1440 and 626 x
+   731px from 1640; now 389 x 454px at 1440 and 400 x 467px at most. */
+.member {
+  --member-photo: clamp(300px, 27vw, 400px);
+  display: grid;
+  grid-template-columns: minmax(0, var(--member-photo)) minmax(0, 620px);
+  justify-content: start;
+  gap: clamp(48px, 7vw, 112px);
+  align-items: center;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.member.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.member--reverse {
+  direction: rtl;
+}
+
+.member--reverse > * {
+  direction: ltr;
+}
+
+/* ── Portrait column ─────────────────────────────────── */
+
+.member__photo {
+  position: relative;
+  aspect-ratio: 6 / 7;
+  isolation: isolate;
+}
+
+/*
+  Warm spotlight -- a large radial glow behind the portrait, like hero-glow__sun.
+  Creates the "lit figure on a dark stage" cinematic feel.
+*/
+.member__photo::before {
+  content: "";
+  position: absolute;
+  inset: -22% -18%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 176, 119, 0.42) 0%,
+    rgba(255, 97, 44, 0.22) 38%,
+    rgba(255, 97, 44, 0) 72%
+  );
+  filter: blur(32px);
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+/*
+  Orbit rings -- thin concentric contour ellipses that give each portrait a
+  graphic accent around it, like topographic contour lines.
+*/
+.member__halo {
+  position: absolute;
+  inset: -8%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.member__curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(255, 168, 110, 0.16);
+  fill: none;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), stroke 300ms ease;
+  transform-origin: center center;
+}
+
+.member__curve--outer {
+  stroke: rgba(255, 97, 44, 0.10);
+}
+
+.member:hover .member__curve {
+  transform: scale(1.02) rotate(1deg);
+  stroke: rgba(255, 168, 110, 0.30);
+}
+
+.member:hover .member__curve--outer {
+  transform: scale(1.04) rotate(-1deg);
+  stroke: rgba(255, 97, 44, 0.20);
+}
+
+/*
+  Portrait plate -- the main visual frame.
+  The spotlight behind does the colour work; the plate itself is dark and
+  frames the placeholder so its white background reads as an intentional
+  lit backdrop rather than a stray rectangle.
+*/
+.member__plate {
+  position: absolute;
+  inset: 10% 5% 5% 5%;
+  z-index: 2;
+  border-radius: 12px 12px 220px 220px / 12px 12px 260px 260px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, rgba(18, 22, 38, 0.72) 0%, rgba(7, 9, 18, 0.52) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 168, 110, 0.13),
+    0 24px 64px -16px rgba(0, 0, 0, 0.72),
+    0 0 80px -20px rgba(255, 97, 44, 0.16);
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.member:hover .member__plate {
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 0 1px rgba(255, 168, 110, 0.22),
+    0 32px 80px -14px rgba(0, 0, 0, 0.80),
+    0 0 100px -16px rgba(255, 97, 44, 0.24);
+}
+
+/* Dark gradient scrim at base -- anchors figure, hides any white bottom edge */
+.member__plate::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  background: linear-gradient(
+    0deg,
+    rgba(7, 9, 18, 0.92) 0%,
+    rgba(7, 9, 18, 0.54) 52%,
+    transparent 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Duotone-style warm tint layer over the portrait */
+.member__plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 97, 44, 0.09) 0%,
+    rgba(7, 9, 18, 0.26) 55%,
+    rgba(7, 9, 18, 0.04) 100%
+  );
+  mix-blend-mode: multiply;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.member__portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 95%;
+  height: auto;
+  max-height: 112%;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 2;
+  pointer-events: none;
+  /* Desaturate the placeholder so the warm overlay reads cleanly */
+  filter: saturate(0.55) contrast(1.08) brightness(1.04);
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms ease;
+}
+
+.member:hover .member__portrait {
+  filter: saturate(0.72) contrast(1.05) brightness(1.07);
+}
+
+/*
+  Large ghosted index numeral -- typographic element bleeding behind the portrait.
+  Barbara (01) gets an especially prominent treatment via .member--01 below.
+*/
+.member__index {
+  position: absolute;
+  right: -0.12em;
+  bottom: -0.06em;
+  z-index: 0;
+  color: rgba(255, 168, 110, 0.07);
+  font: 600 clamp(120px, 16vw, 220px) / 1 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Reversed members: mirror the numeral to the left side */
+.member--reverse .member__index {
+  right: auto;
+  left: -0.12em;
+}
+
+/* Barbara (01) -- founder/lead: extra-prominent index numeral */
+.member--01 .member__index {
+  color: rgba(255, 168, 110, 0.11);
+  font-size: clamp(140px, 19vw, 260px);
+}
+
+/* ── Body column ─────────────────────────────────────── */
+
+.member__body {
+  padding: clamp(8px, 1.5vh, 16px) 0;
+}
+
+.member__role {
+  margin: 0 0 12px;
+  color: rgba(255, 168, 110, 0.72);
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.member__name {
+  margin: 0 0 24px;
+  color: var(--light);
+  /* a name is the title of its section: H2 of the scale, under the page's
+     H1 (it was 52-60px, larger than the headline) */
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.member__name::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  background: linear-gradient(90deg, #FF612C, #FFA86E);
+  border-radius: 1px;
+}
+
+.member__bio {
+  margin: 0 0 14px;
+  color: var(--light-80);
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.66 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  max-width: 540px;
+}
+
+.member__bio--more {
+  display: none;
+}
+
+.member.is-expanded .member__bio--more {
+  display: block;
+}
+
+.member__readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #FFA86E;
+  font: 500 14px / 1.2 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  cursor: pointer;
+  transition: color 200ms ease, gap 200ms ease;
+}
+
+.member__readmore svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 200ms ease;
+}
+
+.member__readmore:hover {
+  color: var(--light);
+  gap: 12px;
+}
+
+.member.is-expanded .member__readmore svg {
+  transform: rotate(180deg);
+}
+
+.member__expertise-section {
+  position: relative;
+  padding-left: 28px;
+  margin-top: 36px;
+}
+
+.member__expertise-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  /* leaves the start ring from its lower edge, as on the other rails */
+  top: calc(1px + var(--ring-size));
+  bottom: 8px;
+  width: var(--rail-width);
+  background: linear-gradient(180deg, rgba(255, 168, 110, 0.55) 0%, rgba(255, 168, 110, 0.08) 100%);
+}
+
+.member__expertise-section::after {
+  content: "";
+  position: absolute;
+  /* centred where the 9px dot used to be: the site's open start ring */
+  left: -6px;
+  top: 1px;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 var(--ring-stroke) var(--orange),
+    0 0 0 var(--ring-halo) rgba(255, 97, 44, 0.14);
+}
+
+.member__expertise-label {
+  margin: 0 0 14px;
+  color: var(--light-60);
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.member__expertise {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 540px;
+}
+
+.member__expertise li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--light-80);
+  font: 400 14px / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+.member__expertise li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 97, 44, 0.55);
+}
+
+@media (max-width: 980px) {
+  .member,
+  .member--reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    gap: 32px;
+  }
+  .member__photo {
+    max-width: 460px;
+  }
+}
+
+/* The homepage sun glow is orange; under plus-lighter that reads as a
+   dirty warm patch on the cool palettes - retint the added light per page. */
+
+.aud-grow__sub {
+  margin: 14px auto 26px;
+  max-width: 520px;
+  color: rgba(240, 235, 233, 0.82);
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.6 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+/* Team careers CTA: title + subline stacked left, button on the right
+   (the base inner grid is title | button only). */
+.page--team .aud-grow__sub {
+  grid-column: 1;
+  margin: 0;
+  max-width: 560px;
+}
+
+.page--team .aud-grow__btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+}
+
+/* Our Team's hero sky is brightest behind the menu */
+.page--team .top-nav__menu a {
+  color: rgba(240, 235, 233, 0.9);
+}
+
+.page--team .top-nav .top-nav__lead {
+  color: rgba(240, 235, 233, 0.84);
+}
+
+.page--team .top-nav__menu a:hover,
+.page--team .top-nav__menu a:focus-visible {
+  color: var(--light);
+}
+
+/* The team page's closing band now answers "where does this go?" by naming
+   the address it opens - so it must not be shouted in caps. */
+.aud-grow__btn--mail {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* ============ TEAM PORTRAIT FRAME: proposal A and B ============
+   A slice of the audience-page horizon behind each person, in the site's
+   own shapes rather than a frame: an asymmetric sky window with one wide
+   soft corner, the torn ridge climbing across it - low under the figure,
+   steep toward the far edge - and the land below in the stage colour, so the window
+   has no bottom edge and the ridge hides the stool. The orange trail runs
+   on the land with one checkpoint. Three ridge profiles take turns down the
+   page and mirror on the reversed cards. A is a dusk sky (navy into
+   orange), B a warm terracotta one. Both are kept for comparison
+   (?portraits=a, ?portraits=b); the page ships the toned portraits below. */
+[data-portraits] .member__halo,
+[data-portraits] .member__index {
+  display: none;
+}
+
+[data-portraits] .member__photo::before {
+  opacity: 0.45;
+}
+
+[data-portraits] .member {
+  --sky-mask: url("../image-assets/team-images/portrait-sky-1.svg");
+  --sky-trail: url("../image-assets/team-images/portrait-trail-1.svg");
+  --sky-angle: 115deg;
+}
+
+[data-portraits] .member:nth-of-type(3n + 2) {
+  --sky-mask: url("../image-assets/team-images/portrait-sky-2.svg");
+  --sky-trail: url("../image-assets/team-images/portrait-trail-2.svg");
+}
+
+[data-portraits] .member:nth-of-type(3n + 3) {
+  --sky-mask: url("../image-assets/team-images/portrait-sky-3.svg");
+  --sky-trail: url("../image-assets/team-images/portrait-trail-3.svg");
+}
+
+[data-portraits] .member--reverse {
+  --sky-mask: url("../image-assets/team-images/portrait-sky-1r.svg");
+  --sky-trail: url("../image-assets/team-images/portrait-trail-1r.svg");
+  --sky-angle: 245deg;
+  --sky-sun: 36%;
+}
+
+[data-portraits] .member--reverse:nth-of-type(3n + 2) {
+  --sky-mask: url("../image-assets/team-images/portrait-sky-2r.svg");
+  --sky-trail: url("../image-assets/team-images/portrait-trail-2r.svg");
+}
+
+[data-portraits] .member--reverse:nth-of-type(3n + 3) {
+  --sky-mask: url("../image-assets/team-images/portrait-sky-3r.svg");
+  --sky-trail: url("../image-assets/team-images/portrait-trail-3r.svg");
+}
+
+[data-portraits] .member__plate {
+  inset: 0;
+  /* one wide soft corner on the side the ridge climbs to, small ones
+     elsewhere: a window, not a badge */
+  border-radius: 46% 18px 18px 18px / 30% 18px 18px 18px;
+  box-shadow: none;
+  background:
+    radial-gradient(46% 34% at var(--sky-sun, 64%) 34%, rgba(255, 196, 150, 0.5), transparent 74%),
+    linear-gradient(var(--sky-angle), #2f3a55 0%, #5b5469 34%, #a8705f 64%, #ec7a47 100%);
+  -webkit-mask: var(--sky-mask) center / 100% 100% no-repeat;
+  mask: var(--sky-mask) center / 100% 100% no-repeat;
+}
+
+[data-portraits] .member--reverse .member__plate {
+  border-radius: 18px 46% 18px 18px / 18px 30% 18px 18px;
+}
+
+[data-portraits="b"] .member__plate {
+  background:
+    radial-gradient(46% 34% at var(--sky-sun, 64%) 34%, rgba(255, 232, 210, 0.6), transparent 74%),
+    linear-gradient(var(--sky-angle), #f1d6c0 0%, #e6ae88 42%, #d0805b 74%, #b4603f 100%);
+}
+
+[data-portraits] .member:hover .member__plate {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-portraits] .member__plate::before,
+[data-portraits] .member__plate::after {
+  display: none;
+}
+
+/* the trail sits on the land, outside the masked window */
+[data-portraits] .member__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--sky-trail) center / 100% 100% no-repeat;
+}
+
+[data-portraits] .member__portrait {
+  width: 100%;
+  max-height: none;
+  filter: none;
+}
+
+[data-portraits] .member:hover .member__portrait {
+  filter: none;
+}
+
+/* ============ TEAM PORTRAIT FRAME: proposal "pop" (?portraits=pop) ============
+   A head-and-shoulders crop on a plain card that starts 30% down the frame,
+   so the head rises above the card onto the page. The photographs are
+   graded, not recoloured: shadows lean to navy, lights to warm gold, and the
+   grade is held back on skin (team-*-r3.webp, made locally from the
+   originals). The card colour takes turns down the page, peach and grey-blue. */
+[data-portraits="pop"] .member__photo::before,
+[data-portraits="pop"] .member__photo::after {
+  display: none;
+}
+
+[data-portraits="pop"] .member__plate {
+  inset: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+
+[data-portraits="pop"] .member__plate::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 30% 0 0;
+  border-radius: 14px;
+  background: #efd6c6;
+  z-index: 0;
+}
+
+[data-portraits="pop"] .member:nth-of-type(even) .member__plate::before {
+  background: #d3dbe7;
+}
+
+[data-portraits="pop"] .member__portrait {
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 0 0 14px 14px;
+  z-index: 1;
+}
+
+[data-portraits="pop"] .member:hover .member__portrait {
+  transform: none;
+}
+
+/* ============ TEAM PORTRAIT FRAME: the client's reference (shipped) ============
+   Each portrait is a colour-toned monochrome on a smooth backdrop of its own
+   hue - purple, blue, mauve, coral, orange, sand down the page - cropped head
+   and shoulders. Tone, backdrop and crop are baked into the photographs
+   (team-*-tone.webp, made locally from the originals), so the frame is just
+   the picture: a plain panel with the site's card corners, no glow, no sky. */
+[data-portraits="tone"] .member__photo::before,
+[data-portraits="tone"] .member__photo::after {
+  display: none;
+}
+
+[data-portraits="tone"] .member__plate,
+[data-portraits="tone"] .member--reverse .member__plate {
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+
+[data-portraits="tone"] .member__portrait {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  object-fit: cover;
+}
+
+[data-portraits="tone"] .member:hover .member__portrait {
+  transform: none;
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  :root[data-titles] .page--team .page-hero__title {
+    font-size: calc(var(--title-scale) * clamp(28px, 4.4vw, 36px));
+  }
+}
+@media (max-width: 1023px) {
+
+  .aud-grow__sub,
+  .page--team .aud-grow__sub {
+    grid-column: 1;
+    margin: 14px 0 0;
+    max-width: 36ch;
+    color: rgba(240, 235, 233, 0.88);
+    font-size: var(--m-lede);
+    line-height: var(--lh-lead);
+  }
+
+  .aud-grow__btn--mail span {
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1024px) and (any-pointer: coarse) {
+
+  .page--team .member__readmore::after,
+  .page--audience .aud-expertise__more::after {
+    inset: -14px -8px;
+  }
+}
+@media (max-width: 1023px) {
+
+  .page--team .page-hero__content {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 40rem;
+    text-align: left;
+  }
+
+  .page--team .page-hero__eyebrow {
+    margin-bottom: 16px;
+    font-size: var(--m-label);
+  }
+
+  .page--team .page-hero__title {
+    margin-bottom: 18px;
+    font-size: var(--m-h1);
+    line-height: 1.08;
+  }
+
+  .page--team .page-hero__tagline {
+    max-width: 30em;
+    margin-left: 0;
+    font-size: var(--m-lede);
+    line-height: 1.55;
+  }
+
+  .page--team .page-hero .primary-cta {
+    min-height: var(--m-pill-h);
+    margin-top: 28px;
+    padding: 12px 22px 12px 26px;
+    white-space: nowrap;
+  }
+
+  .page--team .page-hero .primary-cta:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
+}
+
+/* Phones held upright: the copy stands left */
+@media (max-width: 767px) and (orientation: portrait),
+  (max-width: 767px) and (min-height: 501px),
+  (max-width: 559px) {
+  /* a phone's measure at every upright width: two lines that break after
+     "Polish," rather than one long line and "in one team." under it */
+  .page--team .page-hero__tagline {
+    max-width: 22em;
+  }
+}
+
+/* 320px, where it takes three lines: three even ones rather than
+   "in one team." left on its own */
+@media (max-width: 359px) {
+  .page--team .page-hero__tagline {
+    text-wrap: balance;
+  }
+}
+
+/* Tablets, and phones on their side, have the width for the desktop
+   composition: the copy right-aligned over the slope. */
+@media (min-width: 768px) and (max-width: 1023px),
+  (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--team .page-hero__content {
+    justify-self: end;
+    max-width: min(36rem, 74%);
+    text-align: right;
+  }
+
+  /* two even lines instead of one long line and "in one team." under it */
+  .page--team .page-hero__tagline {
+    margin-left: auto;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  .page--team .page-hero__content {
+    max-width: min(40rem, 76%);
+  }
+
+  .page--team .page-hero__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .page--team .page-hero__title {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 4.4vw, 36px);
+  }
+
+  .page--team .page-hero__tagline {
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .page--team .page-hero .primary-cta {
+    min-height: 46px;
+    margin-top: 20px;
+  }
+}
+
+/* ---------- the hero's edge ----------
+   A phone draws half of the ridge across its width, as About draws its
+   chapter trails: the whole 1200-unit ridge squeezed into 390px would
+   crowd its steps into a fuzz. The fill takes the same half, and the
+   checkpoint follows its summit (168, 18.1) into it: 168 / 600. */
+@media (max-width: 767px) {
+  .page--team .team-edge::before {
+    background-size: 200% 100%;
+    background-position: 0 0;
+  }
+
+  .page--team .team-edge::after {
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+  }
+
+  .page--team .team-edge .has-trail__dot {
+    left: 28%;
+  }
+}
+@media (max-width: 1023px) {
+
+  .page--team .team-editorial__head {
+    max-width: 40rem;
+    margin: 0 0 clamp(56px, 14vw, 96px);
+    text-align: left;
+  }
+
+  .page--team .team-editorial__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+    font-size: var(--m-label);
+  }
+
+  .page--team .team-editorial__lead {
+    max-width: var(--m-measure);
+    margin: 0;
+    font-size: var(--m-lede);
+    line-height: 1.6;
+  }
+}
+
+/* ---------- members: shared ---------- */
+@media (max-width: 1023px) {
+  .page--team .member__role {
+    margin-bottom: 10px;
+    font-size: var(--m-label);
+  }
+
+  .page--team .member__name {
+    margin-bottom: 20px;
+    font-size: var(--m-h2);
+    line-height: var(--lh-h2);
+    gap: 14px;
+  }
+
+  .page--team .member__bio {
+    max-width: var(--m-measure);
+    margin-bottom: 14px;
+    font-size: var(--m-body);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* 44px tall without growing the text: the row it sits on is the target */
+  .page--team .member__readmore {
+    min-height: 44px;
+    margin: 0 0 8px -10px;
+    padding: 0 10px;
+  }
+
+  .page--team .member__readmore:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* the bio opens in place, under the button: the arrow says so */
+  .page--team .member__readmore svg {
+    transform: rotate(90deg);
+  }
+
+  .page--team .member.is-expanded .member__readmore svg {
+    transform: rotate(-90deg);
+  }
+
+  .page--team .member__expertise-section {
+    margin-top: 24px;
+  }
+
+  .page--team .member__expertise-label {
+    margin-bottom: 14px;
+    font-size: var(--m-label);
+  }
+
+  .page--team .member__expertise {
+    gap: 10px;
+  }
+
+  .page--team .member__expertise li {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* the spotlight is a gradient that is already soft: it fades out inside
+     its own box instead of under a 32px blur, one per card */
+  .page--team .member__photo::before {
+    inset: -16% -14%;
+    filter: none;
+    background: radial-gradient(closest-side, rgba(255, 176, 119, 0.3), rgba(255, 97, 44, 0.16) 42%, rgba(255, 97, 44, 0.05) 70%, transparent);
+  }
+}
+
+/* a shorter rise than desktop's 36px; once a card is in, it gives its
+   compositor layer back */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .page--team .member {
+    transform: translateY(24px);
+  }
+
+  .page--team .member.is-visible {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* with less motion nothing animates, so no card keeps a layer at all */
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .page--team .member {
+    will-change: auto;
+  }
+}
+
+/* ---------- members: phones held upright ----------
+   One column. The portrait takes two thirds of the width on alternate
+   sides - the desktop zigzag, folded - and its number stands in the third
+   it leaves, behind the frame. (A small phone on its side, 568x320, is
+   under 600px too, but has the width for the zigzag below.) */
+@media (max-width: 599px) and (orientation: portrait),
+  (max-width: 599px) and (min-height: 501px),
+  (max-width: 559px) {
+  .page--team .member,
+  .page--team .member--reverse {
+    gap: 28px;
+  }
+
+  .page--team .member__photo {
+    width: 66%;
+    max-width: 280px;
+  }
+
+  .page--team .member--reverse .member__photo {
+    margin-left: auto;
+  }
+
+  .page--team .member__index {
+    right: -24%;
+    bottom: -0.04em;
+    font-size: clamp(96px, 28vw, 150px);
+    color: rgba(255, 168, 110, 0.12);
+  }
+
+  .page--team .member--reverse .member__index {
+    right: auto;
+    left: -24%;
+  }
+}
+
+/* ---------- members: tablets and phones on their side ----------
+   The desktop zigzag: the portrait beside the text on alternate sides. The
+   portrait stands level with the name rather than centred on the text, so
+   it stays put when a bio opens under it. */
+@media (min-width: 600px) and (max-width: 1023px),
+  (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--team .member,
+  .page--team .member--reverse {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(36px, 6vw, 64px);
+    align-items: start;
+    direction: ltr;
+  }
+
+  .page--team .member--reverse {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+
+  .page--team .member--reverse .member__photo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .page--team .member--reverse .member__body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .page--team .member__photo {
+    max-width: none;
+  }
+
+  .page--team .member__index {
+    font-size: clamp(110px, 15vw, 150px);
+    color: rgba(255, 168, 110, 0.1);
+  }
+}
+
+/* on its side a phone shows the whole portrait on one screen, under the bar */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--team .member__photo {
+    width: min(100%, (100svh - var(--nav-height) - 40px) * 6 / 7);
+  }
+
+  .page--team .member--reverse .member__photo {
+    justify-self: end;
+  }
+}
+
+/* Desktop's halo stands 8% out from the frame; at these widths the frame
+   sits on the gutter, so that would take the curves to the screen's edge
+   (2px from it at 1023px) and cut the rim dot. A tighter orbit keeps them
+   inside: on tablets at least 16px from the edge. */
+@media (max-width: 767px) {
+  .page--team .member__halo {
+    inset: -4.5%;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px),
+  (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page--team .member__halo {
+    inset: -4%;
+  }
+}
+
+/* the narrowest phones give the list its width back: a shorter indent */
+@media (max-width: 374px) {
+  .page--team .member__expertise-section {
+    padding-left: 24px;
+  }
+
+  .page--team .member__expertise li {
+    padding-left: 16px;
+  }
+}
+
+/* ---------- trails between members ---------- */
+@media (max-width: 1023px) {
+  .page--team .member-trail {
+    height: clamp(48px, 10vw, 72px);
+    margin: clamp(48px, 12vw, 80px) 0;
+  }
+}
+
+/* A phone draws half of each trail across its width, as About draws its
+   chapter trails: the whole 1200-unit ridge squeezed into 350px would crowd
+   its steps into a fuzz. Each shows the half that holds its summit, so the
+   checkpoint still stands on the side of the next portrait: A's right half,
+   B's left half. */
+@media (max-width: 767px) {
+  .page--team .member-trail::before {
+    background-size: 200% 100%;
+    background-position: 100% 0;
+  }
+
+  /* A's summit (968, 21.3): (968 - 600) / 600 */
+  .page--team .member-trail__dot {
+    left: 61.333%;
+  }
+
+  .page--team .member--reverse + .member-trail::before {
+    background-position: 0 0;
+  }
+
+  /* B's summit (168, 18.1): 168 / 600 */
+  .page--team .member--reverse + .member-trail .member-trail__dot {
+    left: 28%;
+  }
+}
+
+/* ---------- touch: no hover left behind ----------
+   A tap leaves :hover on the card it landed on; the lift and the turned
+   curves are pointer effects, so a touch screen keeps the card at rest. */
+@media (max-width: 1023px) and (hover: none) {
+  .page--team .member:hover .member__curve {
+    transform: none;
+    stroke: rgba(255, 168, 110, 0.16);
+  }
+
+  .page--team .member:hover .member__curve--outer {
+    stroke: rgba(255, 97, 44, 0.1);
+  }
+
+  .page--team .member:hover .member__plate {
+    transform: none;
+    box-shadow:
+      0 0 0 1px rgba(255, 168, 110, 0.13),
+      0 24px 64px -16px rgba(0, 0, 0, 0.72),
+      0 0 80px -20px rgba(255, 97, 44, 0.16);
+  }
+
+  [data-portraits] .page--team .member:hover .member__plate {
+    box-shadow: none;
+  }
+
+  .page--team .member:hover .member__portrait {
+    filter: saturate(0.55) contrast(1.08) brightness(1.04);
+  }
+
+  [data-portraits] .page--team .member:hover .member__portrait {
+    filter: none;
+  }
+
+  .page--team .member__readmore:hover {
+    color: var(--light);
+    gap: 10px;
+    text-decoration-color: transparent;
+  }
+}
+@media (min-width: 1024px) {
+
+  /* Our Team's ridge rises across the foot of the hero: the button keeps
+     clear of its crest */
+  .team-page .page-hero {
+    padding-bottom: clamp(150px, 20vh, 220px);
+  }
+}
+
+/* a disclosure: its arrow points on, then down once open */
+.member__readmore {
+  --link-nudge: 2px 0;
+}
+
+/* Our Team's line under the question crosses the lit ridges of the same
+   photograph (4.5:1 at 1024px, 3.3:1 on a small phone): full cream with a
+   soft halo, 4.7:1 and more at every width. */
+.page--team .aud-grow__sub {
+  color: var(--light);
+  text-shadow: 0 1px 3px rgba(5, 8, 15, 0.6), 0 2px 12px rgba(5, 8, 15, 0.5);
+}
+
+/* the scene stands on the hero's foot, as tall as the hero lets it: the
+   drawing covers its box from the bottom right (xMaxYMax slice), so a
+   narrower window loses the left of the slope, never the people */
+.page-hero--team.page-hero--aurora .page-hero__ridges {
+  top: 0;
+}
+
+.page-hero--aurora .page-hero__ridge--scene {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--scene-h, 64%);
+  opacity: 1;
+  filter: none;
+}
+@media (min-width: 1024px) {
+
+  /* The sky's brightest curtains lie low in the picture; at the hero's
+     full height the slope hid them and only the rays' tips showed. The
+     picture ends a third of the way up the slope's drawing instead, so
+     the curtains' lit edges stand just over the crest, behind the people
+     (the slope still covers its foot everywhere: the crest is at least
+     0.38 of the drawing's height up, at its left edge) */
+  .page-hero--team.page-hero--aurora .page-hero__sky,
+  .page-hero--team.page-hero--aurora .page-hero__film {
+    top: 0;
+    bottom: auto;
+    height: calc(100% - var(--scene-h) * 0.32);
+  }
+
+  /* the tagline breaks in two and keeps to the deep left, as the
+     picture's does, clear of the orange where the people climb */
+  .page-hero--team.page-hero--aurora .page-hero__tagline {
+    max-width: 30em;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  .page-hero--team.page-hero--aurora .page-hero__ridge--scene {
+    left: auto;
+    right: 0;
+    width: 64%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%);
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+  }
+}
+
+/* ============================================================
+   OUR TEAM: SCROLL CUE - two previews (client, 10.10)
+   On a desktop Our Team's hero is a screen tall, and nothing in it says
+   the people are below. Two ways to say it, to choose from in the
+   preview panel (script.js); without one neither shows and the hero is
+   as it ships.
+     ?scroll=peek  the six portraits' tops rise over the hero's foot,
+                   behind the edge's ridge, as walkers coming up a crest:
+                   each a link to its person, lifting a little under the
+                   pointer
+     ?scroll=cue   a short line at the foot, "Meet the people", with an
+                   arrow that sinks and rises (still under reduced motion);
+                   the words wait for the client's approval
+   ============================================================ */
+.team-peek,
+.team-cue {
+  display: none;
+}
+
+/* From 1024px the hero is a screen tall or taller (AURORA HEROES: the
+   first walker's head stays clear of the copy); what it runs on past the
+   screen, both stand that much higher, so they are in the first screen */
+@media (min-width: 1024px) {
+  .page-hero--team.page-hero--aurora {
+    --hero-over: max(0px, calc(var(--hero-top) + 420px + 25.7vw - 100svh));
+  }
+}
+
+/* the row stands on the container edge, under the copy, its foot under
+   the hero's: the edge's ridge (TEAM EDITORIAL, .team-edge) lays the
+   section's navy over the lower part, so the faces come up over its
+   line, and each fades out at its foot into the slope's dark, where the
+   hero runs on past the screen and the ridge is lower than they are. Six
+   to the width of a phone. */
+:root[data-scroll="peek"] .team-peek {
+  --peek-gap: clamp(10px, 1vw, 16px);
+  --peek-w: min(clamp(64px, 7.4vw, 116px), calc((100vw - 2 * var(--container-x) - 5 * var(--peek-gap)) / 6));
+  --peek-up: clamp(84px, 9.2vw, 138px);
+  position: absolute;
+  z-index: 3;
+  left: var(--container-x);
+  bottom: calc(var(--peek-up) - var(--peek-w) * 747 / 640 + var(--hero-over, 0px));
+  display: flex;
+  gap: var(--peek-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-scroll="peek"] .team-peek li {
+  display: block;
+}
+
+.team-peek__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* the cue stands centred over the edge's ridge (four fifths of the edge
+   over the hero's foot), in the first screen. On a phone the hero is
+   shorter than the screen and the section's head already shows under it:
+   no cue there. */
+:root[data-scroll="cue"] .team-cue {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(clamp(72px, 9vw, 120px) * 0.8 + 18px + var(--hero-over, 0px));
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  color: var(--light);
+  font: 500 12px / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px rgba(8, 11, 19, 0.7);
+}
+
+.team-cue svg {
+  width: 16px;
+  height: 40px;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: team-cue 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-cue svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px), (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  :root[data-scroll="cue"] .team-cue {
+    display: none;
+  }
+}

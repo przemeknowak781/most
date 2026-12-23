@@ -1,5 +1,4 @@
-/* ===== EXPERTISE CARDS (21 Dec 2026) =====
-   Open/close logic + icon reveal.  */
+/* expertise cards: open, close and icon reveal (21 Dec 2026) */
 (function () {
 function startExpertiseCards() {
   let alive = true;
@@ -348,4 +347,3 @@ if (document.readyState === "loading") {
   startExpertiseCards();
 }
 })();
-/* ===== END EXPERTISE CARDS (21 Dec 2026) ===== */

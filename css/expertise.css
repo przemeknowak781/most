@@ -1,0 +1,1286 @@
+/* styles only Our Expertise uses (23 Dec 2026) */
+
+/* ---------- EXPERTISE: HOW WE WORK TRAIL ---------- */
+
+.exwork {
+  position: relative;
+  padding: clamp(96px, 12vh, 150px) var(--container-x) clamp(88px, 11vh, 130px);
+  background: #07090f;
+  overflow: hidden;
+}
+
+/* Faint mirrored photo band behind the trail — the realistic element
+   between sections, kept dark so the orange line stays the focus. */
+
+.exwork::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(min(1100px, 80vw) min(560px, 60vh) at 80% 58%, rgba(255, 97, 44, 0.09), transparent 72%),
+    linear-gradient(180deg, rgba(7, 9, 15, 0.92) 0%, rgba(10, 13, 24, 0.6) 42%, rgba(7, 9, 15, 0.94) 100%);
+}
+
+.exwork__head {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto clamp(44px, 6vh, 68px);
+  text-align: center;
+}
+
+.exwork__title {
+  margin: 0;
+  color: var(--light);
+  font: 500 clamp(28px, 3.4vw, 48px) / 1.08 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.exwork__lede {
+  max-width: 560px;
+  margin: 20px auto 0;
+  color: var(--light-80);
+  font: 400 clamp(15px, 1.1vw, 17px) / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* ---------- PAGE HERO (expertise): the page's own peaks ----------
+   Built as About's at every width, lit by its own aurora (AURORA HEROES,
+   at the end of this file) instead of the photograph and its sun.
+   The silhouette is the page's own (ridge-andes.svg): the client (06.10)
+   wants Expertise and Our Team told apart by the shape of their mountains,
+   Expertise with higher, sharper peaks, as in the Andes. Low foothills
+   keep under the copy; on the right a skyline of granite spires rises - a
+   great tower with a notched summit, a needle either side of it and
+   smaller ones down to the edge, as Fitz Roy and its neighbours stand over
+   Patagonia. It stands in front of the aurora's scene, in the colour of
+   the section below, as Our Team's slope does. Under 1024px it is drawn
+   as Our Team's (AURORA HEROES). */
+@media (min-width: 1024px) {
+  /* Drawn as wide as the window, the art outgrows the hero from about
+     1930px and its summits would go over the top edge. There it stops at
+     1.06 times the hero's height, at the right, in proportion, and the
+     foothills it draws past its left edge (xMaxYMax meet) run on to the
+     window's. */
+  .page--expertise .page-hero__ridges {
+    top: 0;
+  }
+
+  .page--expertise .page-hero__ridge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-height: 106%;
+  }
+}
+
+/* ============ HOW WE WORK - Figma terrain: the route along a ridge at dusk ============
+   Design 2.0: the hand-drawn ridge stands against the sky as the hero's
+   silhouettes do - deep navy overhead, warming toward the horizon - the line
+   along its crest is the site's trail and the six steps are its checkpoints. */
+.exwork--terrain {
+  /* the head on the container edge like the areas above and the routes
+     below it, the site's section rhythm over it; the landscape under it is
+     centred and bleeds on its own */
+  padding: var(--section-y) var(--container-x) clamp(72px, 9vh, 110px);
+  background: linear-gradient(180deg, #07090f 0%, #0c0f1b 35%, #1a1a28 62%, #221c26 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.exwork--terrain .exwork__head {
+  max-width: none;
+  margin: 0 0 clamp(10px, 2vh, 24px);
+  text-align: left;
+}
+
+/* The client asked for an eyebrow over every section title on the pages
+   left of the menu; this one takes the site's "— label —" role. */
+.exwork__eyebrow {
+  margin: 0 0 18px;
+  color: var(--eyebrow-color);
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.exwork--terrain .exwork__title {
+  margin: 0 0 var(--head-lede-gap);
+  color: var(--light);
+}
+
+.exwork--terrain .exwork__lede {
+  margin: 0;
+  color: var(--light-80);
+}
+
+.exwork-terrain {
+  position: relative;
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  aspect-ratio: 2000 / 1100;
+}
+
+.exwork-terrain__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.exwork-terrain__line {
+  fill: none;
+  stroke: var(--trail-line);
+  stroke-width: var(--trail-width);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  vector-effect: non-scaling-stroke;
+}
+
+.exwork-terrain__leader {
+  stroke: var(--trail-leader);
+  stroke-width: var(--trail-leader-width);
+  stroke-dasharray: var(--trail-leader-dash);
+  vector-effect: non-scaling-stroke;
+}
+
+.exwork-terrain__node {
+  fill: var(--marker-core);
+  stroke: var(--marker-ring);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px var(--marker-halo));
+}
+
+.exwork-terrain__labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exwork-terrain__labels li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(230px, 23vw, 330px);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.exwork-terrain__labels li.is-above {
+  transform: translate(-50%, -100%);
+}
+
+.exwork-terrain__labels h3 {
+  margin: 0 0 8px;
+  color: var(--light);
+  /* the step names and notes take the roles the audience pages' How We
+     Work points take: H4 and small */
+  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+}
+
+.exwork-terrain__labels p {
+  margin: 0;
+  color: rgba(240, 235, 233, 0.68);
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+@media (max-width: 980px) {
+  .exwork-terrain {
+    aspect-ratio: auto;
+  }
+  .exwork-terrain__svg {
+    display: none;
+  }
+  .exwork-terrain__labels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+  .exwork-terrain__labels li,
+  .exwork-terrain__labels li.is-above {
+    position: static;
+    width: auto;
+    transform: none;
+    text-align: left;
+  }
+}
+
+/* The light behind the ridge: the base overlay's warmth moves up to the
+   horizon on the right, where the ridge climbs highest, and a low glow
+   breathes along that stretch of the crest on the hero's rhythm - the
+   hero's light, seen again at the far end of the route. It is a band, not
+   a disc: centred on the crest (38% down the section at every desktop
+   width), half of it is under the rock and the steps' copy above stays on
+   dark sky. Both sit under the rock and the copy. */
+.exwork--terrain::before {
+  background: radial-gradient(min(1100px, 76vw) min(560px, 62vh) at 84% 44%, rgba(255, 97, 44, 0.14), transparent 72%);
+}
+
+.exwork--terrain .exwork__head,
+.exwork-terrain {
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .exwork--terrain::after {
+    content: "";
+    position: absolute;
+    top: calc(38% - 150px);
+    right: -10%;
+    width: min(66vw, 980px);
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 168, 110, 0.36), rgba(255, 97, 44, 0.14) 56%, transparent);
+    pointer-events: none;
+    animation: hero-sun-breathe 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .exwork--terrain::after {
+    animation: none;
+    opacity: 0.56;
+  }
+}
+
+.exwork--terrain .exwork__lede {
+  max-width: none;
+}
+
+/* --- Expertise: the audience components on this page (the route shortcuts
+       and the closing scene) take the brand orange as their accent --- */
+.page--expertise {
+  --aud-accent: #ee6533;
+  --aud-accent-rgb: 238, 101, 51;
+  --aud-tint-rgb: 238, 101, 51;
+}
+
+/* page--audience darkens the hero pill for the light audience heroes; this
+   hero is the dark scene, so the pill is the shared one again */
+/* page--audience gives the hero button the light skies' glass; this hero
+   is dark, so it is the plain outline pill of every dark hero */
+.page--expertise .primary-cta {
+  color: var(--light);
+  background: transparent;
+  border-color: rgba(240, 235, 233, 0.55);
+  box-shadow: none;
+}
+
+.page--expertise .primary-cta:hover,
+.page--expertise .primary-cta:focus-visible {
+  color: var(--navy);
+  background: var(--light);
+  border-color: var(--light);
+}
+
+/* page--audience darkens the nav at rest for the light audience heroes; over
+   this page's dark scene it is the light nav, as on the home page */
+.page--expertise .top-nav .wordmark {
+  color: var(--light);
+}
+
+.page--expertise .top-nav__menu a {
+  color: var(--light-80);
+}
+
+.page--expertise .top-nav .top-nav__menu--right a {
+  /* the right group sits over the lit end of the sky, so it keeps more
+     light than the links on the dark end */
+  color: rgba(240, 235, 233, 0.9);
+}
+
+.page--expertise .top-nav .top-nav__lead {
+  color: rgba(240, 235, 233, 0.82);
+}
+
+.page--expertise .top-nav__menu a:hover,
+.page--expertise .top-nav__menu a:focus-visible,
+.page--expertise .top-nav__menu a[aria-current="page"],
+.page--expertise .top-nav .top-nav__menu--right a:hover,
+.page--expertise .top-nav .top-nav__menu--right a:focus-visible {
+  color: var(--light);
+}
+
+.page--expertise .top-nav .nav-cta {
+  color: var(--light);
+  border-color: rgba(240, 235, 233, 0.55);
+}
+
+.page--expertise .top-nav .nav-cta:hover,
+.page--expertise .top-nav .nav-cta:focus-visible {
+  color: var(--navy);
+  background: var(--light);
+  border-color: var(--light);
+}
+
+/* The areas paint over the hero's foot (the trail below straddles the seam),
+   and How We Work over the areas. */
+.page--expertise .ex-areas {
+  position: relative;
+  z-index: 20;
+  /* the heading stands as far under the seam's trail (half of it hangs
+     below the seam) as About's chapters stand under theirs: the trail's
+     height, then About's pause (--ab-trail-gap) */
+  padding-top: calc(clamp(72px, 9vw, 120px) / 2 + clamp(28px, 4.4vh, 48px));
+}
+
+.page--expertise .exwork--terrain {
+  z-index: 21;
+}
+
+/* The site's trail crosses from the hero into the areas, as it runs between
+   About's sections: the ridge line sits astride the seam - on the ridge's
+   dark foot and clear of the heading - with its checkpoint over the right
+   column. */
+.page--expertise .ex-areas.has-trail::before {
+  top: calc(clamp(72px, 9vw, 120px) * -0.5);
+}
+
+.page--expertise .ex-areas .has-trail__dot {
+  top: calc(clamp(72px, 9vw, 120px) * (0.1775 - 0.5));
+}
+
+/* === fb-expertise: Our Areas, the Figma master-detail as tabs ===
+   Figma "Expertise - Desktop" (2795:707) on the Design 2.0 deep plane. On
+   the left the eight areas stand 56px apart down an orange rail (Figma),
+   the open one in orange with the lit marker on the rail beside it. On the
+   right, from about 42% across as in Figma: the area's own drawing (the
+   client's icon set, one line each), its title, its text and its list
+   between hairlines. The heading and the lede sit on the same two columns.
+   Each area ends on a call to action to Contact us (client, 10.10), set
+   beside the drawing where its line ends, so the orange end of the thread
+   runs into it.
+
+   One area is open at a time. A click or an arrow key opens another, and
+   the drawings change as one thread: the open one winds back up along its
+   line while the next one unwinds beside it (script.js, "Our Areas").
+
+   On a desktop window tall enough to hold the rail and the longest area,
+   and without reduced motion, the areas also follow the scroll (.is-track):
+   the rail and the open area pin under the bar while a short track - about
+   20% of the window per area - walks them from the first to the eighth,
+   and the page runs straight on into How We Work. A click scrolls to that
+   area's place on the track, so the two never disagree. Everywhere else
+   the section is as tall as the rail or the open area, whichever is
+   taller, and nothing follows the scroll.
+
+   script.js adds .is-tabs and the ARIA. Without it the tabs are in-page
+   links and the eight areas follow one another, each under its drawing.
+   Under 1024px the tabs run across a strip above the panel, as in the Figma
+   mobile frame (2795:785). */
+.ex-areas {
+  /* Figma at 1440: the rail on the container edge, the panel column at
+     600px and 520px wide - the same proportions up to ~1700px, after which
+     the rail column stops growing so the two still read as one */
+  --ex-cols: minmax(260px, min(40.4%, 640px)) minmax(0, 1fr);
+  --ex-measure: clamp(520px, 36vw, 640px);
+  --ex-gap: clamp(36px, 6.2vh, 56px);
+  /* the drawing at the Figma drawing's scale: that one was 296 units wide
+     at this width; the client's set is drawn on a 321-unit frame, so its
+     box is that much wider (see .ex-areas__art) and the line keeps the same
+     size and weight */
+  --ex-art-w: clamp(240px, 20.5vw, 320px);
+  /* ...and its drawn height: the svg fills that box on its 321 x 121 frame */
+  --ex-art-h: calc(var(--ex-art-w) * 121 / 296);
+  /* the air around the open area's words (client, 10.10: more air above
+     and below the text): drawing to title, title to text, text to list,
+     and above and below each row of the list - each of the first three
+     8px or more wider than it was (the track sets its own, see there) */
+  --ex-art-gap: clamp(26px, 3.2vh, 36px);
+  --ex-title-gap: 24px;
+  --ex-text-gap: clamp(48px, 6vh, 64px);
+  --ex-row-pad: 15px;
+  /* where the stage pins on the track at the highest: just under the bar
+     (script centres it in the space under the bar when there is room) */
+  --ex-pin: calc(var(--nav-height) + clamp(8px, 1.6vh, 24px));
+  --ex-line: rgba(240, 235, 233, 0.14);
+  --ex-rail: var(--trail-line);
+  --ex-strip-ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1076 30' preserveAspectRatio='none'%3E%3Cpath d='M0 12.1 2 12.4 4 12.8 6 13.2 8 13.3 10 13.4 12 13.5 14 13.6 16 13.7 18 13.7 20 13.7 22 13.7 24 13.7 26 14 28 14.2 30 14.4 32 14.1 34 13.6 36 13.1 38 12.6 40 12.2 42 11.8 44 11.4 46 11 48 10.9 50 11.1 52 11.3 54 11.4 56 11.5 58 11.5 60 11.2 62 10.4 64 10 66 10.9 68 10.9 70 10.5 72 10.3 74 10.8 76 11 78 10.6 80 10.4 82 11.1 84 11.8 86 12.5 88 13.2 90 13.5 92 15.4 94 16 96 16 98 16.1 100 16.1 102 16.2 104 16.2 106 16.2 108 16.2 110 16.2 112 16.2 114 16.2 116 16.2 118 16.2 120 16 122 15.7 124 15.3 126 15 128 14.6 130 14.8 132 15 134 18 136 17.8 138 17.5 140 17.1 142 18.6 144 19.1 146 19.1 148 19.5 150 19.8 152 20.2 154 20.6 156 21.5 158 21.7 160 22.5 162 24.3 164 25 166 25.6 168 26.3 170 27 172 26.9 174 26.7 176 26.6 178 26.5 180 26.4 182 25.9 184 25.2 186 25.1 188 25.1 190 25 192 24.9 194 24.5 196 23.8 198 23.1 200 21.5 202 21.6 204 22.3 206 22.4 208 22.4 210 22.4 212 21.9 214 21.5 216 19.7 218 19.4 220 19.9 222 19.8 224 18.7 226 15.9 228 13.7 230 11.9 232 11.7 234 12.2 236 11.2 238 10.8 240 11.2 242 11 244 10.9 246 11 248 11 250 10.9 252 10.7 254 10.8 256 11.4 258 12.1 260 13.3 262 14.6 264 15.4 266 16.2 268 17.5 270 18.6 272 19 274 20.8 276 20.9 278 19 280 17.8 282 17.4 284 16.9 286 17.7 288 18.5 290 19.6 292 19.2 294 18.6 296 16.2 298 16.2 300 14.8 302 14 304 13.9 306 12.3 308 12.5 310 13.3 312 13.1 314 12.7 316 12.8 318 13.5 320 13.9 322 14.2 324 15 326 15.4 328 14.2 330 14.1 332 14.7 334 15.3 336 15.6 338 15.5 340 15.4 342 15.3 344 15.4 346 15.8 348 16.3 350 16.8 352 16.3 354 16 356 16.2 358 16.2 360 14.9 362 14.4 364 14.2 366 12.7 368 12.2 370 11.6 372 11.1 374 10.8 376 10.7 378 10.3 380 9.2 382 9.3 384 9.8 386 9.9 388 9.6 390 9.6 392 9.8 394 9.1 396 7.6 398 6.7 400 5.5 402 5.8 404 6.2 406 6.4 408 8 410 8.5 412 9 414 9.4 416 9.8 418 10.2 420 10.4 422 10.6 424 12.2 426 12.6 428 13 430 13.4 432 13.8 434 14.1 436 14.5 438 14.9 440 15.2 442 16 444 16.8 446 17.6 448 19.7 450 19.8 452 19.8 454 19.9 456 19.9 458 20 460 20.2 462 20.3 464 20.8 466 21.2 468 21.7 470 21.9 472 21.8 474 20.8 476 19.9 478 19.1 480 18.4 482 18 484 17.1 486 16.5 488 16.4 490 16.4 492 17.1 494 18.1 496 19.1 498 19.9 500 20.7 502 21.4 504 21.6 506 21.3 508 21.4 510 21.6 512 21.4 514 21.5 516 21.6 518 21.9 520 22.6 522 23.2 524 23.3 526 23.5 528 23.6 530 23.3 532 23.2 534 23.8 536 23.3 538 22.7 540 22.9 542 23.1 544 23.4 546 23.4 548 22.6 550 22.2 552 23.1 554 23.4 556 23.4 558 23.7 560 22.6 562 16.8 564 15.8 566 15.8 568 15.1 570 14.4 572 14.5 574 14.7 576 14.8 578 15.2 580 16.1 582 17.5 584 18.8 586 20.1 588 19.8 590 19.4 592 19.1 594 18.8 596 18.6 598 18.3 600 17.9 602 17 604 17.4 606 17.8 608 18.3 610 18.7 612 19 614 19.3 616 19.3 618 18 620 17.5 622 17.1 624 16.5 626 15.9 628 15.5 630 15.1 632 14.8 634 14.4 636 13.9 638 13.3 640 12.7 642 11.9 644 10.3 646 10.1 648 10.1 650 10 652 10.2 654 10.5 656 10.7 658 11.2 660 11.7 662 11.9 664 12.2 666 13.3 668 13.7 670 14.1 672 14.4 674 14 676 12.7 678 11.3 680 10.9 682 10.6 684 11.6 686 11.6 688 11.2 690 11.1 692 11.1 694 9.6 696 10 698 10.4 700 10.7 702 10.6 704 9.6 706 9.8 708 10.6 710 11.4 712 10.4 714 10.4 716 11.2 718 10.9 720 10.1 722 9.3 724 9.6 726 10.6 728 10.9 730 11.3 732 12.2 734 12.1 736 12.9 738 13.4 740 13.7 742 13.7 744 13.7 746 13.7 748 12.2 750 12.3 752 11.2 754 11.5 756 11.8 758 11.6 760 11.3 762 10.9 764 10.6 766 11.8 768 13.1 770 12.8 772 12.5 774 12.1 776 11.8 778 11.2 780 10.4 782 7.7 784 5.6 786 3.9 788 3.9 790 3.9 792 3.8 794 4 796 4.3 798 4.5 800 4.7 802 5.5 804 6.4 806 6.9 808 5.9 810 4.8 812 4.2 814 4.1 816 3.7 818 3 820 3 822 3.3 824 3.7 826 4 828 4.5 830 4.9 832 5.4 834 7.1 836 8 838 8.5 840 10.3 842 10.4 844 10.3 846 10.1 848 10 850 9.5 852 8.6 854 7.9 856 8.8 858 8.7 860 8.6 862 8.4 864 8.3 866 8.4 868 8.5 870 8.7 872 8.8 874 9 876 10.2 878 11.2 880 11.2 882 10.6 884 9.8 886 8.6 888 7.5 890 6.3 892 7.5 894 6.7 896 6.5 898 9.1 900 10 902 10.6 904 11.9 906 13 908 13 910 13.4 912 15.6 914 16.2 916 16.1 918 17 920 18.2 922 17.8 924 16.5 926 15.3 928 14.2 930 13.4 932 13.1 934 14.1 936 14.6 938 14.5 940 15.4 942 16.4 944 17.6 946 19.1 948 21.1 950 22.5 952 23.6 954 24 956 24.2 958 24.3 960 24.5 962 24.7 964 24.5 966 23.3 968 22.2 970 21.5 972 21.1 974 19.5 976 18 978 17.8 980 16.8 982 15 984 14.4 986 14.4 988 15.4 990 16.3 992 17.3 994 17.6 996 17.4 998 17.4 1000 18 1002 17.9 1004 17.7 1006 17.5 1008 16.9 1010 15.8 1012 15.5 1014 13.9 1016 15.1 1018 16.3 1020 17.5 1022 14.9 1024 14.4 1026 15 1028 15.6 1030 16.1 1032 16.7 1034 16.6 1036 16.1 1038 15.4 1040 14.8 1042 14.1 1044 13.6 1046 14.6 1048 13.4 1050 13.4 1052 13.3 1054 12.5 1056 11.1 1058 10.2 1060 10.3 1062 10.2 1064 10 1066 10.9 1068 12 1070 12.5 1072 12.2 1074 12.3 1076 12.4' stroke='%23FFA86E' stroke-opacity='.95' stroke-width='1.1' fill='none' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  position: relative;
+  /* How We Work opens with its own air on the same deep navy, so the
+     bottom here is only the rail's run-out */
+  padding: clamp(88px, 11vh, 132px) var(--container-x) clamp(40px, 6vh, 64px);
+  background:
+    radial-gradient(900px 640px at 72% 420px, rgba(255, 97, 44, 0.07), transparent 70%),
+    linear-gradient(180deg, #13151e 0, #0a0d18 520px, #07090f 100%);
+  color: var(--light);
+}
+
+.ex-areas__head {
+  display: grid;
+  grid-template-columns: var(--ex-cols);
+  align-items: end;
+  margin: 0 0 clamp(48px, 8vh, 96px);
+}
+
+/* The eyebrow the client asked for over every section title on the pages
+   left of the menu, in the site's "— label —" role. On desktop it stands
+   in the title's column, 18px over it as over every section title; the
+   lede spans both rows and keeps its foot on the title's last line. Any
+   height the lede has over the two goes to the first row (1fr), above the
+   eyebrow. With the eyebrow on a row of its own across the head and the
+   pair bottom-aligned, a lede taller than the title (a longer text, a
+   reader's own text spacing, the fallback font before the webfonts come)
+   pushed the title down off its eyebrow - 44px at 1024px. */
+@media (min-width: 1024px) {
+  .ex-areas__head {
+    grid-template-rows: 1fr auto;
+  }
+
+  .ex-areas__eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .ex-areas__title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ex-areas__lede {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+  }
+}
+
+.ex-areas__eyebrow {
+  margin: 0 0 18px;
+  color: var(--eyebrow-color);
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ex-areas__title {
+  margin: 0 24px 0 0;
+  color: var(--light);
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+}
+
+.ex-areas__lede {
+  max-width: var(--ex-measure);
+  margin: 0;
+  color: var(--light-80);
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.ex-areas__body {
+  display: grid;
+  grid-template-columns: var(--ex-cols);
+  align-items: start;
+}
+
+/* ---------- the rail ---------- */
+.ex-areas__nav {
+  position: relative;
+  padding: clamp(20px, 3.2vh, 30px) 24px 0 0;
+}
+
+.ex-areas__tabs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ex-gap);
+  margin: 0;
+  padding: 0 0 0 36px;
+  list-style: none;
+}
+
+/* Figma's line, drawn as the site's trail line (the warm 1.1px line and
+   its glow), fading out past the first and last area */
+.ex-areas__tabs::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ex-gap) * -1.2);
+  bottom: calc(var(--ex-gap) * -1.2);
+  left: 0;
+  width: var(--rail-width);
+  border-radius: var(--rail-width);
+  background: linear-gradient(180deg, transparent, var(--ex-rail) 18%, var(--ex-rail) 82%, transparent);
+  filter: drop-shadow(0 0 5px var(--trail-glow));
+  pointer-events: none;
+}
+
+/* the whole row answers, rail included: half the gap above and below, so
+   the rows meet and there is no dead space between two areas */
+.ex-areas__tab::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ex-gap) / -2) 0 calc(var(--ex-gap) / -2) -36px;
+}
+
+.ex-areas__tab:hover {
+  color: var(--light);
+}
+
+.ex-areas__tab[aria-selected="true"] {
+  color: var(--orange);
+}
+
+.ex-areas__tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.ex-areas.is-tabs .ex-areas__dot {
+  opacity: 1;
+}
+
+/* ---------- the open area ---------- */
+.ex-areas__panels {
+  display: grid;
+  grid-template-columns: minmax(0, var(--ex-measure));
+  align-content: start;
+}
+
+/* the area's drawing (the client's set: one line each on a 321 x 121
+   frame) at the Figma drawing's size, in the lavender of the site's
+   drawings running into the brand orange across its own width */
+.ex-areas__art {
+  width: calc(var(--ex-art-w) * 321 / 296);
+  margin: 0 0 var(--ex-art-gap);
+}
+
+.ex-areas__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ex-areas__art path {
+  stroke-width: 1.25;
+}
+
+.ex-areas__ink-a {
+  stop-color: var(--purple-light);
+}
+
+.ex-areas__ink-b {
+  stop-color: var(--orange);
+}
+
+/* a link to an area (#area-panel-N) lands on the whole master-detail, the
+   drawing above the panel and the top of the rail in view. The panel holds
+   its call to action, which stands up beside the drawing (on the track a
+   closed area is still absolute, see below). */
+.ex-areas__panel {
+  position: relative;
+  scroll-margin-top: calc(var(--ex-art-h) + var(--ex-art-gap));
+}
+
+.ex-areas__panel:focus {
+  outline: none;
+}
+
+.ex-areas__panel:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 10px;
+  border-radius: 4px;
+}
+
+.ex-areas__panel > h3 {
+  max-width: 16em;
+  margin: 0 0 var(--ex-title-gap);
+  color: var(--light);
+  font: 500 var(--fs-h3) / var(--lh-h3) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+.ex-areas__panel > p {
+  max-width: 34em;
+  margin: 0 0 var(--ex-text-gap);
+  color: var(--light-80);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* The area's call to action ("Let's start", "Let's fund"... - working
+   words until the client's list, all to Contact us), in the site's
+   .link-arrow and in orange: the third orange note after the open tab and
+   the drawing's end. It stands up in the drawing's row, 16px right of the
+   drawing, its 44px box centred on the point where the line ends and held
+   inside the row; each link carries that point (--cta-x: the drawing's
+   right edge, --cta-y: the line's last point, both as fractions of the
+   321 x 121 frame, read off the path). Out of flow, it changes neither the
+   panel's height (script measures it for the track) nor the drawing found
+   before the panel. It shares the panel's fade-in and waits for no line. */
+.ex-areas__cta {
+  --link-ink: var(--orange);
+  position: absolute;
+  z-index: 1;
+  top: calc(-1 * (var(--ex-art-h) + var(--ex-art-gap)) + clamp(0px, var(--cta-y) * var(--ex-art-h) - 22px, var(--ex-art-h) - 44px));
+  left: calc(var(--cta-x) * var(--ex-art-w) * 321 / 296 + 16px);
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.ex-areas__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ex-line);
+}
+
+/* Figma sets the list at the paragraph size (16px, 57px rows), as the
+   audience pages set their expertise lists (.aud-expertise__list) - body,
+   not the card size */
+.ex-areas__panel .ex-areas__list > li {
+  position: relative;
+  padding: var(--ex-row-pad) 0 var(--ex-row-pad) 16px;
+  border-bottom: 1px solid var(--ex-line);
+  color: rgba(240, 235, 233, 0.84);
+  font: 400 var(--fs-body) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* the orange highlight of the site's lists (Our Team's expertise, the
+   audience pages' rails): a 5px dot in the gutter, level with the middle
+   of each item's first line (the row's padding, then half a 1.5 line) */
+.ex-areas__panel .ex-areas__list > li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: calc(var(--ex-row-pad) + 0.75em);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+  translate: 0 -50%;
+}
+
+/* without script the areas follow one another, each under its drawing */
+.ex-areas:not(.is-tabs) .ex-areas__panel + .ex-areas__art {
+  margin-top: clamp(56px, 9vh, 88px);
+}
+
+/* as tabs only the open area takes room: a closed one is not shown, read
+   or measured, so the column ends where the open area does */
+.ex-areas.is-tabs .ex-areas__panel {
+  grid-area: 2 / 1;
+  align-self: start;
+}
+
+.ex-areas.is-tabs .ex-areas__panel[hidden] {
+  display: none;
+}
+
+.ex-areas.is-tabs .ex-areas__panel:not([hidden]) {
+  animation: ex-areas-in 0.45s var(--ease-out) both;
+}
+
+/* As tabs the eight drawings share one cell above the panel, so that one
+   can wind up while the next unwinds beside it. Each is one unbroken line:
+   script measures it into --len and winds it by its dash offset, and shows
+   only a line that is drawn or on the move (.is-live). */
+.ex-areas.is-tabs .ex-areas__art {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.ex-areas.is-tabs .ex-areas__art.is-live {
+  visibility: visible;
+}
+
+.ex-areas.is-tabs .ex-areas__art path {
+  stroke-dasharray: var(--len, none);
+}
+
+/* ---------- the track (desktop; script adds .is-track) ----------
+   The rail and the open area are the stage: it pins under the bar with
+   position: sticky, and the scroll the areas take is an in-flow spacer
+   after it, inside the section, so sticky has room to hold (a padding
+   would not give it any). Script sets the spacer (--ex-track): the track,
+   plus the difference between the open area and the tallest one, so the
+   section keeps one height as the areas change and How We Work arrives
+   right under the eighth. A closed area is laid out but not shown, so that
+   script can measure it. On shorter windows the list and the text under
+   the title close up so that the longest area still fits under the bar;
+   where it cannot, script leaves the plain tabs. */
+.ex-areas.is-track .ex-areas__body {
+  position: sticky;
+  top: var(--ex-pin);
+  overflow-anchor: none;
+}
+
+.ex-areas.is-track::after {
+  content: "";
+  display: block;
+  height: var(--ex-track, 0px);
+}
+
+.ex-areas.is-track .ex-areas__panels {
+  position: relative;
+}
+
+/* out of flow a grid item's auto end lines would be the grid's own edges:
+   the end lines are given, so a closed area is as wide as the open one */
+.ex-areas.is-track .ex-areas__panel[hidden] {
+  display: block;
+  position: absolute;
+  grid-area: 2 / 1 / 3 / 2;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+
+/* On the track the longest area must still fit under the bar, so the
+   text and the list close up as they did, and each gap above and below
+   the words takes only the air the window can spare (--ex-air): none up to
+   a 910px window, 9px at 1000px, 17px at 1080px, 28px from 1190px. With
+   every area laid out, the tallest one left 4px to spare under a 900px
+   window at 1920px wide, 28px under 1000px and 65px under 1080px (a
+   narrower window spares more); the air takes 2.5 times its value, the
+   title only half of it so it stays with its own text. */
+.ex-areas.is-track {
+  --ex-air: clamp(0px, 10vh - 91px, 28px);
+  --ex-art-gap: calc(clamp(16px, 2.2vh, 24px) + var(--ex-air));
+  --ex-title-gap: calc(16px + var(--ex-air) / 2);
+  --ex-text-gap: calc(clamp(20px, 5vh - 12px, 48px) + var(--ex-air));
+  --ex-row-pad: clamp(6px, 3vh - 15px, 15px);
+}
+
+/* Reached from below (Shift+Tab back out of How We Work), the call to
+   action is out of view above, and Chrome centres it in the window - but
+   the stage stops at its pin on the way, so the page went on past the
+   eighth area's place and closed its panel. For that scroll its box runs
+   on down until its centre is the window's centre with the stage pinned
+   (less its own 44px and 2 x 16px, so it stops just short of the pin),
+   and the page lands on the area's own place. */
+.ex-areas.is-track .ex-areas__cta {
+  scroll-margin-bottom: calc(var(--nav-height) + 100vh - 2 * var(--ex-pin) - 2 * clamp(0px, var(--cta-y) * var(--ex-art-h) - 22px, var(--ex-art-h) - 44px) - 76px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-areas.is-tabs .ex-areas__art path {
+    stroke-dasharray: none;
+  }
+
+  .ex-areas.is-tabs .ex-areas__panel:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* ---------- under 1024px: the Figma mobile strip ----------
+   The areas run across a strip that bleeds to the screen edges and scrolls
+   sideways, the rail along its top and the marker over the open area; the
+   panel follows under the drawing. A closed area takes no room here, so a
+   short one does not leave a gap before How We Work. */
+@media (max-width: 1023px) {
+  /* the heading stands as far under the seam's trail as About's first
+     chapter stands under its trail at these widths (About's compact
+     --ab-trail-gap); only the half of the trail that hangs below the seam
+     is added, as on desktop */
+  .page--expertise .ex-areas {
+    padding: calc(clamp(72px, 9vw, 120px) / 2 + clamp(24px, 6vw, 44px)) var(--container-x) clamp(48px, 12vw, 88px);
+  }
+
+  .ex-areas__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 680px;
+    margin: 0 0 clamp(20px, 5vw, 36px);
+  }
+
+  /* the head's 16px gap sets it off the title, as the heroes' eyebrows are */
+  .ex-areas__eyebrow {
+    margin: 0;
+  }
+
+  .ex-areas__title {
+    margin: 0;
+  }
+
+  .ex-areas__lede {
+    max-width: 31em;
+  }
+
+  .ex-areas__body {
+    display: block;
+  }
+
+  .ex-areas__nav {
+    margin: 0 calc(var(--container-x) * -1) clamp(28px, 7vw, 44px);
+    padding: 0 var(--container-x);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--container-x);
+    scrollbar-width: none;
+  }
+
+  .ex-areas__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ex-areas__tabs {
+    flex-direction: row;
+    gap: 12px;
+    width: max-content;
+    padding: 46px 0 8px;
+  }
+
+  /* across the page the line is a ridge, as every horizontal line on the
+     site is: the How We Work ridge's own steps, levelled to a 30px band
+     (drawn 1:1 - the list is 1076px at every width), fading at both ends.
+     script.js reads the same profile to set the marker on it. */
+  .ex-areas__tabs::before {
+    top: 4px;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 30px;
+    border-radius: 0;
+    background: var(--ex-strip-ridge) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    mask: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
+
+  .ex-areas__tab::after {
+    inset: -46px -6px -8px;
+  }
+
+  .ex-areas__tab:focus-visible {
+    outline-offset: 3px;
+  }
+
+  /* one column as wide as the panel may be; as tabs the drawings still
+     share the cell above it */
+  .ex-areas__panels {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+
+  .ex-areas {
+    --ex-art-w: clamp(197px, 30vw, 240px);
+    --ex-art-gap: 24px;
+    --ex-title-gap: 20px;
+    --ex-text-gap: 40px;
+    --ex-row-pad: 13px;
+  }
+
+  /* the drawing is shown smaller than its viewBox here, so its line is
+     drawn heavier to read at the same weight */
+  .ex-areas__art path {
+    stroke-width: 1.7;
+  }
+
+  /* here the strip (about 124px: four-line labels) and the drawing stand
+     above the panel */
+  .ex-areas__panel {
+    scroll-margin-top: calc(var(--ex-art-h) + var(--ex-art-gap) + 124px + clamp(28px, 7vw, 44px));
+  }
+
+  /* a phone on its side has no room for all three: the area's own title
+     and text come first. "Learn more" lands as About's does there: the
+     trail tucks under the bar and the heading arrives where About's eyebrow
+     does, so the tab strip still shows in the first screen. */
+  @media (max-height: 500px) {
+    .ex-areas__panel {
+      scroll-margin-top: 0;
+    }
+
+    .page--expertise .ex-areas {
+      scroll-margin-top: calc(clamp(72px, 9vw, 120px) / -2);
+    }
+  }
+
+  .ex-areas__panel > p {
+    max-width: var(--m-measure);
+  }
+
+  .ex-areas:not(.is-tabs) .ex-areas__panel + .ex-areas__art {
+    margin-top: clamp(48px, 12vw, 72px);
+  }
+}
+
+/* A phone draws half of the seam's trail across its width, as About draws
+   its chapter trails: the whole 1200-unit ridge squeezed into 390px would
+   crowd its steps into a fuzz. The checkpoint follows its summit
+   (968, 21.3) into the half that shows: (968 - 600) / 600. */
+@media (max-width: 767px) {
+  .page--expertise .ex-areas.has-trail--a::before {
+    background-size: 200% 100%;
+    background-position: 100% 0;
+  }
+
+  .page--expertise .ex-areas .has-trail__dot {
+    left: 61.333%;
+  }
+}
+
+/* A phone has no room beside the drawing: the call to action stands in
+   flow under the text and above the list, on the left edge */
+@media (max-width: 559px) {
+  .ex-areas__panel > p {
+    margin-bottom: 12px;
+  }
+
+  .ex-areas__cta {
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin: 0 0 32px;
+  }
+}
+
+/* "Day-to-Day Operations" does not break (it is set that way), and at the
+   area title size it left "and" alone on a line under 375px */
+@media (max-width: 374px) {
+  .ex-areas__panel > h3 {
+    font-size: 22px;
+  }
+}
+
+/* The ridge is the horizon: dusk sky above it, dark rock below. The rock is
+   a shade under the sky at the ridge line - where the eye actually reads the
+   silhouette - and deepens to the colour of the section that follows, so
+   the seam at the bottom stays invisible without repainting it. */
+.exwork-terrain__fill {
+  fill: url(#terrain-rock);
+}
+
+.exwork-terrain__labels li.is-below h3 {
+  color: #f4f0ec;
+}
+
+.exwork-terrain__labels li.is-below p {
+  color: rgba(232, 227, 222, 0.72);
+}
+
+/* the dark side runs to the section edge and meets the band below it */
+.exwork--terrain {
+  padding-bottom: 0;
+}
+
+/* the landscape reads as one - let it bleed past the section padding */
+.exwork-terrain {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
+@media (max-width: 1023px) {
+
+  .page--expertise .top-nav:not(.is-scrolled) :is(.wordmark, .icon-button, .nav-cta):focus-visible {
+    outline-color: var(--light);
+  }
+}
+@media (min-width: 1024px) and (any-pointer: coarse) {
+
+  /* the area tabs are 20px rows 46px apart */
+  .page--expertise .ex-areas__nav [role="tab"]::after {
+    inset: -12px 0;
+  }
+}
+
+/* ---------- Expertise ---------- */
+
+/* ===== EXPERTISE (<=1023px) ===== */
+
+/* The hero is About's scene - its compact rules above take both pages - so
+   this page's own rules start at the areas. */
+
+/* How We Work's step copy: no paragraph ends on a lone word */
+@media (max-width: 1023px) {
+  .page--expertise .exwork-terrain__labels p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------- How We Work ----------
+   On desktop the six steps stand along a ridge, left to right, each hung
+   from its node on the crest by a dotted leader. Here the ridge is the
+   horizon between the dusk sky above and the dark rock below, cropped to its
+   climbing half, and the route leaves the crest on the site's open start
+   ring and runs down the left edge of the rock: a dotted leader through a
+   lit marker on each step, in order. The rock deepens to the navy of the
+   route shortcuts below, so the seam stays invisible, as on desktop.
+
+   The landscape is drawn --tw wide, its right edge on the screen's (the
+   summit stays in view) and cropped top and bottom by margins, which as
+   percentages resolve against the width like --tw: the top at y=200 of
+   the 1100 viewBox, the bottom at y=720. --crest is how far the crest
+   sits above that bottom where the route leaves it (measured on the path:
+   within 3px at every width). */
+@media (max-width: 1023px) {
+  .page--expertise .exwork--terrain {
+    padding: var(--m-section) var(--m-gutter) 0;
+    overflow: clip;
+  }
+
+  /* the landscape below is pulled up under the head by its crop (the
+     crop margin collapses through .exwork-terrain, so its box - positioned,
+     painted later - lies over the head too): the head sits above it, so
+     its text takes taps, long-presses and selection */
+  .page--expertise .exwork--terrain .exwork__head {
+    position: relative;
+    z-index: 2;
+    max-width: 36em;
+    margin: 0 0 8px;
+  }
+
+  /* the eyebrow and the lede stand 16px from the title, as every section
+     head's do at these widths (--eyebrow-gap, --head-lede-gap) */
+  .page--expertise .exwork__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+  }
+
+  .page--expertise .exwork--terrain .exwork__title {
+    margin-bottom: var(--head-lede-gap);
+    font-size: var(--m-h2);
+    line-height: 1.12;
+  }
+
+  .page--expertise .exwork--terrain .exwork__lede {
+    font-size: var(--m-lede);
+    line-height: 1.55;
+  }
+
+  .page--expertise .exwork-terrain {
+    --tw: 170%;
+    --crest: 12.95vw;
+    width: auto;
+    margin: 0 calc(-1 * var(--m-gutter));
+    aspect-ratio: auto;
+    /* it fades in as it arrives; a block this tall does not slide */
+    transform: none;
+  }
+
+  .page--expertise .exwork-terrain__svg {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: var(--tw);
+    height: auto;
+    aspect-ratio: 2000 / 1100;
+    margin: calc(var(--tw) * -0.1) 0 calc(var(--tw) * -0.19) calc(100% - var(--tw));
+    /* decoration: its cropped-off sky never takes a tap */
+    pointer-events: none;
+  }
+
+  /* the nodes and leaders belong to the desktop layout; the route below
+     carries the steps */
+  .page--expertise .exwork-terrain__node,
+  .page--expertise .exwork-terrain__leader {
+    display: none;
+  }
+
+  /* the open ring every line on the site starts on, sitting on the crest */
+  .page--expertise .exwork-terrain__labels::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--crest));
+    left: var(--route-x);
+    width: var(--ring-size);
+    height: var(--ring-size);
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 var(--ring-stroke) var(--orange),
+      0 0 0 var(--ring-halo) rgba(255, 97, 44, 0.14);
+    transform: translate(-50%, -50%);
+  }
+
+  /* and the leader from the ring down to the first step */
+  .page--expertise .exwork-terrain__labels::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--ring-size) / 2 + 4px - var(--crest));
+    left: calc(var(--route-x) - 0.5px);
+    width: 1px;
+    height: calc(var(--crest) + var(--lab-pt) + var(--step-mark) - var(--ring-size) / 2 - var(--marker-size) / 2 - 8px);
+    background: repeating-linear-gradient(180deg, var(--trail-leader) 0 2px, transparent 2px 6px);
+  }
+
+  .page--expertise .exwork-terrain__labels li,
+  .page--expertise .exwork-terrain__labels li.is-above,
+  .page--expertise .exwork-terrain__labels li.is-below {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: 40em;
+    padding: 0 0 40px var(--step-pad);
+    transform: none;
+    text-align: left;
+  }
+
+  .page--expertise .exwork-terrain__labels li:last-child {
+    padding-bottom: 0;
+  }
+
+  .page--expertise .exwork-terrain__labels h3 {
+    margin: 0 0 8px;
+    color: #f4f0ec;
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: var(--lh-h4);
+  }
+
+  .page--expertise .exwork-terrain__labels p,
+  .page--expertise .exwork-terrain__labels li.is-above p,
+  .page--expertise .exwork-terrain__labels li.is-below p {
+    max-width: var(--m-measure);
+    color: rgba(232, 227, 222, 0.76);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  /* the lit marker on each step, level with the first line of its title */
+  .page--expertise .exwork-terrain__labels li::after {
+    content: "";
+    position: absolute;
+    top: var(--step-mark);
+    left: calc(var(--route-x) - var(--m-gutter));
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border-radius: 50%;
+    background: var(--marker-core);
+    box-shadow: var(--marker-shadow);
+    transform: translate(-50%, -50%);
+  }
+
+  /* the dotted leader from each marker to the next */
+  .page--expertise .exwork-terrain__labels li::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--step-mark) + var(--marker-size) / 2 + 4px);
+    bottom: calc(4px + var(--marker-size) / 2 - var(--step-mark));
+    left: calc(var(--route-x) - var(--m-gutter) - 0.5px);
+    width: 1px;
+    background: repeating-linear-gradient(180deg, var(--trail-leader) 0 2px, transparent 2px 6px);
+  }
+
+  .page--expertise .exwork-terrain__labels li:last-child::before {
+    content: none;
+  }
+}
+
+/* tablets and the larger phones on their side: the landscape at a gentler
+   crop, and each step a row - its title beside its text */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page--expertise .exwork-terrain {
+    --tw: 125%;
+    --crest: calc(9.54vw - 23.9px);
+  }
+
+  .page--expertise .exwork-terrain__labels li,
+  .page--expertise .exwork-terrain__labels li.is-above,
+  .page--expertise .exwork-terrain__labels li.is-below {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: clamp(28px, 4vw, 48px);
+    /* the text's first line sits on the title's first line */
+    align-items: baseline;
+    max-width: none;
+    padding-bottom: 48px;
+  }
+
+  .page--expertise .exwork-terrain__labels li:last-child {
+    padding-bottom: 0;
+  }
+
+  .page--expertise .exwork-terrain__labels h3 {
+    margin: 0;
+  }
+}
+
+/* Held sideways (EXP-2): the crop above, sized from the width alone, filled
+   a short screen with mountain before the first step. Here the whole ridge
+   runs across the screen and the band's height is capped by the screen's
+   (the art is drawn with preserveAspectRatio="none", so a capped band
+   flattens the slope; the line keeps its width, it is non-scaling). The
+   crop is y=240 (just over the summit) to y=690 (just under the lowest
+   saddle, so the rock spans the whole bottom edge). --crest is the crest
+   at the route's x over that bottom: 0.27-0.29 of the band at every
+   landscape width, within 1px. */
+@media (max-width: 1023px) and (orientation: landscape) {
+  .page--expertise .exwork-terrain {
+    --band: min(22.5vw, 34svh);
+    --crest: calc(var(--band) * 0.28);
+  }
+
+  .page--expertise .exwork-terrain__svg {
+    width: 100%;
+    height: calc(var(--band) * 1100 / 450);
+    aspect-ratio: auto;
+    margin: calc(var(--band) * -240 / 450) 0 calc(var(--band) * -410 / 450);
+  }
+}
+
+/* without script nothing adds .is-in, and the steps would stay invisible */
+@media (max-width: 1023px) and (scripting: none) {
+  .page--expertise .exwork-terrain.io-reveal {
+    opacity: 1;
+  }
+}
+@media (min-width: 1024px) {
+
+  /* A dash that ends a forced line hangs past the measure, so the line
+     keeps its words: Our Expertise's headline breaks after "Expansion –"
+     (the dash tied to its word, no line opening with one), and with the
+     dash counted that line outgrows the 912px measure at the 64px size of
+     a wide screen, which set the headline in four lines. */
+  .page-hero__hang {
+    display: inline-block;
+    margin-right: -0.8em;
+  }
+}
+
+.page-hero--expertise.page-hero--aurora .page-hero__eyebrow,
+.page-hero--expertise.page-hero--aurora .page-hero__title,
+.page-hero--expertise.page-hero--aurora .page-hero__tagline {
+  text-shadow: 0 0 2px rgba(18, 12, 9, 0.45), 0 1px 16px rgba(18, 12, 9, 0.7), 0 2px 40px rgba(18, 12, 9, 0.5);
+}
+@media (max-width: 1023px) {
+
+  .page-hero--expertise.page-hero--aurora .page-hero__ridges {
+    top: 0;
+  }
+
+  .page-hero--expertise.page-hero--aurora .page-hero__ridge {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--scene-h);
+    object-fit: cover;
+    object-position: 100% 100%;
+  }
+
+  .page-hero--expertise.page-hero--aurora .page-hero__sky,
+  .page-hero--expertise.page-hero--aurora .page-hero__film {
+    top: 0;
+    bottom: auto;
+    height: 112%;
+  }
+}
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  .page-hero--expertise.page-hero--aurora .page-hero__ridge {
+    object-fit: fill;
+  }
+}
+
+/* a screen tall, as Our Team's: the light rises over the peaks. On a
+   low screen the tagline comes down to the curtains' lit band, so it keeps
+   to the deep left in two lines, as Our Team's does. */
+@media (min-width: 1024px) {
+  .page-hero--expertise.page-hero--aurora {
+    min-height: 100svh;
+  }
+
+  .page-hero--expertise.page-hero--aurora .page-hero__tagline {
+    max-width: 30em;
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,1104 @@
+/* styles only About Us uses (23 Dec 2026) */
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) brightness(0.7);
+}
+
+.page-hero__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 540px at 22% 22%, rgba(255, 97, 44, 0.36), transparent 70%),
+    linear-gradient(180deg, rgba(8, 11, 19, 0.32) 0%, rgba(8, 11, 19, 0.6) 60%, rgba(8, 11, 19, 0.96) 100%);
+}
+
+.page-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.page-hero__sun {
+  position: absolute;
+  top: 18%;
+  left: 16%;
+  width: clamp(180px, 24vw, 320px);
+  height: clamp(180px, 24vw, 320px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 168, 110, 0.55), rgba(255, 97, 44, 0.2) 45%, transparent 70%);
+  filter: blur(8px);
+}
+
+.page--about .page-hero__bg {
+  object-position: 56% 72%;
+  filter: saturate(0.94) contrast(1.06) brightness(0.74);
+}
+
+.page--about .page-hero__wash {
+  background:
+    radial-gradient(820px 520px at 18% 38%, rgba(255, 97, 44, 0.32), transparent 68%),
+    radial-gradient(700px 460px at 62% 50%, rgba(255, 176, 119, 0.12), transparent 72%),
+    linear-gradient(90deg, rgba(4, 6, 12, 0.86) 0%, rgba(11, 14, 25, 0.58) 38%, rgba(18, 20, 31, 0.24) 72%, rgba(8, 10, 17, 0.34) 100%),
+    linear-gradient(180deg, rgba(8, 11, 19, 0.36) 0%, rgba(8, 11, 19, 0.55) 58%, rgba(8, 11, 19, 0.95) 100%);
+}
+
+.page-hero__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 13, 22, 0.3) 0%, transparent 30%, transparent 100%),
+    radial-gradient(1000px 680px at 86% 96%, rgba(5, 7, 12, 0.58), transparent 62%),
+    radial-gradient(900px 720px at 2% 5%, rgba(8, 10, 18, 0.5), transparent 70%);
+}
+
+.page-hero__noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(115deg, transparent 0 48%, rgba(240, 235, 233, 0.04) 49% 50%, transparent 51% 100%),
+    radial-gradient(circle at 20% 30%, rgba(240, 235, 233, 0.1) 0 1px, transparent 1.5px);
+  background-size: 180px 180px, 82px 82px;
+}
+
+.page-hero__haze {
+  position: absolute;
+  inset: 16% -10% -10%;
+  background: radial-gradient(60% 100% at 50% 100%, rgba(255, 97, 44, 0.16), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  animation: hero-haze-drift 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.page--about .page-hero__sun {
+  top: 12%;
+  left: 12%;
+  width: clamp(240px, 30vw, 420px);
+  height: clamp(240px, 30vw, 420px);
+  animation: hero-sun-breathe 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.aud-grow__alt:hover,
+.aud-grow__alt:focus-visible {
+  color: var(--light);
+  border-color: rgba(240, 235, 233, 0.5);
+}
+
+@media (max-width: 374px) {
+  :root[data-titles] .page--about .clients__title {
+    font-size: calc(var(--title-scale) * min(var(--m-h2), (100vw - 2 * var(--m-gutter)) / 9.4 * 0.87));
+  }
+}
+
+/* ---------- About us ---------- */
+
+/* ===== ABOUT (<=1023px) ===== */
+/* The About page below 1024px: the hero and the client marks. The
+   chapters between them (Perspective, Track record, Approach, Mission and
+   Commitment) are styled at every width in "fb-about" after this block; the
+   route shortcuts and the closing band are the foundation's. Every rule is
+   scoped to .page--about and sits in a compact (or narrower) query; desktop
+   is untouched.
+
+   Tiers: compact <=1023 | tablet 768-1023 | phone <=767 | small phone <=374
+   | short landscape: 560-1023px wide, max-height 500px, in landscape. */
+
+/* ---------- shared: trails ---------- */
+/* A phone draws half of each chapter trail across its width: the whole
+   1200-unit ridge squeezed into 390px would crowd its steps into a fuzz.
+   The checkpoint follows its summit into the half that shows. */
+@media (max-width: 767px) {
+  .page--about .has-trail--a::before {
+    background-size: 200% 100%;
+    background-position: 100% 0;
+  }
+
+  /* summit (968, 21.3): (968 - 600) / 600 */
+  .page--about .has-trail--a .has-trail__dot {
+    left: 61.333%;
+  }
+
+  .page--about .has-trail--b::before {
+    background-size: 200% 100%;
+    background-position: 0 0;
+  }
+
+  /* summit (168, 18.1): 168 / 600 */
+  .page--about .has-trail--b .has-trail__dot {
+    left: 28%;
+  }
+}
+@media (max-width: 1023px) {
+
+  .page--about .page-hero__ridges {
+    bottom: -14.9vw;
+  }
+}
+
+/* ---------- client marks ----------
+   The row keeps moving (the review liked it) at a phone's scale. */
+@media (max-width: 1023px) {
+  .page--about .clients {
+    padding: var(--m-section) 0;
+  }
+
+  .page--about .clients__head {
+    margin-bottom: 32px;
+    padding: 0 var(--m-gutter);
+  }
+
+  .page--about .clients__eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+    font-size: var(--m-label);
+  }
+
+  /* the carousel's title and lede take the H2 and lead every other
+     chapter's head takes here (they kept the desktop clamp: 26px, 16px) */
+  .page--about .clients__title {
+    margin-bottom: var(--head-lede-gap);
+    font-size: var(--m-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-heading);
+  }
+
+  .page--about .clients__lede {
+    max-width: var(--m-measure);
+    font-size: var(--m-lede);
+    line-height: var(--lh-lead);
+  }
+
+  .page--about .clients__track {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .page--about .clients__mark {
+    height: 56px;
+  }
+
+  .page--about .clients__mark img {
+    zoom: 0.8;
+  }
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+
+  /* 39% of the art shows: the left half's crest stays under the hero's
+     foot, the right-hand peaks climb beside the copy */
+  .page--about .page-hero__ridges {
+    bottom: -25.9vw;
+  }
+
+}
+
+/* ---------- small phones: the heading ladder ----------
+   The smallest phones: the h1 steps down to hold "Cross-Border Growth."
+   on one line (28.9px at 320), so the chapter headings step down with it
+   and never outrank it. From about 360px up these resolve to the shared
+   scale. */
+@media (max-width: 374px) {
+  .page--about .perspective__title,
+  .page--about .track-record__title,
+  .page--about .philosophy__title,
+  .page--about .clients__title,
+  .page--about .manifesto__title {
+    font-size: min(var(--m-h2), (100vw - 2 * var(--m-gutter)) / 9.4 * 0.87);
+  }
+}
+
+/* ---------- less motion: the marks hold still ----------
+   The row stops and becomes a short horizontal scroller (the base rule).
+   The loop's duplicate set has no job in a still row - swiping through it
+   showed every mark twice - so only the real list shows, from gutter to
+   gutter. The fade is the gutter's width at each edge: marks passing under
+   an edge soften, and at either end of the scroll the fade falls on the
+   empty gutter. */
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .page--about .clients__track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .page--about .clients__track {
+    padding-inline: var(--m-gutter);
+  }
+
+  .page--about .clients__viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--m-gutter), #000 calc(100% - var(--m-gutter)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--m-gutter), #000 calc(100% - var(--m-gutter)), transparent);
+  }
+}
+
+/* === fb-about: the About chapters in the wireframe's order ===
+   Perspective, Track record, Approach, then Mission and Commitment (text
+   beside a photograph, as approved on 22.09), at every width. One dark scene
+   from the hero down: each chapter starts on the colour the last one ends
+   on, the content hangs on the hero's edge (--container-x), and every
+   heading, lead and label takes its role from the type
+   tokens. Architecture is part of a chapter - a texture under the figures,
+   the two photographs the wireframe asks for - not a break between them. */
+
+.page--about {
+  /* the site's section rhythm (--section-y, as every band's), and the
+     trail at the top of a chapter (the same clamp as .has-trail::before)
+     with the pause under it */
+  --ab-pad: var(--section-y);
+  --ab-trail-h: clamp(72px, 9vw, 120px);
+  --ab-trail-gap: clamp(28px, 4.4vh, 48px);
+  /* the chapters run edge to edge of the container, like the hero, the
+     client marks and the route cards around them: one left edge at every
+     width (centring them on 1280px put them 224px in from the hero at 1920) */
+  --ab-inner: none;
+  --ab-gap: clamp(48px, 6vw, 112px);
+  --ab-rule: rgba(255, 168, 110, 0.3);
+  --ab-rule-soft: rgba(255, 168, 110, 0.18);
+}
+
+/* "— label —": the site's eyebrow */
+.ab-eyebrow {
+  margin: 0 0 18px;
+  color: var(--eyebrow-color);
+  font: 500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+.page--about .perspective__title,
+.page--about .track-record__title,
+.page--about .philosophy__title,
+.page--about .manifesto__title {
+  margin: 0;
+  color: var(--light);
+  font: 500 var(--fs-h2) / var(--lh-h2) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+/* ---------- Our perspective: the statement and its two paragraphs, beside
+   the diagram of the three things they combine ---------- */
+.perspective {
+  position: relative;
+  padding: calc(var(--ab-trail-h) + var(--ab-trail-gap)) var(--container-x) var(--ab-pad);
+  background:
+    radial-gradient(560px 300px at 80% 56%, rgba(255, 97, 44, 0.08), transparent 70%),
+    linear-gradient(180deg, #15161f 0%, #10131c 100%);
+  overflow: hidden;
+}
+
+/* "Learn more" lands here: the page's scroll padding already clears the
+   bar, so the trail at the top of the chapter tucks under that pause and
+   the eyebrow arrives where every anchor's first line does */
+.page--about .perspective {
+  scroll-margin-top: calc(-1 * var(--ab-trail-h));
+}
+
+.perspective__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--ab-inner);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--ab-gap);
+  align-items: center;
+}
+
+.page--about .perspective__title {
+  max-width: 15em;
+  margin-bottom: clamp(32px, 4.4vh, 44px);
+}
+
+.perspective__pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 48px);
+}
+
+.perspective__pillars p {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--ab-rule);
+  color: var(--light-80);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* the diagram at its natural size, so its strokes are the site's true
+   weights; the vertices are the trail's checkpoints. The labels hang
+   outside the box, so it keeps room for them above and below. */
+.perspective__triangulation {
+  position: relative;
+  /* from the second column's line, as the other chapters' right-hand
+     columns start; its labels hang outside the box, so it stands a
+     label's overhang in */
+  justify-self: start;
+  width: min(100%, 440px);
+  aspect-ratio: 2 / 1;
+  margin: 40px 0 48px;
+}
+
+.perspective__triangulation svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.perspective__triangulation .tri-edge {
+  stroke: var(--trail-line);
+  stroke-width: var(--trail-width);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.perspective__triangulation .tri-base {
+  stroke: var(--trail-leader);
+  stroke-width: var(--trail-leader-width);
+  stroke-dasharray: var(--trail-leader-dash);
+  fill: none;
+}
+
+/* left = x/400, top = y/200 of the viewBox */
+.perspective__triangulation span {
+  position: absolute;
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+}
+
+.perspective__triangulation span:nth-of-type(1) { left: 20%; top: 80%; }
+.perspective__triangulation span:nth-of-type(2) { left: 80%; top: 80%; }
+.perspective__triangulation span:nth-of-type(3) { left: 50%; top: 20%; }
+
+.perspective__triangulation b {
+  position: absolute;
+  color: rgba(240, 235, 233, 0.72);
+  font: 500 11px / 1.35 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.perspective__triangulation b:nth-of-type(1) {
+  left: 20%;
+  top: 80%;
+  transform: translate(-50%, 20px);
+}
+
+.perspective__triangulation b:nth-of-type(2) {
+  left: 80%;
+  top: 80%;
+  transform: translate(-50%, 20px);
+}
+
+.perspective__triangulation b:nth-of-type(3) {
+  left: 50%;
+  top: 20%;
+  transform: translate(-50%, calc(-100% - 18px));
+}
+
+/* ---------- Our experience: the figures over a close-up of concrete fins
+   (architecture as rhythm, client 9.09), toned into the scene at both
+   edges so the chapter has no seam above or below ---------- */
+.track-record {
+  position: relative;
+  padding: var(--ab-pad) var(--container-x);
+  background: #10131c;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.track-record__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.track-record__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Only the fins: the photograph has a bolted ledge across it 57% down,
+     which read as a seam or a misaligned background edge (under the
+     captions at 1440, through EU·US·UK on a tablet), and its own bottom
+     edge showed as a band under the footnote. Hung from its top, the
+     picture always has that ledge at least 57% down the chapter, and it
+     fades out before it. */
+  object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 54%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 54%);
+}
+
+.track-record__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 50% at 84% 50%, rgba(255, 97, 44, 0.11), transparent 70%),
+    linear-gradient(180deg, #10131c 0%, rgba(16, 19, 28, 0.86) 28%, rgba(16, 19, 28, 0.78) 56%, rgba(13, 16, 25, 0.9) 82%, #0d1019 100%);
+}
+
+.track-record__inner {
+  max-width: var(--ab-inner);
+  margin: 0 auto;
+}
+
+/* the heading on the left, the lead beside it on its last line - the
+   Expertise head's arrangement. On About's one split, 7 to 5: the lead
+   starts where Perspective's diagram column and Mission's photograph
+   start, so the chapters share one second column line (x861 at 1440). */
+.track-record__head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px var(--ab-gap);
+  align-items: end;
+  margin: 0 0 clamp(40px, 5.6vh, 64px);
+}
+
+.track-record__lede {
+  margin: 0;
+  max-width: 32em;
+  color: var(--light-80);
+  font: 400 var(--fs-lead) / var(--lh-lead) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.track-record__numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ab-rule);
+  border-bottom: 1px solid var(--ab-rule);
+}
+
+.big-stat {
+  --big-stat-num-size: clamp(64px, 7.2vw, 112px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(28px, 4vh, 44px) clamp(20px, 2.6vw, 40px);
+}
+
+/* the first figure stands on the content edge like the heading above it */
+.big-stat:first-child {
+  padding-left: 0;
+}
+
+.big-stat:not(:last-child) {
+  border-right: 1px solid var(--ab-rule-soft);
+}
+
+.big-stat__num {
+  margin: 0;
+  color: var(--light);
+  font: 500 var(--big-stat-num-size) / 0.88 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* The three jurisdictions read as one unit, as in the home hero and the
+   wireframe, on one line in the narrowest column. The line keeps the height
+   of 200+ and 300+ and sits at its foot, so the labels share one row. */
+.big-stat__num--word {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(var(--big-stat-num-size) * 0.88);
+  font-size: clamp(40px, 4.2vw, 64px);
+  line-height: 0.96;
+  white-space: nowrap;
+}
+
+.big-stat__num span {
+  display: inline-block;
+  margin-left: 6px;
+  color: rgba(255, 168, 110, 0.85);
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.6em;
+}
+
+.big-stat__label {
+  margin: 0;
+  color: var(--light-80);
+  font: 500 var(--fs-label) / 1.35 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-stat);
+  text-transform: uppercase;
+}
+
+.big-stat__copy {
+  margin: 0;
+  max-width: 280px;
+  color: var(--light-60);
+  font: 400 var(--fs-small) / var(--lh-small) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+}
+
+.track-record__foot {
+  max-width: 760px;
+  margin: clamp(32px, 4.4vh, 48px) 0 0;
+  padding-left: 24px;
+  border-left: 1px solid rgba(255, 168, 110, 0.6);
+}
+
+.track-record__foot p {
+  margin: 0;
+  color: var(--light-80);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+/* ---------- Our approach: three sayings read in order. A leader runs
+   along their top edges through a checkpoint on each, level with the
+   text; phones turn it down the left. ---------- */
+.philosophy {
+  --ab-card-x: clamp(28px, 2.6vw, 40px);
+  position: relative;
+  padding: var(--ab-pad) var(--container-x);
+  background:
+    radial-gradient(900px 300px at 50% 56%, rgba(255, 97, 44, 0.08), transparent 70%),
+    linear-gradient(180deg, #0d1019 0%, #0b0e17 100%);
+  overflow: hidden;
+}
+
+.philosophy__head {
+  max-width: var(--ab-inner);
+  margin: 0 auto clamp(44px, 6vh, 72px);
+}
+
+.philosophy__stack {
+  position: relative;
+  max-width: var(--ab-inner);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+}
+
+.philosophy__stack::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: var(--ab-card-x);
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--trail-leader) 80%, transparent);
+  pointer-events: none;
+}
+
+.philosophy__card {
+  position: relative;
+  padding: calc(var(--ab-card-x) + 4px) var(--ab-card-x) var(--ab-card-x);
+  border: 1px solid rgba(240, 235, 233, 0.1);
+  border-radius: var(--card-radius);
+  background: linear-gradient(160deg, rgba(240, 235, 233, 0.05), rgba(240, 235, 233, 0.012) 70%);
+}
+
+.philosophy__card--b {
+  border-color: rgba(255, 168, 110, 0.32);
+  background: linear-gradient(160deg, rgba(255, 97, 44, 0.13), rgba(255, 97, 44, 0.02) 70%);
+}
+
+.philosophy__card::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -1px;
+  left: var(--ab-card-x);
+  width: var(--marker-size);
+  height: var(--marker-size);
+  margin: calc(var(--marker-size) / -2) 0 0 calc(var(--marker-size) / -2);
+  border-radius: 50%;
+  background: var(--marker-core);
+  box-shadow: var(--marker-shadow);
+}
+
+.philosophy__card-tag {
+  display: block;
+  margin: 0 0 16px;
+  color: rgba(255, 168, 110, 0.9);
+  font: 500 var(--fs-label) / 1.2 "Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.philosophy__card p {
+  margin: 0;
+  color: var(--light);
+  font: 500 var(--fs-h4) / 1.42 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
+  letter-spacing: var(--ls-heading);
+  text-wrap: pretty;
+}
+
+/* ---------- Mission and Commitment: text beside a photograph, then a
+   photograph beside text. Each photograph is exactly as tall as the text
+   it stands beside (never less than 320px), so the pair reads as two rows
+   rather than two pictures with captions. ---------- */
+.manifesto {
+  position: relative;
+  padding: calc(var(--ab-trail-h) + var(--ab-trail-gap)) var(--container-x) var(--ab-pad);
+  background:
+    radial-gradient(760px 420px at 94% 34%, rgba(255, 176, 119, 0.08), transparent 70%),
+    linear-gradient(180deg, #0b0e17 0%, #0a0d16 100%);
+  overflow: hidden;
+}
+
+.manifesto__row {
+  max-width: var(--ab-inner);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--ab-gap);
+  align-items: stretch;
+}
+
+.manifesto__row--flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.manifesto__row + .manifesto__row {
+  margin-top: clamp(72px, 10vh, 112px);
+}
+
+.manifesto__text {
+  align-self: center;
+}
+
+.page--about .manifesto__title {
+  max-width: 15em;
+  margin-bottom: 24px;
+}
+
+.manifesto__copy,
+.manifesto__list {
+  max-width: 36em;
+  margin: 0;
+  color: var(--light-80);
+  font: 400 var(--fs-body) / var(--lh-body) "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.manifesto__copy + .manifesto__copy,
+.manifesto__copy + .manifesto__list {
+  margin-top: 14px;
+}
+
+.manifesto__list {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+/* G1 sets the four points as a dashed list; the dash is drawn, so each
+   item holds the client's words and nothing else */
+.manifesto__list li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.manifesto__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 16px;
+  height: 1px;
+  background: rgba(255, 168, 110, 0.85);
+}
+
+.manifesto__media {
+  position: relative;
+  min-height: 320px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.manifesto__media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a small desktop: the left column is too narrow for the two paragraphs
+   side by side (about 230px each at 1024), so they stack */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .perspective__pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ---------- below 1024px ---------- */
+@media (max-width: 1023px) {
+  .page--about {
+    --ab-pad: var(--m-section);
+    --ab-trail-gap: clamp(24px, 6vw, 44px);
+    --ab-gap: clamp(28px, 5vw, 48px);
+  }
+
+  .perspective,
+  .track-record,
+  .philosophy,
+  .manifesto {
+    padding-left: var(--m-gutter);
+    padding-right: var(--m-gutter);
+  }
+
+  .page--about .perspective__title,
+  .page--about .track-record__title,
+  .page--about .philosophy__title,
+  .page--about .manifesto__title {
+    font-size: var(--m-h2);
+    line-height: 1.12;
+  }
+
+  .ab-eyebrow {
+    margin-bottom: var(--eyebrow-gap);
+  }
+
+  /* perspective: one column, the diagram under the paragraphs */
+  .perspective__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .page--about .perspective__title {
+    margin-bottom: 28px;
+  }
+
+  .perspective__pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 44rem;
+  }
+
+  .perspective__triangulation {
+    width: min(100%, 380px);
+    margin: 56px 0 44px;
+  }
+
+  /* labels a readable 12px; on a phone the two lower ones wrap under
+     their vertex */
+  .perspective__triangulation b {
+    font-size: var(--m-label);
+    letter-spacing: 0.16em;
+  }
+
+  .perspective__triangulation b:nth-of-type(1),
+  .perspective__triangulation b:nth-of-type(2) {
+    width: 9em;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* track record: the heading, then the lead under it; on a phone one
+     figure a row between the warm rules */
+  .track-record__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .track-record__lede {
+    max-width: var(--m-measure);
+  }
+
+  .track-record__numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .big-stat {
+    --big-stat-num-size: clamp(68px, 19vw, 104px);
+    gap: 10px;
+    padding: 28px 0 30px;
+  }
+
+  .big-stat:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid var(--ab-rule-soft);
+  }
+
+  .big-stat__num span {
+    margin-left: 4px;
+  }
+
+  .big-stat__num--word {
+    min-height: 0;
+    font-size: clamp(40px, 11.5vw, 60px);
+    line-height: 1;
+  }
+
+  .big-stat__copy {
+    max-width: 30em;
+  }
+
+  .track-record__foot {
+    max-width: calc(min(var(--m-measure), 32rem) + 21px);
+    margin-top: 36px;
+    padding-left: 20px;
+  }
+
+  /* approach: one column, the leader down the left through a checkpoint
+     on each card's top edge */
+  .philosophy {
+    --ab-card-x: 22px;
+  }
+
+  .philosophy__head {
+    margin-bottom: 36px;
+  }
+
+  .philosophy__stack {
+    max-width: 44rem;
+    margin: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .philosophy__stack::before {
+    top: 0;
+    bottom: 0;
+    left: var(--ab-card-x);
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--trail-leader) 0 2px, transparent 2px 6px);
+    z-index: 0;
+  }
+
+  /* opaque cards: the leader runs behind them, between */
+  .philosophy__card {
+    padding: 26px var(--ab-card-x) 24px;
+    background: linear-gradient(160deg, #161a27, #0f121d);
+  }
+
+  .philosophy__card--b {
+    background: linear-gradient(160deg, #2a1c1b, #15141c);
+  }
+
+  .philosophy__card-tag {
+    margin-bottom: 12px;
+  }
+
+  .philosophy__card p {
+    font-size: clamp(19px, 17px + 0.5vw, 22px);
+    line-height: 1.38;
+  }
+
+  /* mission and commitment: heading, copy, then the photograph, which runs
+     off the page on the side desktop puts it - right for the mission,
+     left for the commitment - so the pair still alternates */
+  .manifesto__row,
+  .manifesto__row--flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .manifesto__row + .manifesto__row {
+    margin-top: clamp(64px, 14vw, 96px);
+  }
+
+  .page--about .manifesto__title {
+    margin-bottom: 20px;
+  }
+
+  .manifesto__copy,
+  .manifesto__list {
+    max-width: min(var(--m-measure), 32rem);
+  }
+
+  .manifesto__list {
+    gap: 8px;
+  }
+
+  .manifesto__list li {
+    padding-left: 28px;
+  }
+
+  .manifesto__media {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    margin-right: calc(-1 * var(--m-gutter));
+  }
+
+  .manifesto__row--flip .manifesto__media {
+    order: 2;
+    margin-right: 0;
+    margin-left: calc(-1 * var(--m-gutter));
+  }
+}
+
+/* from 600px: the two paragraphs side by side, the diagram's labels on
+   one line, the figures two and one */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .perspective__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .perspective__triangulation {
+    width: 400px;
+  }
+
+  .perspective__triangulation b:nth-of-type(1),
+  .perspective__triangulation b:nth-of-type(2) {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .track-record__numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .big-stat {
+    --big-stat-num-size: clamp(88px, 11vw, 112px);
+    padding: 36px 32px 36px 0;
+  }
+
+  .big-stat:nth-child(1) {
+    border-right: 1px solid var(--ab-rule-soft);
+  }
+
+  .big-stat:nth-child(2) {
+    padding-left: 32px;
+    padding-right: 0;
+  }
+
+  .big-stat:nth-child(1),
+  .big-stat:nth-child(2) {
+    border-bottom: 1px solid var(--ab-rule-soft);
+  }
+
+  /* the jurisdictions across the width: the word, then what it means */
+  .big-stat--small {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 40px;
+    row-gap: 8px;
+    align-items: end;
+    padding-right: 0;
+  }
+
+  .big-stat--small .big-stat__num {
+    grid-row: 1 / span 2;
+    font-size: clamp(52px, 6.6vw, 64px);
+  }
+
+  .big-stat--small .big-stat__copy {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .philosophy {
+    --ab-card-x: 32px;
+  }
+
+  /* each saying's lead-in beside it, on one line */
+  .philosophy__card {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: baseline;
+    padding: 30px var(--ab-card-x);
+  }
+
+  .philosophy__card-tag {
+    margin: 0;
+  }
+}
+
+/* tablets upright, and phones on their side: Mission and Commitment go back
+   to text beside photograph, the photograph as tall as the text */
+@media (min-width: 768px) and (max-width: 1023px),
+  (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .manifesto__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .manifesto__row--flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .manifesto__media {
+    aspect-ratio: auto;
+    min-height: 280px;
+    margin-right: calc(-1 * var(--m-gutter));
+    margin-left: 0;
+  }
+
+  .manifesto__row--flip .manifesto__media {
+    order: 0;
+    margin-right: 0;
+    margin-left: calc(-1 * var(--m-gutter));
+  }
+}
+
+/* The two long labels ("See the full scope of our expertise" in a 348px
+   column, "Or see the full scope of what we do" on a phone) can wrap. Set
+   inline, the arrow follows the last word instead of standing off at the
+   edge of the box, and the lines are balanced. */
+.aud-expertise__more.link-arrow,
+.aud-grow__alt.link-arrow {
+  display: inline-block;
+  text-wrap: balance;
+}
+
+.aud-expertise__more.link-arrow svg,
+.aud-grow__alt.link-arrow svg {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: -3px;
+}
+
+/* the closing band's second way out is quieter than its button */
+.aud-grow__alt {
+  --link-ink: rgba(240, 235, 233, 0.78);
+}
+
+/* About's closing photograph is lit just where that second way out lands on
+   a phone or tablet (2.9:1 at 320px): there the link takes the full cream
+   and the hero's halo, and the night over the photograph reaches a little
+   further down, so it holds 6:1. */
+@media (max-width: 1023px) {
+  .page--about .aud-grow__alt {
+    --link-ink: var(--light);
+    text-shadow: 0 1px 3px rgba(5, 8, 15, 0.6), 0 2px 12px rgba(5, 8, 15, 0.5);
+  }
+
+  .page--about .aud-grow > .footer-ridge::before {
+    background: linear-gradient(180deg, var(--navy-deep) 0%, rgba(8, 11, 19, 0.97) 8%, rgba(8, 11, 19, 0.86) 17%, rgba(8, 11, 19, 0.7) 26%, rgba(8, 11, 19, 0.42) 52%, rgba(8, 11, 19, 0.14) 64%, transparent 72%);
+  }
+}
+
+@media (min-width: 1024px) {
+
+  .aud-grow__alt.link-arrow {
+    text-align: right;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* a 44px target without centring on a flex line: the words keep the
+     line height they wrap with */
+  .aud-grow__alt.link-arrow {
+    min-height: 0;
+    padding: 13px 4px;
+    line-height: 1.5;
+  }
+}
