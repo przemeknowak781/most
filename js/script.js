@@ -728,14 +728,9 @@ function setupSceneClearance() {
    photograph lower behind the headline, ?scroll=peek|cue
    a cue to scroll on Our Team's hero, ?founders=fins Founders'
    hero on the fins in its sky (10.11) rather than the stairs (24.11),
-   ?investors=flutes|towers Investors' hero
-   on the fluted glass (29.10) or glass towers (16.11) rather than the
-   angular mass and truss in mist (1.12), ?ground=mauve Companies' land in Figma's mauve rather than the
-   closing band's grey (10.11), ?hww=flutes|columns How We Work on
-   Investors on the fluted glass (29.10) or a glass facade's mullions
-   rather than the hero's architecture in mist (1.12), ?footer=up the closing band's photograph lower
-   behind the walkers' ridge, ?rail=dots small dots on
-   the audience pages' Our Expertise rail (a phone's list), ?order=work Our
+   ?ground=mauve Companies' land in Figma's mauve rather than the
+   closing band's grey (10.11), ?footer=up the closing band's photograph lower
+   behind the walkers' ridge, ?order=work Our
    Expertise's How We Work above Our Areas, ?clients=left|right Who We
    Work With's head on the left (as it was) or on the right and ?m=outfit|raleway a straight
    capital M in the headings, as the logo's - each as a data attribute
@@ -767,11 +762,8 @@ const PREVIEW_SWITCHES = {
   hero: ["low"],
   scroll: ["peek", "cue"],
   founders: ["fins"],
-  investors: ["mist", "flutes", "towers"],
   ground: ["mauve"],
-  hww: ["mist", "flutes", "columns"],
   footer: ["up"],
-  rail: ["dots"],
   order: ["work"],
   clients: ["left", "right"],
   m: ["outfit", "raleway"],
@@ -798,10 +790,7 @@ const PREVIEW_PANEL = [
   ["scroll", ["our-team"], "Zachęta do przewinięcia w hero", [["", "bez"], ["peek", "portrety spod hero"], ["cue", "napis ze strzałką"]]],
   ["order", ["expertise"], "Kolejność sekcji", [["", "obszary, potem How We Work"], ["work", "najpierw How We Work"]]],
   ["founders", ["for-founders"], "Hero Founders: tło", [["", "schody"], ["fins", "lamele w niebie (jak było)"]]],
-  ["investors", ["for-investors"], "Hero Investors: tło", [["", "architektura jak Founders (6.12)"], ["mist", "architektura we mgle (1.12)"], ["flutes", "szkło ryflowane (jak było)"], ["towers", "szklane wieżowce"]]],
-  ["ground", ["for-companies"], "Kolor gór i tła strony", [["", "szary jak w stopce"], ["mauve", "śliwkowy (jak było)"]]],
-  ["hww", ["for-investors"], "How We Work: tło", [["", "architektura jak Founders (6.12)"], ["mist", "architektura we mgle (1.12)"], ["flutes", "szkło ryflowane (jak było)"], ["columns", "fasada z pionowymi podziałami"]]],
-  ["rail", ["for-companies", "for-investors"], "Our Expertise na telefonie: kropki przy punktach", [["", "tylko na końcach"], ["dots", "małe przy każdym punkcie"]]],
+  ["ground", ["for-companies"], "Kolor gór i tła strony", [["", "espresso jak w stopce"], ["mauve", "śliwkowy (jak było)"]]],
   ["footer", ["index", "about-us", "expertise", "our-team"], "Pas końcowy: zdjęcie", [["", "obecne"], ["up", "pierwszy plan wyżej"]]],
   ["titles", "all", "Tytuły", [["", "obecne"], ["smaller", "mniejsze"]]],
   ["m", "all", "Wielka litera M w nagłówkach", [["", "obecna (Urbanist)"], ["outfit", "prosta, z kroju Outfit (jak w logo)"], ["raleway", "prosta, z kroju Raleway"]]],

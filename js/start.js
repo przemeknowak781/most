@@ -5,6 +5,7 @@ setupAuroraFilm();
 updateScroll();
 setupSectionReveal();
 if (typeof setupFoundersWork === "function") setupFoundersWork();
+if (typeof setupCompaniesWork === "function") setupCompaniesWork();
 setupMobileMenu();
 setupPlaceholderLinks();
 setupHeroTrail();
@@ -16,9 +17,16 @@ if (typeof setupMemberReadmore === "function") setupMemberReadmore();
 setupPreviewSwitches();
 setupCapitalM();
 if (typeof setupExpertiseOrder === "function") setupExpertiseOrder();
-if (typeof setupExpertiseHub === "function") setupExpertiseHub();
+if (typeof setupCompaniesExpertise === "function") setupCompaniesExpertise();
 if (typeof setupPortraitProposal === "function") setupPortraitProposal();
 setupCopyReview();
+
+/* load the Investors file (23 Dec 2026) */
+if (document.body.classList.contains("page--investors")) {
+  const script = document.createElement("script");
+  script.src = "js/investors.js";
+  document.head.append(script);
+}
 
 window.addEventListener("load", () => {
   scheduleTrailOverlay(true);

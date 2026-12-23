@@ -1764,10 +1764,6 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   --hww-ridge-tail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14 2 14 4 13.8 6 13.5 8 13.1 10 13.9 12 15.1 14 14.8 16 14.5 18 14.2 20 13.9 22 13.4 24 12.8 26 10.5 28 8.8 30 7.5 32 7.4 34 7.4 36 7.3 38 7.5 40 7.7 42 7.8 44 8 46 8.7 48 9.4 50 9.8 52 9 54 8.1 56 7.6 58 7.5 60 7.2 62 6.7 64 6.6 66 6.9 68 7.2 70 7.5 72 7.8 74 8.2 76 8.6 78 10 80 10.8 82 11.1 84 12.6 86 12.7 88 12.6 90 12.5 92 12.4 94 12 96 11.3 98 10.7 100 11.5 102 11.4 104 11.3 106 11.2 108 11.1 110 11.1 112 11.3 114 11.4 116 11.5 118 11.7 120 12.6 122 13.5 124 13.5 126 13 128 12.4 130 11.4 132 10.5 134 9.6 136 10.5 138 9.9 140 9.7 142 11.9 144 12.6 146 13.2 148 14.2 150 15.1 152 15.2 154 15.5 156 17.3 158 17.8 160 17.7 162 18.5 164 19.5 166 19.2 168 18.1 170 17.1 172 16.3 174 15.6 176 15.4 178 16.2 180 16.6 182 16.6 184 17.3 186 18.2 188 19.2 190 20.4 192 22 194 23.1 196 24.1 198 24.4 200 24.5 202 24.7 204 24.8 206 25 208 24.8 210 23.9 212 22.9 214 22.4 216 22.1 218 20.8 220 19.5 222 19.3 224 18.5 226 17.1 228 16.6 230 16.6 232 17.4 234 18.1 236 18.9 238 19.1 240 18.9 242 19 244 19.4 246 19.4 248 19.2 250 19.1 252 18.5 254 17.6 256 17.4 258 16 260 17 262 18 264 19 266 16.9 268 16.4 270 16.9 272 17.3 274 17.8 276 18.3 278 18.1 280 17.7 282 17.2 284 16.7 286 16.1 288 15.6 290 16.5 292 15.5 294 15.5 296 15.4 298 14.7 300 13.5 302 12.8 304 12.9 306 12.8 308 12.6 310 13.4 312 14.3 314 14.6 316 14.4 318 14.5 320 14.6 322 14.3 324 13.9 326 12.8 328 11 330 10.9 332 10.9 334 11 336 11 338 11.3 340 11.6 342 11.9 344 12.2 346 12.5 348 12.8 350 13.1 352 13.1 354 12.7 356 12.3 358 11.9 360 12.1 362 12.4 364 12.6 366 12.8 368 13 370 12.1 372 11.1 374 10.5 376 10.3 378 10.1 380 9.9 382 9.7 384 9.4 386 9.2 388 9.5 390 9.8 392 10.1 394 10.3 396 10.5 398 10.7 400 10.9' stroke='%23FFA86E' stroke-opacity='.95' stroke-width='1.1' fill='none' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-:root:is([data-hww="flutes"], [data-hww="columns"], [data-hww="mist"]) .page--investors .aud-work__photo--art {
-  display: none;
-}
-
 :is(.page--companies, .page--investors) .aud-expertise__more {
   margin-top: 28px;
 }
@@ -1781,23 +1777,6 @@ html:has(.ex-areas.is-track .ex-areas__cta:focus) {
   height: var(--rail-dot-end);
   box-shadow: 0 0 0 5px rgba(var(--aud-accent-rgb), 0.14);
 }
-
-@property --curve-band {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@media (min-width: 1024px) {
-
-  @keyframes aud-hub-fresh {
-    from {
-      opacity: 0;
-      translate: 0 8px;
-    }
-  }
-}
-/* === end Companies route on to the band === */
 
 /* ===================================================================
    ROUTE SHORTCUTS
@@ -4266,15 +4245,10 @@ main {
   margin-top: 0.6em;
 }
 
-@keyframes soon-breathe {
-  from { transform: scale(1.045) translate3d(-0.18%, -0.14%, 0); }
-  to { transform: scale(1.06) translate3d(0.24%, 0.18%, 0); }
-}
-
 @keyframes soon-sun {
-  from { opacity: 0.54; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
-  48% { opacity: 1; }
-  to { opacity: 0.68; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.18); }
+  from { opacity: 0.13; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
+  48% { opacity: 0.24; }
+  to { opacity: 0.16; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.18); }
 }
 
 @keyframes soon-drift-one {
@@ -4287,11 +4261,6 @@ main {
   to { transform: translate3d(-8vw, 6vh, 0) rotate(-6deg); }
 }
 
-@keyframes soon-stars {
-  from { transform: translate3d(-0.55vw, -0.32vh, 0); }
-  to { transform: translate3d(0.68vw, 0.42vh, 0); }
-}
-
 @keyframes soon-star {
   0%, 100% { opacity: calc(var(--a) * 0.24); transform: translate(-50%, -50%) scale(0.72); }
   34% { opacity: calc(var(--a) * 0.72); transform: translate(-50%, -50%) scale(1); }
@@ -4299,24 +4268,10 @@ main {
   76% { opacity: calc(var(--a) * 0.16); transform: translate(-50%, -50%) scale(0.82); }
 }
 
-@keyframes soon-overlay {
-  from { transform: translate3d(-1.5%, -1%, 0) scale(1.03); }
-  to { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
-}
-
-@keyframes soon-mountains {
-  from { transform: translate3d(-50%, 0, 0) scale(1); }
-  to { transform: translate3d(-50%, 1.2vh, 0) scale(1.012); }
-}
-
 @keyframes soon-sun-soft {
-  from { opacity: 0.46; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
-  48% { opacity: 0.62; }
-  to { opacity: 0.5; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.08); }
-}
-
-:root:is([data-investors="flutes"], [data-investors="towers"]) .page--investors .hz-photo--flutes {
-  display: block;
+  from { opacity: 0.18; transform: translate3d(-1.5vw, 1.8vh, 0) scale(0.96); }
+  48% { opacity: 0.24; }
+  to { opacity: 0.2; transform: translate3d(2.4vw, -1.2vh, 0) scale(1.08); }
 }
 
 @keyframes founders-work-glow {

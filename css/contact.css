@@ -1,12 +1,4 @@
-/* styles only Contact uses (23 Dec 2026) */
-
-/* ============ CONTACT PAGE ============
-   Laid out to the Figma frame "Contact - Desktop": the channels sit in the
-   hero under the heading with the LinkedIn badge below them, a 2px rail runs
-   down the left edge from a ring marker and crosses into the band below, and
-   the form sits on the cream surface - heading left, single column of fields
-   right, full-width dark submit. The shell is the site's own page-hero and
-   its type scale; only the arrangement comes from the frame. */
+/* contact page (23 Dec 2026) */
 
 .contact-page {
   background: var(--navy-deep);
@@ -59,91 +51,6 @@
   pointer-events: none;
 }
 
-/* ---------- HERO CHANNELS ---------- */
-
-.contact-channels {
-  list-style: none;
-  margin: clamp(30px, 4.4vh, 52px) 0 0;
-  padding: 0;
-  display: grid;
-  gap: clamp(18px, 2.6vh, 28px);
-  justify-items: start;
-}
-
-.contact-channels__item {
-  display: grid;
-  grid-template-columns: 24px auto;
-  column-gap: 12px;
-  align-items: start;
-}
-
-.contact-channels__icon {
-  width: 24px;
-  height: 24px;
-  margin-top: 2px;
-  color: rgba(255, 168, 110, 0.9);
-}
-
-.contact-channels__body {
-  min-width: 0;
-}
-
-.contact-channels__label {
-  display: block;
-  color: var(--light);
-  font: 500 var(--fs-h4) / var(--lh-h4) "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
-  letter-spacing: var(--ls-heading);
-}
-
-.contact-channels__value {
-  display: block;
-  margin-top: 3px;
-  color: rgba(240, 235, 233, 0.76);
-  font: 400 var(--fs-body) / 1.5 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
-}
-
-a.contact-channels__value {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: rgba(255, 168, 110, 0.34);
-  transition: color 220ms ease, text-decoration-color 220ms ease;
-}
-
-a.contact-channels__value:hover,
-a.contact-channels__value:focus-visible {
-  color: rgba(255, 168, 110, 0.95);
-  text-decoration-color: rgba(255, 168, 110, 0.9);
-}
-
-/* the footer's LinkedIn badge (36px, a 16px mark, the peach tint and the
-   lift on hover), on a dark disc of its own over the photograph. It was a
-   32px badge that filled orange, and its lift was a transform the hero's
-   reveal holds, so it never moved. */
-.contact-social {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-top: clamp(34px, 6vh, 64px);
-  border-radius: 50%;
-  background: rgba(8, 11, 19, 0.72);
-  border: 1px solid rgba(240, 235, 233, 0.16);
-  color: var(--light);
-  transition: background 240ms ease, border-color 240ms ease, translate 240ms var(--ease-out);
-}
-
-.contact-social svg {
-  width: 16px;
-  height: 16px;
-}
-
-.contact-social:hover,
-.contact-social:focus-visible {
-  background: linear-gradient(rgba(255, 168, 110, 0.16), rgba(255, 168, 110, 0.16)), rgba(8, 11, 19, 0.72);
-  translate: 0 var(--btn-lift);
-}
-
 /* ---------- FORM BAND ---------- */
 
 .contact-band {
@@ -152,28 +59,6 @@ a.contact-channels__value:focus-visible {
   padding: var(--section-y) var(--container-x);
   background: #f0ebe9;
   color: #1c1419;
-}
-
-/* Figma hangs the heading on the hero copy's left edge and starts the 400px
-   form on the page's centre line (x=720 of 1440). Centring the pair left
-   the heading 125px (1440) to 360px (1920) right of the text above it. When
-   the centre line falls inside the 520px heading, the old gap takes over. */
-.contact-band__inner {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 520px) minmax(0, 400px);
-  gap: max(clamp(48px, 6vw, 88px), calc(50vw - var(--container-x) - 520px));
-  align-items: start;
-}
-
-.contact-band__title {
-  margin: 0;
-  color: #1c1419;
-  font: 500 clamp(26px, 2.6vw, 38px) / 1.2 "Urbanist", "Urbanist Fallback", "Urbanist Fallback Android", system-ui, sans-serif;
-  letter-spacing: -0.005em;
-  text-wrap: balance;
 }
 
 .contact-form {
@@ -305,20 +190,8 @@ a.contact-channels__value:focus-visible {
   margin-top: 0;
 }
 
-@media (max-width: 900px) {
-  .contact-band__inner {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 4vh, 44px);
-  }
-  .contact-band__title {
-    max-width: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .contact-form__submit,
-  .contact-social {
+  .contact-form__submit {
     transition: none;
   }
 }
@@ -334,12 +207,43 @@ a.contact-channels__value:focus-visible {
   font: 400 13px / 1.55 "Outfit", "Outfit Fallback", "Outfit Fallback Android", system-ui, sans-serif;
 }
 
+/* consent box (23 Dec 2026) */
 .contact-form__consent input {
+  position: relative;
   flex: 0 0 auto;
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  accent-color: var(--orange);
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  background: #fff;
+  border: 1.5px solid rgba(28, 20, 25, 0.62);
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.contact-form__consent input::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4 5.6 10.3 11.5 3.8' fill='none' stroke='%23f0ebe9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+.contact-form__consent input:checked {
+  background: var(--navy-deep);
+  border-color: var(--navy-deep);
+}
+.contact-form__consent input:checked::before {
+  opacity: 1;
+  transform: none;
 }
 
 .contact-form__consent a {
@@ -378,12 +282,6 @@ a.contact-channels__value:focus-visible {
 
 .contact-form__status.is-error {
   color: #9c2415;
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  :root[data-titles] .page--contact .contact-band__title {
-    font-size: calc(var(--title-scale) * clamp(28px, 3.2vw, 34px));
-  }
 }
 
 @media (min-width: 560px) and (max-width: 666px) and (max-height: 500px) and (orientation: landscape), (min-width: 560px) and (max-width: 767px) and (max-height: 350px) and (orientation: landscape) {
@@ -437,55 +335,6 @@ a.contact-channels__value:focus-visible {
     left: var(--ct-rail-x);
   }
 
-  .page--contact .contact-channels {
-    margin-top: 32px;
-    gap: 22px;
-  }
-
-  .page--contact .contact-channels__item {
-    position: relative;
-    grid-template-columns: 24px minmax(0, 1fr);
-    column-gap: 14px;
-  }
-
-  .page--contact .contact-channels__label {
-    font-size: var(--fs-h4);
-    line-height: var(--lh-h4);
-  }
-
-  .page--contact .contact-channels__value {
-    font-size: var(--m-body);
-  }
-
-  /* the whole channel row is the mail link's target, not just its text */
-  .page--contact a.contact-channels__value::after {
-    content: "";
-    position: absolute;
-    inset: -8px 0;
-  }
-
-  .page--contact a.contact-channels__value:focus-visible {
-    outline: 2px solid var(--orange);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  .page--contact .contact-social {
-    width: 44px;
-    height: 44px;
-    margin-top: 32px;
-  }
-
-  .page--contact .contact-social svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .page--contact .contact-social:focus-visible {
-    outline: 2px solid var(--orange);
-    outline-offset: 3px;
-  }
-
   /* ---------- form band ---------- */
   .page--contact .contact-band {
     padding: var(--m-section) var(--m-gutter) calc(var(--m-section) + 8px);
@@ -494,17 +343,6 @@ a.contact-channels__value:focus-visible {
   .page--contact .contact-band::before {
     left: var(--ct-rail-x);
     height: 44px;
-  }
-
-  .page--contact .contact-band__inner {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .page--contact .contact-band__title {
-    font-size: var(--m-h2);
-    line-height: 1.12;
   }
 
   .page--contact .contact-form {
@@ -569,30 +407,16 @@ a.contact-channels__value:focus-visible {
   }
 
   .page--contact .contact-form__consent input {
-    position: relative;
     flex: 0 0 24px;
     width: 24px;
     height: 24px;
     margin: -1px 0 0;
-    appearance: none;
-    -webkit-appearance: none;
-    display: grid;
-    place-content: center;
-    background: transparent;
-    border: 1.5px solid rgba(28, 20, 25, 0.62);
     border-radius: 6px;
-    cursor: pointer;
-    transition: background 160ms ease, border-color 160ms ease;
   }
 
   .page--contact .contact-form__consent input::before {
-    content: "";
     width: 14px;
     height: 14px;
-    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4 5.6 10.3 11.5 3.8' fill='none' stroke='%23f0ebe9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 160ms ease, transform 160ms ease;
   }
 
   /* a 44px square to hit, centred on the 24px box */
@@ -600,16 +424,6 @@ a.contact-channels__value:focus-visible {
     content: "";
     position: absolute;
     inset: -11px;
-  }
-
-  .page--contact .contact-form__consent input:checked {
-    background: var(--navy-deep);
-    border-color: var(--navy-deep);
-  }
-
-  .page--contact .contact-form__consent input:checked::before {
-    opacity: 1;
-    transform: none;
   }
 
   .page--contact .contact-form__consent input:focus-visible {
@@ -667,28 +481,7 @@ a.contact-channels__value:focus-visible {
   }
 }
 
-/* From 640px (tablets, a phone on its side) the band is the desktop's
-   pair again - the heading on the left, the form beside it - rather than
-   one column of 600px-long field lines. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .page--contact .contact-band__inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(40px, 6vw, 56px);
-  }
-
-  /* beside the form the heading is a column title, as on the desktop
-     (26.6px at 1024), not a full-width h2: two or three lines, not four.
-     The top padding matches the room the fields keep for their floating
-     labels, so the heading starts level with the first field's text. */
-  .page--contact .contact-band__title {
-    padding-top: 18px;
-    font-size: clamp(28px, 3.2vw, 34px);
-  }
-}
-
-/* ---------- tablets, and anything compact held sideways ----------
-   There is width for the ways to reach the firm to share one row: the
-   two channels, then the LinkedIn badge closing it. */
+/* ---------- tablets, and anything compact held sideways ---------- */
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
   .page--contact .page-hero__content {
     max-width: none;
@@ -702,44 +495,11 @@ a.contact-channels__value:focus-visible {
   .page--contact .page-hero__title {
     flex: 0 0 100%;
   }
-
-  .page--contact .contact-channels {
-    display: flex;
-    flex: 0 1 auto;
-    column-gap: 48px;
-  }
-
-  .page--contact .contact-social {
-    flex: none;
-    margin-top: 0;
-  }
-}
-@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
-
-  .page--contact .contact-channels {
-    margin-top: 26px;
-  }
 }
 
-/* a phone's width on its side: the three still share one row. The
-   channels take what the badge leaves (never more than they need), so
-   where the row is short - under ~655px, 640x360, 592x360, 568x320 - the
-   address folds after its postcode instead of the badge dropping to a
-   row of its own under the mail link's hit area. The e-mail never
-   breaks; the badge stays at the row's foot. */
 @media (min-width: 560px) and (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
   .page--contact .page-hero__content {
     column-gap: 20px;
-  }
-
-  .page--contact .contact-channels {
-    flex: 1 1 0;
-    max-width: max-content;
-    column-gap: 24px;
-  }
-
-  .page--contact .contact-channels__item:first-child {
-    flex: none;
   }
 }
 @media (min-width: 560px) and (max-width: 666px) and (max-height: 500px) and (orientation: landscape), (min-width: 560px) and (max-width: 767px) and (max-height: 350px) and (orientation: landscape) {
@@ -751,26 +511,12 @@ a.contact-channels__value:focus-visible {
   .page--contact .page-hero__title {
     font-size: clamp(34px, 10.6svh, 40px);
   }
-
-  .page--contact .contact-channels {
-    margin-top: 20px;
-    column-gap: 20px;
-  }
 }
 
 /* ---------- touch ----------
    A tap leaves :hover stuck, so the lifts and the badge's orange stay on
    screens that can hover; a finger gets the press state instead. */
 @media (max-width: 1023px) and (hover: none) {
-  .page--contact .contact-social:hover {
-    translate: none;
-    background: rgba(8, 11, 19, 0.72);
-    border-color: rgba(240, 235, 233, 0.16);
-  }
-
-  .page--contact .contact-social:active {
-    background: linear-gradient(rgba(255, 168, 110, 0.16), rgba(255, 168, 110, 0.16)), rgba(8, 11, 19, 0.72);
-  }
 
   /* the hover colours stick too: Submit would stay in its pressed shade
      after a tap, the mail link orange after a trip to the mail app */
@@ -783,16 +529,6 @@ a.contact-channels__value:focus-visible {
   .page--contact .contact-form__submit:not(:disabled):active {
     background: #1c2436;
   }
-
-  .page--contact a.contact-channels__value:hover:not(:focus-visible) {
-    color: rgba(240, 235, 233, 0.76);
-    text-decoration-color: rgba(255, 168, 110, 0.34);
-  }
-
-  .page--contact a.contact-channels__value:active:not(:focus-visible) {
-    color: rgba(255, 168, 110, 0.95);
-    text-decoration-color: rgba(255, 168, 110, 0.9);
-  }
 }
 
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
@@ -803,12 +539,16 @@ a.contact-channels__value:focus-visible {
   }
 }
 
-/* the cream form: the solid pill in ink, the ring in the form's rust */
+/* form colours (23 Dec 2026) */
 .contact-band {
-  --btn-fill: var(--navy-deep);
-  --btn-on-fill: var(--light);
-  --btn-fill-hover: var(--navy);
+  --btn-fill: #060d18;
+  --btn-on-fill: var(--orange-soft);
+  --btn-fill-hover: #060d18;
   --focus-ring: #a8380b;
+  --ct-orange-rgb: 255, 176, 119;
+  --ct-latte-rgb: 199, 166, 138;
+  --ct-slate-rgb: 152, 170, 189;
+  --ct-label: #9a5424;
 }
 
 .contact-form__submit.btn {
@@ -848,7 +588,7 @@ a.contact-channels__value:focus-visible {
 
 .soon-scene__photo {
   background: url("../image-assets/others/background.webp") 55% 50% / cover no-repeat;
-  filter: saturate(1.04) contrast(1.08) brightness(0.94);
+  filter: saturate(0.8) contrast(1.08) brightness(0.8);
   transform: scale(1.045);
 }
 
@@ -856,8 +596,8 @@ a.contact-channels__value:focus-visible {
   content: "";
   z-index: 2;
   background:
-    linear-gradient(180deg, rgba(5, 13, 25, 0.9) 0%, rgba(8, 17, 31, 0.8) 28%, rgba(41, 36, 42, 0.62) 48%, rgba(121, 64, 43, 0.58) 68%, rgba(55, 24, 17, 0.68) 100%),
-    radial-gradient(980px 620px at 12% 60%, rgba(164, 84, 52, 0.36), rgba(104, 48, 32, 0.2) 48%, transparent 74%),
+    linear-gradient(180deg, rgba(5, 13, 25, 0.9) 0%, rgba(8, 17, 31, 0.8) 28%, rgba(41, 36, 42, 0.62) 48%, rgba(78, 50, 44, 0.6) 68%, rgba(55, 24, 17, 0.68) 100%),
+    radial-gradient(980px 620px at 12% 60%, rgba(164, 84, 52, 0.2), rgba(104, 48, 32, 0.11) 48%, transparent 74%),
     radial-gradient(900px 520px at 80% 38%, rgba(9, 18, 33, 0.56), rgba(8, 11, 19, 0.16) 58%, transparent 82%),
     linear-gradient(90deg, rgba(8, 11, 19, 0.72), rgba(8, 11, 19, 0.32) 46%, rgba(8, 11, 19, 0.1) 76%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, 0.42) 67%, transparent 82%);
@@ -915,10 +655,6 @@ a.contact-channels__value:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .soon-scene__photo {
-    animation: soon-breathe 28s ease-in-out infinite alternate;
-  }
-
   .soon-scene__sun {
     animation: soon-sun 7.5s ease-in-out infinite alternate;
   }
@@ -931,50 +667,16 @@ a.contact-channels__value:focus-visible {
     animation: soon-drift-two 20s ease-in-out infinite alternate;
   }
 
-  .soon-scene__stars {
-    animation: soon-stars 24s ease-in-out infinite alternate;
-  }
-
   .soon-scene__stars span {
     animation: soon-star var(--d) ease-in-out var(--delay) infinite;
   }
-
-  .soon-scene__overlay {
-    animation: soon-overlay 26s ease-in-out infinite alternate;
-  }
-
-  .soon-scene__mountains {
-    animation: soon-mountains 14s ease-in-out infinite alternate;
-  }
 }
 
-/* From a laptop the ways to reach the firm stand as on the coming-soon
-   page: in one row at the hero's lower right, on the dark ground in front
-   of the walker, the LinkedIn badge closing it; over the sunset under the
-   heading they fell to 2.2:1. The copy box takes the hero's height (its
-   paddings aside), so the row is set from its foot. */
 @media (min-width: 1024px) {
   .page--contact .page-hero__content {
     align-self: stretch;
     width: 100%;
     max-width: none;
-  }
-
-  .page--contact .contact-channels {
-    position: absolute;
-    right: calc(36px + clamp(32px, 3vw, 48px));
-    bottom: calc(clamp(28px, 5vh, 56px) - clamp(80px, 12vh, 140px));
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(32px, 3.4vw, 56px);
-    margin: 0;
-  }
-
-  .page--contact .contact-social {
-    position: absolute;
-    right: 0;
-    bottom: calc(clamp(28px, 5vh, 56px) - clamp(80px, 12vh, 140px) + 6px);
-    margin: 0;
   }
 }
 @media (max-width: 1023px) {
@@ -986,7 +688,7 @@ a.contact-channels__value:focus-visible {
 
   .soon-scene::before {
     background:
-      linear-gradient(180deg, rgba(5, 13, 25, 0.92) 0%, rgba(8, 17, 31, 0.84) 30%, rgba(38, 32, 38, 0.66) 50%, rgba(92, 44, 32, 0.6) 70%, rgba(40, 18, 14, 0.72) 100%),
+      linear-gradient(180deg, rgba(5, 13, 25, 0.92) 0%, rgba(8, 17, 31, 0.84) 30%, rgba(38, 32, 38, 0.66) 50%, rgba(66, 44, 40, 0.6) 70%, rgba(40, 18, 14, 0.72) 100%),
       radial-gradient(720px 520px at 4% 64%, rgba(130, 61, 42, 0.3), rgba(76, 35, 27, 0.2) 50%, transparent 76%),
       radial-gradient(560px 360px at 80% 30%, rgba(9, 18, 33, 0.58), transparent 78%),
       linear-gradient(90deg, rgba(8, 11, 19, 0.7), rgba(8, 11, 19, 0.28) 58%, transparent 100%);
@@ -1005,5 +707,519 @@ a.contact-channels__value:focus-visible {
 
   .soon-scene__photo {
     filter: saturate(1.04) contrast(1.08) brightness(0.66);
+  }
+}
+
+/* hero (23 Dec 2026) */
+@media (min-width: 1024px) {
+  .page.page--contact .page-hero {
+    --ct-hero-h: clamp(440px, 60vh, 900px);
+    min-height: var(--ct-hero-h);
+    padding-top: calc(var(--nav-height) + clamp(24px, 4vh, 48px));
+  }
+  /* hiker position (23 Dec 2026) */
+  .page.page--contact .soon-scene__mountains {
+    bottom: calc(var(--ct-hero-h) * 0.75 - max(100vw, 1443px) * 0.456);
+  }
+}
+@media (max-width: 1023px) {
+  .page.page--contact .page-hero {
+    --ct-hero-pb: clamp(200px, 40vw, 320px);
+    --ct-mtn-w: max(150vw, 1060px);
+    padding-top: calc(var(--nav-height) + clamp(28px, 5svh, 48px));
+    padding-bottom: var(--ct-hero-pb);
+  }
+  /* hiker position (23 Dec 2026) */
+  .page.page--contact .soon-scene__mountains {
+    bottom: calc(var(--ct-hero-pb) - 16px - var(--ct-mtn-w) * 0.351);
+  }
+}
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .page.page--contact .page-hero {
+    --ct-hero-pb: 160px;
+    --ct-mtn-w: max(110vw, 900px);
+    padding-top: calc(var(--nav-height) + 28px);
+  }
+}
+.page--contact .page-hero .page-hero__eyebrow {
+  color: var(--orange-soft);
+}
+.page--contact .page-hero__cta {
+  --btn-line: #fff;
+  margin-top: 4px;
+  color: var(--light);
+}
+.page--contact .page-hero__cta svg {
+  color: #fff;
+  transition: translate 240ms var(--ease-out);
+}
+.page--contact .page-hero .page-hero__cta:hover,
+.page--contact .page-hero .page-hero__cta:focus-visible {
+  color: var(--light);
+  background-color: rgba(255, 176, 119, 0.12);
+  border-color: #fff;
+}
+.page--contact .page-hero__cta:hover svg {
+  translate: 0 2px;
+}
+@media (max-width: 1023px) {
+  .page--contact .page-hero__cta {
+    margin-top: 28px;
+  }
+}
+
+/* details and form (23 Dec 2026) */
+.page--contact .contact-band {
+  --ct-ink: #1c1419;
+  --ct-build: #e0501a;
+}
+.page--contact .contact-band__inner {
+  display: grid;
+  /* two columns (23 Dec 2026) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.page--contact .contact-band__intro {
+  padding-right: clamp(36px, 4.4vw, 80px);
+}
+.page--contact .contact-band__form {
+  min-width: 0;
+  padding-left: clamp(36px, 4.4vw, 80px);
+  background: linear-gradient(
+      180deg,
+      rgba(var(--ct-orange-rgb), 0.85),
+      rgba(var(--ct-orange-rgb), 0.35) 55%,
+      rgba(var(--ct-orange-rgb), 0)
+    )
+    0 0 / 1px 100% no-repeat;
+}
+.page--contact .contact-band__eyebrow {
+  margin: 0 0 var(--eyebrow-gap);
+  color: var(--ct-label);
+  font:
+    500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat",
+    "Montserrat Fallback",
+    "Montserrat Fallback Android",
+    system-ui,
+    sans-serif;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+.page--contact .contact-band__title {
+  margin: 0;
+  color: var(--ct-ink);
+  font:
+    500 var(--fs-h2) / var(--lh-h2) "Urbanist",
+    "Urbanist Fallback",
+    "Urbanist Fallback Android",
+    system-ui,
+    sans-serif;
+  letter-spacing: var(--ls-heading);
+}
+.page--contact .contact-band__eyebrow span {
+  color: var(--orange-soft);
+}
+/* orange word (23 Dec 2026) */
+.page--contact .contact-band__title span {
+  color: var(--ct-build);
+  font-style: italic;
+  text-shadow:
+    0 0 1px rgba(255, 97, 44, 0.35),
+    0 0 14px rgba(255, 97, 44, 0.45),
+    0 0 32px rgba(255, 168, 110, 0.4);
+}
+.page--contact .contact-band__lede {
+  max-width: 30em;
+  margin: clamp(18px, 2.4vh, 26px) 0 0;
+  color: rgba(28, 20, 25, 0.72);
+  font:
+    400 var(--fs-body) / 1.6 "Outfit",
+    "Outfit Fallback",
+    "Outfit Fallback Android",
+    system-ui,
+    sans-serif;
+}
+.page--contact .contact-channels {
+  display: grid;
+  gap: 22px;
+  margin: clamp(36px, 5vh, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page--contact .contact-channels__item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+.page--contact .contact-channels__icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--ct-build);
+}
+.page--contact .contact-channels__label {
+  display: block;
+  color: var(--ct-ink);
+  font:
+    500 17px / 1.3 "Urbanist",
+    "Urbanist Fallback",
+    "Urbanist Fallback Android",
+    system-ui,
+    sans-serif;
+}
+.page--contact .contact-channels__value {
+  display: block;
+  margin-top: 3px;
+  color: rgba(28, 20, 25, 0.7);
+  font:
+    400 15px / 1.5 "Outfit",
+    "Outfit Fallback",
+    "Outfit Fallback Android",
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.page--contact a.contact-channels__value {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--orange-soft);
+  transition:
+    color 220ms ease,
+    text-decoration-color 220ms ease;
+}
+.page--contact a.contact-channels__value:hover,
+.page--contact a.contact-channels__value:focus-visible {
+  color: var(--ct-ink);
+  text-decoration-color: var(--ct-ink);
+}
+.page--contact .contact-social {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 30px;
+  border: 1px solid var(--ct-build);
+  border-radius: 50%;
+  color: var(--ct-build);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+.page--contact .contact-social svg {
+  width: 16px;
+  height: 16px;
+}
+.page--contact .contact-social:hover,
+.page--contact .contact-social:focus-visible {
+  background-color: rgba(var(--ct-orange-rgb), 0.16);
+}
+.page--contact :is(a.contact-channels__value, .contact-social):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* visitor cards (23 Dec 2026) */
+.page--contact .contact-audience {
+  min-width: 0;
+  margin: 0 0 clamp(8px, 1.4vh, 16px);
+  padding: 0;
+  border: 0;
+}
+.page--contact .contact-audience__legend {
+  margin-bottom: 14px;
+  padding: 0;
+  color: rgba(28, 20, 25, 0.72);
+  font:
+    400 15px / 1.4 "Outfit",
+    "Outfit Fallback",
+    "Outfit Fallback Android",
+    system-ui,
+    sans-serif;
+}
+.page--contact .contact-audience__options {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.page--contact .contact-audience__option {
+  --tone: #d17e5f;
+  --tint: var(--ct-orange-rgb);
+  /* drawing size (23 Dec 2026) */
+  --img-h: clamp(
+    20px,
+    calc(((100cqi - 20px) / 3 - 114px) / 1.9),
+    58px
+  );
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 14px auto;
+  align-content: space-between;
+  column-gap: 10px;
+  row-gap: 4px;
+  min-height: 92px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid rgba(var(--tint), 0.38);
+  border-radius: 4px;
+  background: linear-gradient(
+    150deg,
+    rgba(var(--tint), 0.13),
+    rgba(var(--tint), 0.04) 70%
+  );
+  background-color: rgba(255, 255, 255, 0.3);
+  color: var(--ct-ink);
+  font:
+    500 15px / 1.2 "Outfit",
+    "Outfit Fallback",
+    "Outfit Fallback Android",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease;
+}
+/* card colours (23 Dec 2026) */
+.page--contact .contact-audience__option--companies {
+  --tone: #8f6446;
+  --tint: var(--ct-latte-rgb);
+}
+.page--contact .contact-audience__option--investors {
+  --tone: #4d6a8c;
+  --tint: var(--ct-slate-rgb);
+}
+.page--contact .contact-audience__name {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+}
+/* card drawings (23 Dec 2026) */
+.page--contact .contact-audience__img {
+  grid-area: 2 / 2;
+  justify-self: end;
+  align-self: end;
+  display: block;
+  width: auto;
+  height: var(--img-h);
+  pointer-events: none;
+  user-select: none;
+}
+.page--contact .contact-audience__option:hover {
+  background-color: rgba(var(--tint), 0.1);
+  border-color: rgba(var(--tint), 0.7);
+}
+.page--contact .contact-audience__option:has(input:checked) {
+  background-color: rgba(var(--tint), 0.16);
+  border-color: var(--tone);
+}
+.page--contact .contact-audience__option:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.page--contact .contact-audience__option input {
+  grid-area: 1 / 2;
+  align-self: start;
+  justify-self: end;
+  width: 14px;
+  height: 14px;
+  margin: 2px 0 0;
+  border: 1.5px solid rgba(var(--tint), 0.9);
+  border-radius: 50%;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.page--contact .contact-audience__option input:checked {
+  border-color: var(--tone);
+  background-color: var(--tone);
+  box-shadow: inset 0 0 0 2.5px #f0ebe9;
+}
+.page--contact .contact-audience__option input:focus {
+  outline: none;
+}
+
+/* form rows (23 Dec 2026) */
+.page--contact .contact-band .contact-form {
+  gap: clamp(22px, 3vh, 30px);
+}
+.page--contact .contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+}
+
+@media (max-width: 899px) {
+  .page--contact .contact-band__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(40px, 8vw, 56px);
+  }
+  .page--contact .contact-band__intro {
+    padding-right: 0;
+  }
+  .page--contact .contact-band__form {
+    padding-left: 0;
+    background: none;
+  }
+}
+@media (max-width: 1023px) {
+  .page--contact .contact-band__title {
+    font-size: var(--m-h2);
+  }
+  .page--contact .contact-channels {
+    margin-top: 32px;
+  }
+  /* tap areas (23 Dec 2026) */
+  .page--contact .contact-social {
+    width: 44px;
+    height: 44px;
+  }
+  .page.page--contact a.contact-channels__value::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+  .page--contact .contact-channels__item {
+    position: relative;
+  }
+  .page--contact .contact-band .contact-form {
+    gap: 14px;
+  }
+}
+@media (max-width: 639px) {
+  .page--contact .contact-form__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  /* phone cards (23 Dec 2026) */
+  .page--contact .contact-audience__options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page--contact .contact-audience__option {
+    --img-h: 50px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto;
+    align-items: center;
+    min-height: 0;
+  }
+  .page--contact .contact-audience__name {
+    grid-area: 1 / 1;
+  }
+  .page--contact .contact-audience__img {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .page--contact .contact-audience__option input {
+    grid-area: 1 / 3;
+  }
+}
+@media (max-width: 479px) {
+  .page--contact .contact-audience__options {
+    gap: 8px;
+  }
+  .page--contact .contact-audience__option {
+    padding: 9px 10px 9px 14px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 399px) {
+  .page--contact .contact-audience__option {
+    padding-inline: 10px 9px;
+    font-size: 13.5px;
+  }
+  .page--contact .contact-audience__option input {
+    width: 12px;
+    height: 12px;
+  }
+}
+/* button hover (23 Dec 2026) */
+.page--contact .contact-band .contact-form__submit {
+  border-color: #060d18;
+}
+.page--contact .contact-band .contact-form__submit:not(:disabled):hover,
+.page--contact .contact-band .contact-form__submit:not(:disabled):focus-visible,
+.page--contact .contact-band .contact-form__submit:not(:disabled):active {
+  border-color: rgba(var(--ct-orange-rgb), 0.6);
+  box-shadow:
+    0 0 0 3px rgba(var(--ct-orange-rgb), 0.1),
+    0 14px 30px -18px rgba(var(--ct-orange-rgb), 0.75);
+}
+
+/* background (23 Dec 2026) */
+.page--contact .contact-band {
+  isolation: isolate;
+  background: #f0ebe9;
+}
+/* orange line (23 Dec 2026) */
+.page.page--contact .contact-band::before {
+  height: clamp(120px, 13vw, 210px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 168, 110, 0.55),
+    rgba(var(--ct-orange-rgb), 0.22) 55%,
+    rgba(var(--ct-orange-rgb), 0)
+  );
+}
+@media (max-width: 1023px) {
+  .page.page--contact .contact-band::before {
+    height: 96px;
+  }
+}
+/* field focus (23 Dec 2026) */
+.page--contact .contact-band {
+  --ct-focus: #a8380b;
+}
+.page--contact .contact-form__field input,
+.page--contact .contact-form__field textarea {
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.page--contact .contact-band .contact-form__field :is(input, textarea):focus,
+.page--contact .contact-band .contact-form__field :is(input, textarea):focus-visible {
+  outline: none;
+  border-bottom-color: var(--orange-soft);
+  box-shadow: 0 1px 0 0 var(--orange-soft);
+}
+
+
+/* footer spacing (23 Dec 2026) */
+.contact-grow-spacer {
+  visibility: hidden;
+}
+
+/* phone footer (23 Dec 2026) */
+@media (max-width: 767px) {
+  .page--contact .aud-grow > .footer-ridge .footer-ridge__bg {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: min(0%, 50% - var(--ridge-art, 100%) * 0.37);
+    width: var(--ridge-art, 100%);
+    max-width: none;
+    height: auto;
+    filter: saturate(0.85) contrast(1.06) brightness(0.84);
+  }
+
+  .page--contact .aud-grow > .footer-ridge::before {
+    background: linear-gradient(
+      180deg,
+      var(--navy-deep) 0%,
+      rgba(8, 11, 19, 0.94) 14%,
+      rgba(8, 11, 19, 0.84) 32%,
+      rgba(8, 11, 19, 0.72) 50%,
+      rgba(8, 11, 19, 0.56) 62%,
+      rgba(8, 11, 19, 0.3) 72%,
+      rgba(8, 11, 19, 0.08) 80%,
+      transparent 86%
+    );
   }
 }
