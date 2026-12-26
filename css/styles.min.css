@@ -2990,6 +2990,9 @@ object-position: var(--sky-pos, 60% 100%);
 .page-hero__film.is-playing {
 opacity: 1;
 }
+.page-hero__film {
+clip-path: inset(0 0 2px 0);
+}
 @media (prefers-reduced-motion: reduce) {
 .page-hero__film {
 display: none;

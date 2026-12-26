@@ -4147,6 +4147,16 @@ main {
   opacity: 1;
 }
 
+/* The film and the picture under it (its first frame) are the same size,
+   but the browser's rounding can make the film a hair larger - and then
+   its first frame, which plays in after load, counts as the page's largest
+   paint (on a phone Our Team's LCP went from 1.9 to 3.2 s). The film's
+   bottom 2px, always behind the slope or the ridges, are clipped off, so
+   the picture stays the largest (26 Dec 2026) */
+.page-hero__film {
+  clip-path: inset(0 0 2px 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-hero__film {
     display: none;
