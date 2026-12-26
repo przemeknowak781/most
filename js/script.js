@@ -512,6 +512,27 @@ function setupSectionReveal() {
   onCompactChange(watch);
 }
 
+/* How We Work on Companies and Investors: the orange line (in the HTML) and the
+   items start once the list comes into view (23 Dec 2026). One function for
+   both pages since 26 Dec 2026 - they were two copies in companies.js and
+   investors.js that also wrote the line and the numbering in at load. */
+function setupAudienceWork() {
+  const section = document.querySelector(".aud-work--companies, .aud-work--investors");
+  const list = section && section.querySelector(".hww");
+  if (!list || !("IntersectionObserver" in window)) return;
+
+  section.classList.add("is-waiting");
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      section.classList.replace("is-waiting", "is-in");
+      io.disconnect();
+    },
+    { threshold: 0.2, rootMargin: "0px 0px -10% 0px" }
+  );
+  io.observe(list);
+}
+
 /* Below 1024px the header folds into one button that opens a full-screen
    modal dialog. While it is open it behaves as a modal must: everything
    behind it is inert (out of the tab order and the accessibility tree), the

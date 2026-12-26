@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/styles.min.css" />
     <script src="js/script.js" defer></script>
     <script src="js/start.js" defer></script>
+    <script src="js/expertise-journey.js" defer></script>
   </head>
   <body class="page page--audience page--horizon page--investors">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -113,30 +114,11 @@
            scene runs straight into the page instead of stopping at a panel. -->
       <div class="hz-scene">
         <section class="hero" aria-labelledby="hero-title">
-          <!-- The sky (16.12): the team's own architecture - tall concrete fins
-               in a row, catching the light between them - laid as light and
-               shade with soft-light on the page's navy exactly as Founders'
-               stairs are (strongest at the top right, gone before the copy).
-               The 1.12 mist render stays as ?investors=mist, and the fluted
-               glass (29.10) as ?investors=flutes. -->
-          <div class="hz-photo hz-photo--art" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 1023px) and (max-aspect-ratio: 3/4)" srcset="image-assets/investors/hero-investors-fins-crop.webp" width="992" height="1371" />
-              <img src="image-assets/investors/hero-investors-fins.webp" srcset="image-assets/investors/hero-investors-fins-640.webp 640w, image-assets/investors/hero-investors-fins-1024.webp 1024w, image-assets/investors/hero-investors-fins.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
-            </picture>
-          </div>
-          <div class="hz-photo hz-photo--mist" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 1023px) and (max-aspect-ratio: 3/4)" srcset="image-assets/investors/hero-investors-mist-crop.webp" width="992" height="1371" />
-              <img src="image-assets/investors/hero-investors-mist.webp" srcset="image-assets/investors/hero-investors-mist-640.webp 640w, image-assets/investors/hero-investors-mist-1024.webp 1024w, image-assets/investors/hero-investors-mist.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1371" alt="" loading="lazy" decoding="async" />
-            </picture>
-          </div>
-          <div class="hz-photo hz-photo--flutes" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 480px) and (max-aspect-ratio: 3/4)" srcset="image-assets/investors/investors-flutes-crop.webp" width="992" height="1371" />
-              <img src="image-assets/investors/investors-flutes.webp" srcset="image-assets/investors/investors-flutes-640.webp 640w, image-assets/investors/investors-flutes-1024.webp 1024w, image-assets/investors/investors-flutes.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1371" alt="" loading="lazy" decoding="async" />
-            </picture>
-          </div>
+          <!-- The sky (23.12): the team's slate pillars, painted by
+               css/investors.css on the box's ::after (a crop of the part a
+               phone held upright shows); the hidden 16.12 picture and the
+               mist and flutes variants that stood here are gone (26.12). -->
+          <div class="hz-photo hz-photo--art" aria-hidden="true"></div>
           <div class="hero-noise" aria-hidden="true"></div>
           <div class="scene-ground" aria-hidden="true"></div>
 
@@ -248,61 +230,51 @@
         </ul>
       </section>
 
-      <!-- HOW WE WORK: on the page's colour, with the hero's concrete fins
-           closer along its top (16.12), laid the same way. The 1.12 mist
-           render stays as ?hww=mist, and the fluted glass as ?hww=flutes;
-           the points sit on one trail. -->
+      <!-- HOW WE WORK (23.12): the light paper, the texture (css/investors.css)
+           and the orange line over the list - written here since 26.12, where
+           a script used to add the line at load; setupAudienceWork
+           (js/script.js) starts the line and the items when the list comes
+           into view. -->
       <section class="aud-work aud-work--investors" aria-labelledby="aud-work-title">
-        <div class="aud-work__photo aud-work__photo--art" aria-hidden="true">
-          <img src="image-assets/investors/hww-investors-fins.webp" srcset="image-assets/investors/hww-investors-fins-640.webp 640w, image-assets/investors/hww-investors-fins-1024.webp 1024w, image-assets/investors/hww-investors-fins.webp 1920w" sizes="(min-width: 1024px) 1920px, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="aud-work__photo aud-work__photo--mist" aria-hidden="true">
-          <img src="image-assets/investors/hww-investors-mist.webp" srcset="image-assets/investors/hww-investors-mist-640.webp 640w, image-assets/investors/hww-investors-mist-1024.webp 1024w, image-assets/investors/hww-investors-mist.webp 1920w" sizes="(min-width: 1024px) 1920px, 100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="aud-work__photo aud-work__photo--flutes" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 480px) and (max-aspect-ratio: 3/4)" srcset="image-assets/investors/investors-flutes-band-crop.webp" width="992" height="1371" />
-            <img src="image-assets/investors/investors-flutes-band.webp" srcset="image-assets/investors/investors-flutes-band-640.webp 640w, image-assets/investors/investors-flutes-band-1024.webp 1024w, image-assets/investors/investors-flutes-band.webp 1920w" sizes="(min-width: 1024px) 1920px, (orientation: portrait) 1000px, 100vw" width="1920" height="1371" alt="" loading="lazy" decoding="async" />
-          </picture>
-        </div>
-        <!-- the glass facade, shown only by ?hww=columns (styles.css);
-             below a laptop its 2.8:1 band covers a box about 70vw tall, hence 196vw -->
-        <div class="aud-work__photo aud-work__photo--facade" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 639px) and (orientation: portrait)" srcset="image-assets/investors/band-investors-crop.webp" width="928" height="688" />
-            <img src="image-assets/investors/band-investors.webp" srcset="image-assets/investors/band-investors-640.webp 640w, image-assets/investors/band-investors-1024.webp 1024w, image-assets/investors/band-investors.webp 1920w" sizes="(min-width: 1024px) 1920px, 196vw" width="1920" height="688" alt="" loading="lazy" decoding="async" />
-          </picture>
-        </div>
         <header class="aud-work__head">
           <h2 class="aud-work__title" id="aud-work-title">How We Work with Investors</h2>
+          <div class="investors-work__line" aria-hidden="true">
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="investors-work-ink" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#ff612c" />
+                  <stop offset="0.7" stop-color="#ff6a33" />
+                  <stop offset="1" stop-color="#ff7a3d" stop-opacity="0.8" />
+                </linearGradient>
+              </defs>
+              <path d="M0 0H200C380 0 420 100 600 100C760 100 840 45 1000 40" pathLength="1" />
+            </svg>
+            <span class="investors-work__point" style="--x: 60%; --y: 100%; --at: 0.43"></span>
+            <span class="investors-work__point" style="--x: 100%; --y: 40%; --at: 0.86"></span>
+          </div>
         </header>
         <ul class="hww">
-          <li class="hww__item io-reveal">
-            <span class="hww__dot" aria-hidden="true"></span>
+          <li class="hww__item" style="--i: 0">
             <h3 class="hww__name">Deal-savvy legal support</h3>
             <p class="hww__copy">Grounded in years of VC, M&amp;A, and <span class="nowrap">cross-border</span> transaction experience.</p>
           </li>
 
-          <li class="hww__item io-reveal">
-            <span class="hww__dot" aria-hidden="true"></span>
+          <li class="hww__item" style="--i: 1">
             <h3 class="hww__name">Clear, decisive guidance</h3>
             <p class="hww__copy">Designed to keep deals moving and protect your&nbsp;position.</p>
           </li>
 
-          <li class="hww__item io-reveal">
-            <span class="hww__dot" aria-hidden="true"></span>
+          <li class="hww__item" style="--i: 2">
             <h3 class="hww__name">Cross-border capability</h3>
             <p class="hww__copy">Across Poland, the UK, the US, and other key&nbsp;markets.</p>
           </li>
 
-          <li class="hww__item io-reveal">
-            <span class="hww__dot" aria-hidden="true"></span>
+          <li class="hww__item" style="--i: 3">
             <h3 class="hww__name">Reliable long-term partnership</h3>
             <p class="hww__copy">Across your portfolio and investment&nbsp;cycle.</p>
           </li>
 
-          <li class="hww__item io-reveal">
-            <span class="hww__dot" aria-hidden="true"></span>
+          <li class="hww__item" style="--i: 4">
             <h3 class="hww__name">Alignment</h3>
             <p class="hww__copy">With your investment strategy and risk&nbsp;profile.</p>
           </li>
@@ -310,54 +282,26 @@
       </section>
 
       <!-- OUR EXPERTISE: the copy beside the rail -->
-      <section class="aud-expertise aud-expertise--investors" aria-labelledby="aud-expertise-title">
-        <div class="aud-expertise__inner">
-          <div class="aud-expertise__copy">
-            <h2 class="aud-expertise__title" id="aud-expertise-title">Our Expertise</h2>
+      <section class="xp xp--investors" aria-labelledby="aud-expertise-title">
+        <div>
+          <div class="xp__copy">
+            <h2 class="xp__title" id="aud-expertise-title">Our Expertise</h2>
             <p>
               We are here to guide, structure, and enable what comes next, with advice grounded in experience across jurisdictions, markets, and stages of&nbsp;growth.
             </p>
           </div>
-          <!-- Our Expertise on the hero's trail (16.12, the team: the chart in
-               the shape of the hero's): the seven areas stand along the
-               hero's own line, re-drawn in this box over its whole height
-               range (docs/tools/expertise-trail.py), each area's words over
-               its point at its column's centre, at the line's height there
-               (--y; 06's words are raised clear of the climb across its
-               column, --lift). Under the line the page is the closing
-               band's sky, so the line runs on into the footer, as Founders'
-               curve does, and out to the window's edges at its own heights
-               (--curve-start, --curve-end). Under 1024px it is the list on
-               the rail (styles.css). -->
-          <div class="aud-expertise__list-wrap aud-curve aud-curve--ridge" style="--curve-start: 0.232; --curve-end: 1" data-reveal>
-            <svg class="aud-curve__chart" viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <defs>
-                <mask id="aud-curve-sky" maskUnits="userSpaceOnUse" x="0" y="-10" width="700" height="120">
-                  <rect x="0" y="-10" width="700" height="120" fill="#fff" />
-                  <path d="M0 104 L0 76.8 1.5 77.5 2.9 77.6 4.4 77.2 5.8 77.1 8.7 76.1 13.1 75.2 14.6 74.6 17.5 74.6 21.8 73.1 23.3 72.7 24.7 72.5 26.2 72.6 29.1 73.2 30.6 73.3 32 73.7 33.5 73.5 36.4 72.7 39.3 72.4 46.6 70 48 69.9 50.9 70.4 55.3 70.8 59.7 70.8 61.1 70.3 66.9 71 69.9 70.6 71.3 70.2 77.1 68.1 80 68.2 84.4 67.5 91.7 67.5 97.5 68 101.9 67.5 106.2 67.8 113.5 67.7 116.4 67.8 117.9 67.7 125.2 66.1 131 66.1 132.4 65.7 139.7 66.6 145.5 66.1 147 66.8 148.4 66.9 160.1 65.9 164.4 64.9 165.9 64.8 167.4 65.9 170.3 65.3 171.7 65.8 176.1 65.7 179 66 180.5 66.7 184.8 67.4 189.2 66.7 192.1 65.9 196.5 65.2 197.9 64.6 199.4 63.7 203.7 63.7 205.2 63.4 208.1 62.3 209.6 62.4 212.5 60.6 213.9 59.1 215.4 59 216.8 58.7 225.6 58.6 227 59 235.8 63 238.7 61.7 240.1 61.5 243 62.7 244.5 62.6 245.9 61.7 247.4 61.6 248.9 60.9 251.8 60.5 253.2 60.9 254.7 60.8 260.5 62.3 262 61.8 264.9 62.7 269.2 63 272.1 63.7 273.6 63.5 275.1 63.7 276.5 63.6 282.3 62.3 285.2 62.3 286.7 61.7 289.6 62.3 292.5 62.4 296.9 61.1 298.3 61.4 308.5 65.3 312.9 65.9 315.8 66.6 320.2 69.2 326 70.4 330.4 71.9 331.8 71.9 337.6 71.3 339.1 71.6 340.5 72 346.4 75.5 352.2 77.2 358 79.9 360.9 80.8 363.8 81.5 366.7 82.8 368.2 82.9 369.6 83.4 372.6 84.8 374 84.9 375.5 82.7 376.9 83.2 378.4 83.2 382.7 85 387.1 88.4 392.9 89.6 394.4 89.6 400.2 92.3 411.9 92.9 413.3 92.8 414.8 92.3 416.2 92.5 419.1 93.1 427.9 96 429.3 96 430.8 95.1 433.7 95.2 435.1 95.5 438 95.4 439.5 94.9 442.4 95.4 443.9 94.8 446.8 95.5 448.2 94.9 449.7 95.2 451.1 94.9 452.6 94.3 457 94.8 461.3 94.9 464.2 94.4 467.2 92.9 470.1 92.4 473 91.3 474.4 91.8 475.9 91.5 478.8 90.3 480.2 89.4 483.2 85.8 487.5 84.5 490.4 83.8 493.3 83.6 496.3 81.5 499.2 80 500.6 79.5 505 78.5 506.4 78.4 509.4 78.6 510.8 78.3 513.7 76.9 516.6 74.8 518.1 74.5 521 73 525.4 71.2 526.8 70.8 528.3 70.8 531.2 68.8 534.1 66 537 65.2 538.5 65.8 539.9 65.6 541.4 65.2 547.2 62.6 548.6 62.6 550.1 61.8 553 59.1 554.5 58 555.9 57.8 557.4 57.1 558.8 56.9 560.3 56.8 563.2 57.2 564.7 57.1 569 55.2 573.4 51.6 579.2 46.1 580.7 45.3 583.6 45.1 586.5 43.7 587.9 43.3 590.9 41.6 593.8 39.1 595.2 38.6 596.7 38.7 598.1 37.1 599.6 36.4 602.5 35.8 604 35.1 608.3 32 609.8 31.6 611.2 30.5 612.7 29.8 615.6 27.3 618.5 25.9 620 25.9 621.4 25.7 627.2 23.3 630.1 22.5 631.6 21.9 636 19.2 640.3 17.3 643.2 15.9 647.6 14.7 650.5 12.6 656.3 10 663.6 8.6 668 7 669.4 7 672.3 7.9 675.3 6.8 678.2 7.7 682.5 6.6 685.4 6.5 689.8 4.5 692.7 4 695.6 1.5 698.5 0.9 700 0 L700 2 L704 2 L704 104 Z" fill="#000" />
-                </mask>
-              </defs>
-              <g mask="url(#aud-curve-sky)">
-                <rect class="aud-curve__band" x="0" y="0" width="100" height="100" />
-                <rect class="aud-curve__band" x="100" y="0" width="100" height="100" />
-                <rect class="aud-curve__band" x="200" y="0" width="100" height="100" />
-                <rect class="aud-curve__band" x="300" y="0" width="100" height="100" />
-                <rect class="aud-curve__band" x="400" y="0" width="100" height="100" />
-                <rect class="aud-curve__band" x="500" y="0" width="100" height="100" />
-                <rect class="aud-curve__band" x="600" y="0" width="100" height="100" />
-                <path class="aud-curve__rules" d="M100 0 V100 M200 0 V100 M300 0 V100 M400 0 V100 M500 0 V100 M600 0 V100" />
-              </g>
-              <path class="aud-curve__area" d="M0 104 L0 76.8 1.5 77.5 2.9 77.6 4.4 77.2 5.8 77.1 8.7 76.1 13.1 75.2 14.6 74.6 17.5 74.6 21.8 73.1 23.3 72.7 24.7 72.5 26.2 72.6 29.1 73.2 30.6 73.3 32 73.7 33.5 73.5 36.4 72.7 39.3 72.4 46.6 70 48 69.9 50.9 70.4 55.3 70.8 59.7 70.8 61.1 70.3 66.9 71 69.9 70.6 71.3 70.2 77.1 68.1 80 68.2 84.4 67.5 91.7 67.5 97.5 68 101.9 67.5 106.2 67.8 113.5 67.7 116.4 67.8 117.9 67.7 125.2 66.1 131 66.1 132.4 65.7 139.7 66.6 145.5 66.1 147 66.8 148.4 66.9 160.1 65.9 164.4 64.9 165.9 64.8 167.4 65.9 170.3 65.3 171.7 65.8 176.1 65.7 179 66 180.5 66.7 184.8 67.4 189.2 66.7 192.1 65.9 196.5 65.2 197.9 64.6 199.4 63.7 203.7 63.7 205.2 63.4 208.1 62.3 209.6 62.4 212.5 60.6 213.9 59.1 215.4 59 216.8 58.7 225.6 58.6 227 59 235.8 63 238.7 61.7 240.1 61.5 243 62.7 244.5 62.6 245.9 61.7 247.4 61.6 248.9 60.9 251.8 60.5 253.2 60.9 254.7 60.8 260.5 62.3 262 61.8 264.9 62.7 269.2 63 272.1 63.7 273.6 63.5 275.1 63.7 276.5 63.6 282.3 62.3 285.2 62.3 286.7 61.7 289.6 62.3 292.5 62.4 296.9 61.1 298.3 61.4 308.5 65.3 312.9 65.9 315.8 66.6 320.2 69.2 326 70.4 330.4 71.9 331.8 71.9 337.6 71.3 339.1 71.6 340.5 72 346.4 75.5 352.2 77.2 358 79.9 360.9 80.8 363.8 81.5 366.7 82.8 368.2 82.9 369.6 83.4 372.6 84.8 374 84.9 375.5 82.7 376.9 83.2 378.4 83.2 382.7 85 387.1 88.4 392.9 89.6 394.4 89.6 400.2 92.3 411.9 92.9 413.3 92.8 414.8 92.3 416.2 92.5 419.1 93.1 427.9 96 429.3 96 430.8 95.1 433.7 95.2 435.1 95.5 438 95.4 439.5 94.9 442.4 95.4 443.9 94.8 446.8 95.5 448.2 94.9 449.7 95.2 451.1 94.9 452.6 94.3 457 94.8 461.3 94.9 464.2 94.4 467.2 92.9 470.1 92.4 473 91.3 474.4 91.8 475.9 91.5 478.8 90.3 480.2 89.4 483.2 85.8 487.5 84.5 490.4 83.8 493.3 83.6 496.3 81.5 499.2 80 500.6 79.5 505 78.5 506.4 78.4 509.4 78.6 510.8 78.3 513.7 76.9 516.6 74.8 518.1 74.5 521 73 525.4 71.2 526.8 70.8 528.3 70.8 531.2 68.8 534.1 66 537 65.2 538.5 65.8 539.9 65.6 541.4 65.2 547.2 62.6 548.6 62.6 550.1 61.8 553 59.1 554.5 58 555.9 57.8 557.4 57.1 558.8 56.9 560.3 56.8 563.2 57.2 564.7 57.1 569 55.2 573.4 51.6 579.2 46.1 580.7 45.3 583.6 45.1 586.5 43.7 587.9 43.3 590.9 41.6 593.8 39.1 595.2 38.6 596.7 38.7 598.1 37.1 599.6 36.4 602.5 35.8 604 35.1 608.3 32 609.8 31.6 611.2 30.5 612.7 29.8 615.6 27.3 618.5 25.9 620 25.9 621.4 25.7 627.2 23.3 630.1 22.5 631.6 21.9 636 19.2 640.3 17.3 643.2 15.9 647.6 14.7 650.5 12.6 656.3 10 663.6 8.6 668 7 669.4 7 672.3 7.9 675.3 6.8 678.2 7.7 682.5 6.6 685.4 6.5 689.8 4.5 692.7 4 695.6 1.5 698.5 0.9 700 0 L700 2 L704 2 L704 104 Z" />
-              <path class="aud-curve__line" d="M0 76.8 L1.5 77.5 2.9 77.6 4.4 77.2 5.8 77.1 8.7 76.1 13.1 75.2 14.6 74.6 17.5 74.6 21.8 73.1 23.3 72.7 24.7 72.5 26.2 72.6 29.1 73.2 30.6 73.3 32 73.7 33.5 73.5 36.4 72.7 39.3 72.4 46.6 70 48 69.9 50.9 70.4 55.3 70.8 59.7 70.8 61.1 70.3 66.9 71 69.9 70.6 71.3 70.2 77.1 68.1 80 68.2 84.4 67.5 91.7 67.5 97.5 68 101.9 67.5 106.2 67.8 113.5 67.7 116.4 67.8 117.9 67.7 125.2 66.1 131 66.1 132.4 65.7 139.7 66.6 145.5 66.1 147 66.8 148.4 66.9 160.1 65.9 164.4 64.9 165.9 64.8 167.4 65.9 170.3 65.3 171.7 65.8 176.1 65.7 179 66 180.5 66.7 184.8 67.4 189.2 66.7 192.1 65.9 196.5 65.2 197.9 64.6 199.4 63.7 203.7 63.7 205.2 63.4 208.1 62.3 209.6 62.4 212.5 60.6 213.9 59.1 215.4 59 216.8 58.7 225.6 58.6 227 59 235.8 63 238.7 61.7 240.1 61.5 243 62.7 244.5 62.6 245.9 61.7 247.4 61.6 248.9 60.9 251.8 60.5 253.2 60.9 254.7 60.8 260.5 62.3 262 61.8 264.9 62.7 269.2 63 272.1 63.7 273.6 63.5 275.1 63.7 276.5 63.6 282.3 62.3 285.2 62.3 286.7 61.7 289.6 62.3 292.5 62.4 296.9 61.1 298.3 61.4 308.5 65.3 312.9 65.9 315.8 66.6 320.2 69.2 326 70.4 330.4 71.9 331.8 71.9 337.6 71.3 339.1 71.6 340.5 72 346.4 75.5 352.2 77.2 358 79.9 360.9 80.8 363.8 81.5 366.7 82.8 368.2 82.9 369.6 83.4 372.6 84.8 374 84.9 375.5 82.7 376.9 83.2 378.4 83.2 382.7 85 387.1 88.4 392.9 89.6 394.4 89.6 400.2 92.3 411.9 92.9 413.3 92.8 414.8 92.3 416.2 92.5 419.1 93.1 427.9 96 429.3 96 430.8 95.1 433.7 95.2 435.1 95.5 438 95.4 439.5 94.9 442.4 95.4 443.9 94.8 446.8 95.5 448.2 94.9 449.7 95.2 451.1 94.9 452.6 94.3 457 94.8 461.3 94.9 464.2 94.4 467.2 92.9 470.1 92.4 473 91.3 474.4 91.8 475.9 91.5 478.8 90.3 480.2 89.4 483.2 85.8 487.5 84.5 490.4 83.8 493.3 83.6 496.3 81.5 499.2 80 500.6 79.5 505 78.5 506.4 78.4 509.4 78.6 510.8 78.3 513.7 76.9 516.6 74.8 518.1 74.5 521 73 525.4 71.2 526.8 70.8 528.3 70.8 531.2 68.8 534.1 66 537 65.2 538.5 65.8 539.9 65.6 541.4 65.2 547.2 62.6 548.6 62.6 550.1 61.8 553 59.1 554.5 58 555.9 57.8 557.4 57.1 558.8 56.9 560.3 56.8 563.2 57.2 564.7 57.1 569 55.2 573.4 51.6 579.2 46.1 580.7 45.3 583.6 45.1 586.5 43.7 587.9 43.3 590.9 41.6 593.8 39.1 595.2 38.6 596.7 38.7 598.1 37.1 599.6 36.4 602.5 35.8 604 35.1 608.3 32 609.8 31.6 611.2 30.5 612.7 29.8 615.6 27.3 618.5 25.9 620 25.9 621.4 25.7 627.2 23.3 630.1 22.5 631.6 21.9 636 19.2 640.3 17.3 643.2 15.9 647.6 14.7 650.5 12.6 656.3 10 663.6 8.6 668 7 669.4 7 672.3 7.9 675.3 6.8 678.2 7.7 682.5 6.6 685.4 6.5 689.8 4.5 692.7 4 695.6 1.5 698.5 0.9 700 0" />
-            </svg>
-            <ol class="aud-expertise__list">
-              <li style="--i: 0; --y: 0.298"><span class="aud-curve__label"><span class="aud-curve__num">01</span> <span class="aud-curve__text">Deal structuring, term sheets, and negotiation</span></span></li>
-              <li style="--i: 1; --y: 0.332"><span class="aud-curve__label"><span class="aud-curve__num">02</span> <span class="aud-curve__text">Convertible instruments, SAFEs, venture debt, and equity rounds (from <span class="nowrap">pre-Seed</span> to Seed and Series A/B/C and beyond)</span></span></li>
-              <li style="--i: 2; --y: 0.393"><span class="aud-curve__label"><span class="aud-curve__num">03</span> <span class="aud-curve__text">Shareholders' agreements, governance frameworks, and investor rights</span></span></li>
-              <li style="--i: 3; --y: 0.234"><span class="aud-curve__label"><span class="aud-curve__num">04</span> <span class="aud-curve__text">Due diligence, risk assessment, and investment readiness reviews</span></span></li>
-              <li style="--i: 4; --y: 0.049"><span class="aud-curve__label"><span class="aud-curve__num">05</span> <span class="aud-curve__text">Follow-ons, secondaries, and recapitalisations</span></span></li>
-              <li style="--i: 5; --y: 0.381; --lift: 0.12"><span class="aud-curve__label"><span class="aud-curve__num">06</span> <span class="aud-curve__text">Cross-border transactions and multi-jurisdictional coordination</span></span></li>
-              <li style="--i: 6; --y: 0.87"><span class="aud-curve__label"><span class="aud-curve__num">07</span> <span class="aud-curve__text">Exits, SPAs, and post-closing matters</span></span></li>
+          <!-- Our Expertise on the ridge, as on Founders (23.12; written out here
+               26.12 instead of being rebuilt at load from the earlier list):
+               js/expertise-journey.js draws the ridge and places the steps. -->
+          <div class="jn">
+            <ol class="jn__steps">
+              <li class="jn__step"><span class="jn__num">01</span><span class="jn__copy">Deal structuring, term sheets, and negotiation</span></li>
+              <li class="jn__step"><span class="jn__num">02</span><span class="jn__copy">Convertible instruments, SAFEs, venture debt, and equity rounds (from <span class="nowrap">pre-&#8288;Seed</span> to Seed and Series A/B/C and beyond)</span></li>
+              <li class="jn__step"><span class="jn__num">03</span><span class="jn__copy">Shareholders' agreements, governance frameworks, and investor rights</span></li>
+              <li class="jn__step"><span class="jn__num">04</span><span class="jn__copy">Due diligence, risk assessment, and investment readiness reviews</span></li>
+              <li class="jn__step"><span class="jn__num">05</span><span class="jn__copy">Follow-&#8288;ons, secondaries, and recapitalisations</span></li>
+              <li class="jn__step"><span class="jn__num">06</span><span class="jn__copy">Cross-&#8288;border transactions and multi-&#8288;jurisdictional coordination</span></li>
+              <li class="jn__step"><span class="jn__num">07</span><span class="jn__copy">Exits, SPAs, and post-&#8288;closing matters</span></li>
             </ol>
           </div>
         </div>

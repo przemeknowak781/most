@@ -42,6 +42,16 @@
   }
 }
 
+/* A phone held upright only ever shows a part of the picture (cover, at its full
+   height, 71% across), so it gets just that part: 1048 px of the 2048 starting at
+   0.71 x (2048 - 1048) = 710, which keeps the same 71% landing on the same pixels
+   (26 Dec 2026). */
+@media (max-width: 767px) and (orientation: portrait) {
+  .page--investors .hz-photo--art::after {
+    background-image: url("../image-assets/investors/investors-pillars-slate-crop.webp");
+  }
+}
+
 /* hide the older hero pictures (23 Dec 2026) */
 .page--investors :is(.hz-photo picture, .hz-photo--mist, .hz-photo--flutes, .hero-noise) {
   display: none;

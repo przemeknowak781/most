@@ -47,6 +47,21 @@
   }
 }
 
+/* A phone held upright only ever shows the picture's right part (cover, at its
+   full height, aligned right), so it gets just that part: the right 1144 px of
+   the 2048, the same pixels on screen at a third of the weight (26 Dec 2026). */
+@media (max-width: 767px) and (orientation: portrait) {
+  .page--companies .hz-photo {
+    background:
+      linear-gradient(180deg,
+        transparent 15%,
+        color-mix(in srgb, var(--hz-sky) 80%, transparent) 35%,
+        color-mix(in srgb, var(--hz-sky) 80%, transparent) 70%,
+        transparent 90%),
+      url("../image-assets/companies/companies-waves-latte-crop.webp") 100% 50% / cover no-repeat var(--hz-sky);
+  }
+}
+
 /* hero text (23 Dec 2026) */
 .page--companies.page--horizon .hero-content .eyebrow {
   color: #b34d20;

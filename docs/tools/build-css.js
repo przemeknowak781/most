@@ -10,7 +10,10 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..', '..');
-// source files in load order, overrides.css stays last (23 Dec 2026)
+// source files in load order, overrides.css stays last (23 Dec 2026) - but for
+// expertise-cards.css, Home's cards, which the page loaded as a second stylesheet
+// after this one until 26 Dec 2026: it comes after overrides.css so the cascade is
+// as it was (its selectors match nothing on the other pages)
 const SRC = [
   'styles.css',
   'audience-pages.css',
@@ -23,6 +26,7 @@ const SRC = [
   'expertise.css',
   'our-team.css',
   'overrides.css',
+  'expertise-cards.css',
 ].map((name) => path.join(root, 'css', name));
 const OUT = path.join(root, 'css', 'styles.min.css');
 const OPEN = '/' + '*';
