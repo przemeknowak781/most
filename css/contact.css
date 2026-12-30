@@ -849,14 +849,17 @@
 }
 .page--contact .contact-channels__item {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: 14px;
-  align-items: start;
+  align-items: center;
 }
+/* icon circles (28 Dec 2026) */
 .page--contact .contact-channels__icon {
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid var(--ct-build);
+  border-radius: 50%;
   color: var(--ct-build);
 }
 .page--contact .contact-channels__label {
@@ -901,7 +904,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  margin-top: 30px;
+  margin-top: 22px;
   border: 1px solid var(--ct-build);
   border-radius: 50%;
   color: var(--ct-build);
@@ -953,7 +956,7 @@
   --img-h: clamp(
     20px,
     calc(((100cqi - 20px) / 3 - 114px) / 1.9),
-    58px
+    50px
   );
   position: relative;
   display: grid;
@@ -1005,8 +1008,17 @@
   display: block;
   width: auto;
   height: var(--img-h);
+  color: var(--tone);
+  overflow: visible;
   pointer-events: none;
   user-select: none;
+}
+/* home icons (28 Dec 2026) */
+.page--contact .contact-audience__img [stroke-width="2"] {
+  stroke-width: 3.5;
+}
+.page--contact .contact-audience__img [stroke-width="1"] {
+  stroke-opacity: 0.35;
 }
 .page--contact .contact-audience__option:hover {
   background-color: rgba(var(--tint), 0.1);
@@ -1078,7 +1090,7 @@
     margin-top: 32px;
   }
   /* tap areas (23 Dec 2026) */
-  .page--contact .contact-social {
+  .page--contact :is(.contact-social, .contact-channels__icon) {
     width: 44px;
     height: 44px;
   }
